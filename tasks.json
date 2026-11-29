@@ -1,0 +1,66 @@
+{
+  "labs": {
+    "google": {"name": "Google", "product": "Gemini"},
+    "openai": {"name": "OpenAI", "product": "ChatGPT"},
+    "anthropic": {"name": "Anthropic", "product": "Claude"}
+  },
+  "groups": [
+    {"id": "general", "label": "General use"},
+    {"id": "build", "label": "Design and building"},
+    {"id": "math", "label": "Math and science"},
+    {"id": "writing", "label": "Writing and business"},
+    {"id": "media", "label": "Images and video"},
+    {"id": "see", "label": "Reading images and documents"},
+    {"id": "tools", "label": "Search and agents"},
+    {"id": "lang", "label": "Languages"}
+  ],
+  "tasks": [
+    {"id": "overall", "group": "general", "label": "Everyday chat", "what": "All text prompts together.", "config": "text_style_control", "category": "overall"},
+    {"id": "hard-prompts", "group": "general", "label": "Hard, multi-step prompts", "what": "Prompts Arena tags as hard.", "config": "text_style_control", "category": "hard_prompts"},
+    {"id": "expert", "group": "general", "label": "Expert-level questions", "what": "Prompts that need specialist knowledge.", "config": "text_style_control", "category": "expert"},
+    {"id": "instructions", "group": "general", "label": "Following instructions exactly", "what": "Prompts with strict formats or rules.", "config": "text_style_control", "category": "instruction_following"},
+    {"id": "long-prompts", "group": "general", "label": "Long prompts", "what": "Very long inputs.", "config": "text_style_control", "category": "longer_query"},
+    {"id": "long-chats", "group": "general", "label": "Long conversations", "what": "Chats with many turns.", "config": "text_style_control", "category": "multi_turn"},
+
+    {"id": "web-design", "group": "build", "label": "Website and app design", "what": "Working sites and apps built from a text brief. People vote on the result.", "config": "webdev", "category": "overall"},
+    {"id": "mockup-to-site", "group": "build", "label": "Mockup or screenshot to website", "what": "Rebuild a design from an image.", "config": "webdev", "category": "image_to_webdev"},
+    {"id": "react", "group": "build", "label": "React apps", "what": "Web builds in React.", "config": "webdev", "category": "webdev-react"},
+    {"id": "html", "group": "build", "label": "Plain HTML pages", "what": "Web builds in HTML, CSS and JavaScript.", "config": "webdev", "category": "webdev-html"},
+    {"id": "coding", "group": "build", "label": "Coding help in chat", "what": "Code questions asked in a chat window.", "config": "text_style_control", "category": "coding"},
+    {"id": "software-it", "group": "build", "label": "Software and IT work", "what": "Prompts from software and IT jobs.", "config": "text_style_control", "category": "industry_software_and_it_services"},
+
+    {"id": "math", "group": "math", "label": "Math", "what": "Math problems of all kinds.", "config": "text_style_control", "category": "math"},
+    {"id": "math-work", "group": "math", "label": "Math-heavy professional work", "what": "Prompts from mathematical jobs.", "config": "text_style_control", "category": "industry_mathematical"},
+    {"id": "science", "group": "math", "label": "Science", "what": "Life, physical and social science prompts.", "config": "text_style_control", "category": "industry_life_and_physical_and_social_science"},
+
+    {"id": "creative-writing", "group": "writing", "label": "Creative writing", "what": "Stories, poems, scripts.", "config": "text_style_control", "category": "creative_writing"},
+    {"id": "writing", "group": "writing", "label": "Writing, editing and language", "what": "Prompts from writing and literature jobs.", "config": "text_style_control", "category": "industry_writing_and_literature_and_language"},
+    {"id": "business-pitch", "group": "writing", "label": "Business, finance and pitches", "what": "Arena's business, management and finance prompts. Arena has no pitch-only board, so this is the closest one.", "config": "text_style_control", "category": "industry_business_and_management_and_financial_operations"},
+    {"id": "legal", "group": "writing", "label": "Legal and government", "what": "Prompts from legal and government work.", "config": "text_style_control", "category": "industry_legal_and_government"},
+    {"id": "medicine", "group": "writing", "label": "Medicine and healthcare", "what": "Prompts from medical and healthcare work.", "config": "text_style_control", "category": "industry_medicine_and_healthcare"},
+    {"id": "media", "group": "writing", "label": "Entertainment, sports and media", "what": "Prompts from media and entertainment work.", "config": "text_style_control", "category": "industry_entertainment_and_sports_and_media"},
+
+    {"id": "text-to-image", "group": "media", "label": "Making images", "what": "Images from a text prompt.", "config": "text_to_image", "category": "overall"},
+    {"id": "image-edit", "group": "media", "label": "Editing images", "what": "Change an existing image.", "config": "image_edit", "category": "overall"},
+    {"id": "text-to-video", "group": "media", "label": "Making video", "what": "Video from a text prompt.", "config": "text_to_video", "category": "overall"},
+    {"id": "image-to-video", "group": "media", "label": "Image to video", "what": "Animate a still image.", "config": "image_to_video", "category": "overall"},
+    {"id": "video-edit", "group": "media", "label": "Editing video", "what": "Change an existing video.", "config": "video_edit", "category": "overall"},
+
+    {"id": "vision", "group": "see", "label": "Understanding images", "what": "Questions about a picture.", "config": "vision_style_control", "category": "overall"},
+    {"id": "ocr", "group": "see", "label": "Reading text in images", "what": "OCR: pull text out of a picture.", "config": "vision_style_control", "category": "ocr"},
+    {"id": "diagrams", "group": "see", "label": "Reading charts and diagrams", "what": "Questions about a diagram.", "config": "vision_style_control", "category": "diagram"},
+    {"id": "homework", "group": "see", "label": "Homework from a photo", "what": "Solve a photographed problem.", "config": "vision_style_control", "category": "homework"},
+    {"id": "documents", "group": "see", "label": "Working with documents", "what": "Questions about uploaded files.", "config": "document", "category": "overall"},
+
+    {"id": "search", "group": "tools", "label": "Web search answers", "what": "Answers that use live web search.", "config": "search", "category": "overall"},
+    {"id": "agents", "group": "tools", "label": "Agent tasks", "what": "Multi-step work with tools. Scored from real sessions, not votes.", "config": "agent", "category": "overall"},
+
+    {"id": "english", "group": "lang", "label": "English", "what": "Prompts in English.", "config": "text_style_control", "category": "english"},
+    {"id": "spanish", "group": "lang", "label": "Spanish", "what": "Prompts in Spanish.", "config": "text_style_control", "category": "spanish"},
+    {"id": "french", "group": "lang", "label": "French", "what": "Prompts in French.", "config": "text_style_control", "category": "french"},
+    {"id": "german", "group": "lang", "label": "German", "what": "Prompts in German.", "config": "text_style_control", "category": "german"},
+    {"id": "japanese", "group": "lang", "label": "Japanese", "what": "Prompts in Japanese.", "config": "text_style_control", "category": "japanese"},
+    {"id": "korean", "group": "lang", "label": "Korean", "what": "Prompts in Korean.", "config": "text_style_control", "category": "korean"},
+    {"id": "chinese", "group": "lang", "label": "Chinese", "what": "Prompts in Chinese.", "config": "text_style_control", "category": "chinese"}
+  ]
+}
