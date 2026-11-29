@@ -1,0 +1,40 @@
+name: Update Model Board
+# Twice a day. Commits docs/ only when a result changed; GitHub Pages then republishes.
+# A failed fetch exits 2 and commits nothing, so the live site stays as it was.
+on:
+  schedule:
+    - cron: "17 5,17 * * *"   # 05:17 and 17:17 UTC
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Republish even if nothing changed"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Build
+        run: python build.py ${{ inputs.force && '--force' || '' }} | tee build.log
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - name: Checks on this run's raw files
+        run: python tests/test_build.py "$(ls -d runs/*/raw | tail -1)"
+      - name: Commit only if the site changed
+        run: |
+          if [ -z "$(git status --porcelain -- docs)" ]; then echo "No change."; exit 0; fi
+          git config user.name "model-board-bot"
+          git config user.email "model-board-bot@users.noreply.github.com"
+          git add docs
+          git commit -m "Board update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
