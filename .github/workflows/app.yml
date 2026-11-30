@@ -1,0 +1,20 @@
+name: App build check
+# Proves the React app still type-checks, passes its tests on the live data and builds.
+# It does not publish: the built app is committed in docs/, which GitHub Pages serves.
+on:
+  push:
+    paths: ["src/**", "index.html", "package.json", "package-lock.json", "vite.config.ts", "tsconfig.json", ".github/workflows/app.yml"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

@@ -85,10 +85,11 @@ try:
     r1 = build.build(out, offline=RAW, runs_dir=runs)
     data = json.loads((out / "best.json").read_text())
     check("real data builds", r1["result"] == "CHANGED" and r1["gate"]["tasks_ok"] == r1["gate"]["tasks_total"], json.dumps(r1["gate"]))
-    page = (out / "index.html").read_text()
     md = (out / "best.md").read_text()
-    missing = [t["id"] for t in data["tasks"] if t["status"] == "ok" and (t["winner"]["model"] not in md or f'id="{t["id"]}"' not in page)]
-    check("every task's winner is in the page and the Markdown", not missing, f"{len(data['tasks'])} tasks, missing {missing}")
+    missing = [t["id"] for t in data["tasks"] if t["status"] == "ok" and t["winner"]["model"] not in md]
+    check("every task's winner is in the Markdown", not missing, f"{len(data['tasks'])} tasks, missing {missing}")
+    check("the builder writes the data files and leaves the page to the app", sorted(p.name for p in out.iterdir()) == ["best.json", "best.md", "llms.txt", "robots.txt", "status.json"],
+          str(sorted(p.name for p in out.iterdir())))
 
     snap = lambda: {p.name: p.stat().st_mtime_ns for p in out.iterdir() if p.name != "status.json"}
     before = snap()
@@ -96,15 +97,6 @@ try:
     st = json.loads((out / "status.json").read_text())
     check("same data again rewrites nothing but the check stamp",
           r2["result"] == "NO_CHANGE" and before == snap() and r2["run_id"] != r1["run_id"] and st["result"] == "NO_CHANGE" and st["run_id"] == r2["run_id"], st["result"])
-    states = {s: page.count(f'data-state="{s}" data-lab=') for s in ("clear", "tie", "only", "unchecked")}
-    want = {"clear": sum(1 for t in data["tasks"] if t.get("verdict") == "clear"), "tie": sum(1 for t in data["tasks"] if t.get("verdict") == "tie"),
-            "only": sum(1 for t in data["tasks"] if t.get("verdict") == "only_entry"), "unchecked": sum(1 for t in data["tasks"] if t["status"] != "ok")}
-    check("page rows carry the same result states as the data", states == want, f"{states}")
-    ties = [t for t in data["tasks"] if t.get("verdict") == "tie"]
-    import re as _re
-    bad = [t["id"] for t in ties if not _re.search(r'<details class="row s-tie" id="' + t["id"] + r'"[^>]*><summary>.*?</summary>', page, _re.S)
-           or "<b>" in _re.search(r'id="' + t["id"] + r'"[^>]*><summary>(.*?)</summary>', page, _re.S).group(1)]
-    check("a too-close row never puts one model in bold", not bad and len(ties) > 0, f"{len(ties)} tie rows, offenders {bad}")
 
     # CONTROL: plant a new top OpenAI model in math; the site must change and log it
     raw2 = tmp / "raw2"

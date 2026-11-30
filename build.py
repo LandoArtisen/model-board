@@ -2,7 +2,9 @@
 """Model Board builder.
 
 Fetches the official Arena leaderboard dataset, works out which of Google,
-OpenAI and Anthropic leads each task type, and writes the static site.
+OpenAI and Anthropic leads each task type, and writes the data files the site reads
+(best.json, best.md, status.json, llms.txt). The page itself is the React app in src/,
+built into docs/ by `npm run build`; it loads these files in the browser.
 
   python build.py                 fetch live, write docs/ only if rankings changed
   python build.py --force         write docs/ even if nothing changed
@@ -37,7 +39,7 @@ LABS = ("google", "openai", "anthropic")
 STALE_DAYS = 45        # a board older than this is flagged as old data
 MIN_CATEGORY_ROWS = 5  # fewer ranked models than this is not a board
 MIN_RESOLVED = 0.8     # below this share of resolved tasks the run fails
-FORMAT_VERSION = "4"   # bump to force a republish after a page change
+FORMAT_VERSION = "4"   # bump to force a rewrite of the data files after a format change
 
 
 TRACKING_SINCE = "2026-11-29"  # first day the board was published; changes are logged from here
@@ -313,7 +315,6 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
         "best.json": json.dumps(data, indent=1, ensure_ascii=False) + "\n",
         "best.md": render.markdown(data, site_url),
         "llms.txt": render.llms_txt(data, site_url),
-        "index.html": render.page(data, full=True, site_url=site_url),
         "robots.txt": "User-agent: *\nAllow: /\n",
     }
     for name, text in files.items():
@@ -321,9 +322,8 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
         tmp.write_text(text, encoding="utf-8")
         tmp.replace(out_dir / name)
     write_status("CHANGED", stamp)
-    (run_dir / "fragment.html").write_text(render.page(data, full=False), encoding="utf-8")
     return {"result": "CHANGED", "run_id": run_id, "gate": gate, "fingerprint": fp,
-            "changes": len(changes), "fragment": str(run_dir / "fragment.html")}
+            "changes": len(changes)}
 
 
 def main():
