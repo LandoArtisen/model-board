@@ -37,7 +37,10 @@ LABS = ("google", "openai", "anthropic")
 STALE_DAYS = 45        # a board older than this is flagged as old data
 MIN_CATEGORY_ROWS = 5  # fewer ranked models than this is not a board
 MIN_RESOLVED = 0.8     # below this share of resolved tasks the run fails
-FORMAT_VERSION = "2"   # bump to force a republish after a page change
+FORMAT_VERSION = "3"   # bump to force a republish after a page change
+
+
+TRACKING_SINCE = "2026-11-29"  # first day the board was published; changes are logged from here
 
 
 class BuildError(Exception):
@@ -214,6 +217,11 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
     run_dir = pathlib.Path(runs_dir or ROOT / "runs") / run_id
     run_dir.mkdir(parents=True, exist_ok=False)  # a run never reuses another run's folder
 
+    known = {t["id"] for t in cfg["tasks"]}
+    for it in cfg.get("intents", []):
+        missing = [x for x in it["tasks"] if x not in known]
+        if missing:
+            raise BuildError(f"tasks.json: job '{it['label']}' names unknown task(s) {missing}")
     configs = sorted({t["config"] for t in cfg["tasks"]})
     boards, manifest = load_boards(configs, run_dir, offline)
     tasks = [resolve_task(t, boards, manifest, now.date()) for t in cfg["tasks"]]
@@ -243,7 +251,17 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
     if (out_dir / "best.json").exists():
         prev = json.loads((out_dir / "best.json").read_text())
     fp = fingerprint(tasks)
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    def write_status(result, updated_at):
+        """Written on every run that passed the gates, so the page can say when the board was last checked."""
+        (out_dir / "status.json").write_text(json.dumps({
+            "checked_at": stamp, "result": result, "fingerprint": fp, "updated_at": updated_at,
+            "tasks_ok": len(ok), "tasks_total": len(tasks), "run_id": run_id}, indent=1) + "\n", encoding="utf-8")
+
     if prev and prev.get("fingerprint") == fp and not force:
+        write_status("NO_CHANGE", prev.get("updated_at"))
         return {"result": "NO_CHANGE", "run_id": run_id, "gate": gate, "fingerprint": fp}
 
     meta = {}
@@ -254,7 +272,6 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
         except Exception as e:
             meta = {"dataset_meta_error": str(e)}
 
-    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     changes = (prev or {}).get("changes", [])
     if prev:
         changes = (diff_changes(prev.get("tasks", []), tasks, stamp) + changes)[:200]
@@ -264,6 +281,7 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
         "name": "Model Board",
         "schema": 1,
         "updated_at": stamp,
+        "tracking_since": (prev or {}).get("tracking_since") or TRACKING_SINCE,
         "run_id": run_id,
         "fingerprint": fp,
         "scope": "Compares Google, OpenAI and Anthropic models only. Other labs are not ranked here; "
@@ -282,6 +300,7 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
         },
         "labs": cfg["labs"],
         "groups": cfg["groups"],
+        "intents": cfg.get("intents", []),
         "summary": {"clear_leads": leads,
                     "ties": sum(1 for t in ok if t["verdict"] == "tie"),
                     "only_entry": sum(1 for t in ok if t["verdict"] == "only_entry"),
@@ -297,11 +316,11 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
         "index.html": render.page(data, full=True, site_url=site_url),
         "robots.txt": "User-agent: *\nAllow: /\n",
     }
-    out_dir.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
         tmp = out_dir / (name + ".tmp")
         tmp.write_text(text, encoding="utf-8")
         tmp.replace(out_dir / name)
+    write_status("CHANGED", stamp)
     (run_dir / "fragment.html").write_text(render.page(data, full=False), encoding="utf-8")
     return {"result": "CHANGED", "run_id": run_id, "gate": gate, "fingerprint": fp,
             "changes": len(changes), "fragment": str(run_dir / "fragment.html")}

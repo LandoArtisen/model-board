@@ -2,12 +2,13 @@
 
 > Which of Google (Gemini), OpenAI (ChatGPT) and Anthropic (Claude) has the best model for each task type: design, math, coding, writing, business, images, video, vision, search, agents and languages. Checked every 12 hours. Republished only when a result changes.
 
-Last change: 2026-11-30T00:18:10Z
+Last change: 2026-11-30T01:05:57Z
 
 ## Data
 
 - [best.json](https://models.areost.com/best.json): every task with the winner, each lab's best model, scores, confidence ranges, verdict and source.
 - [best.md](https://models.areost.com/best.md): the same as Markdown tables.
+- [status.json](https://models.areost.com/status.json): when the last 12-hour check ran, and whether it changed anything.
 
 ## How to read it
 

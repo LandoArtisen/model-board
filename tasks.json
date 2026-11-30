@@ -62,5 +62,15 @@
     {"id": "japanese", "group": "lang", "label": "Japanese", "what": "Prompts in Japanese.", "config": "text_style_control", "category": "japanese"},
     {"id": "korean", "group": "lang", "label": "Korean", "what": "Prompts in Korean.", "config": "text_style_control", "category": "korean"},
     {"id": "chinese", "group": "lang", "label": "Chinese", "what": "Prompts in Chinese.", "config": "text_style_control", "category": "chinese"}
+  ],
+  "intents": [
+    {"label": "Build a website", "tasks": ["web-design", "mockup-to-site", "react", "html"]},
+    {"label": "Write code", "tasks": ["coding", "software-it", "agents"]},
+    {"label": "Write something", "tasks": ["creative-writing", "writing", "business-pitch"]},
+    {"label": "Do math", "tasks": ["math", "math-work", "science"]},
+    {"label": "Make an image", "tasks": ["text-to-image", "image-edit"]},
+    {"label": "Make a video", "tasks": ["text-to-video", "image-to-video", "video-edit"]},
+    {"label": "Research a topic", "tasks": ["search", "documents", "expert"]},
+    {"label": "Read a photo or PDF", "tasks": ["vision", "ocr", "diagrams", "documents"]}
   ]
 }

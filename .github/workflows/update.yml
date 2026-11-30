@@ -1,5 +1,5 @@
 name: Update Model Board
-# Twice a day. Commits docs/ only when a result changed; GitHub Pages then republishes.
+# Twice a day. The page and data files change only when a result changed; status.json records every check.
 # A failed fetch exits 2 and commits nothing, so the live site stays as it was.
 on:
   schedule:
@@ -32,9 +32,10 @@ jobs:
         run: python tests/test_build.py "$(ls -d runs/*/raw | tail -1)"
       - name: Commit only if the site changed
         run: |
-          if [ -z "$(git status --porcelain -- docs)" ]; then echo "No change."; exit 0; fi
+          # docs/status.json is rewritten on every good run, so there is a commit per check.
+          if [ -z "$(git status --porcelain -- docs)" ]; then echo "Nothing written."; exit 0; fi
           git config user.name "model-board-bot"
           git config user.email "model-board-bot@users.noreply.github.com"
           git add docs
-          git commit -m "Board update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -m "Board $(tail -1 build.log | grep -q CHANGED && echo update || echo check) $(date -u +%Y-%m-%dT%H:%MZ)"
           git push

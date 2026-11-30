@@ -3,7 +3,7 @@
 Which of Google, OpenAI and Anthropic has the best model for each task type.
 
 - **Page for people:** `docs/index.html`
-- **For LLMs and scripts:** `docs/best.json`, `docs/best.md`, `docs/llms.txt`
+- **For LLMs and scripts:** `docs/best.json`, `docs/best.md`, `docs/status.json` (last check), `docs/llms.txt`
 - **Source:** the official [Arena Leaderboard Dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) (CC BY 4.0)
 
 ## Run
