@@ -33,13 +33,27 @@ DATASET_URL = f"https://huggingface.co/datasets/{DATASET}"
 INDEX_URL = f"https://huggingface.co/api/datasets/{DATASET}/parquet"
 META_URL = f"https://huggingface.co/api/datasets/{DATASET}"
 UA = "model-board-fetcher/1.0"
-LABS = ("google", "openai", "anthropic")
+TOP_N = 3  # labs shown per task
+
+# How a lab's id in the source is written out. Anything not listed is title-cased ("moonshot" -> "Moonshot").
+# Only spelling and capitals are changed here; no id is expanded into a name the source does not give.
+LAB_SPELLING = {"openai": "OpenAI", "xai": "xAI", "bytedance": "ByteDance", "deepseek": "DeepSeek", "minimax": "MiniMax",
+                "ibm": "IBM", "nvidia": "NVIDIA", "bfl": "BFL", "allenai": "AllenAI", "stepfun": "StepFun", "openbmb": "OpenBMB",
+                "opengvlab": "OpenGVLab", "hidream": "HiDream", "llava": "LLaVA"}
+
+
+def lab_name(org):
+    if not org:
+        return "Unlisted lab"
+    if org in LAB_SPELLING:
+        return LAB_SPELLING[org]
+    return " ".join("AI" if w.lower() == "ai" else (w if any(c.isupper() for c in w) else w.capitalize()) for w in org.replace("-", " ").split())
 
 # Rules fixed before any outcome was looked at.
 STALE_DAYS = 45        # a board older than this is flagged as old data
 MIN_CATEGORY_ROWS = 5  # fewer ranked models than this is not a board
 MIN_RESOLVED = 0.8     # below this share of resolved tasks the run fails
-FORMAT_VERSION = "4"   # bump to force a rewrite of the data files after a format change
+FORMAT_VERSION = "5"   # bump to force a rewrite of the data files after a format change
 
 
 TRACKING_SINCE = "2026-11-29"  # first day the board was published; changes are logged from here
@@ -133,8 +147,7 @@ def resolve_task(task, boards, manifest, today):
     out = {
         "id": task["id"], "label": task["label"], "group": task["group"], "what": task["what"],
         "status": "unchecked", "verdict": None, "winner": None, "tied_with": [],
-        "gap_to_next": None, "labs": {lab: None for lab in LABS},
-        "all_labs_position": None, "all_labs_top": None,
+        "gap_to_next": None, "next_high": None, "top": [], "also_in_range": [], "labs_ranked": None,
         "source": {"config": task["config"], "category": task["category"],
                    "published": None, "models_ranked": None, "stale": None},
         "reason": None,
@@ -161,29 +174,29 @@ def resolve_task(task, boards, manifest, today):
         return out
     out["source"]["stale"] = age > STALE_DAYS
 
+    # Each lab is represented by its highest-scoring model. A row with no lab named stands on its own.
     best = {}
     for r in cat:
-        if r["org"] in LABS and (r["org"] not in best or r["score"] > best[r["org"]]["score"]):
-            best[r["org"]] = r
-    if not best:
-        out["reason"] = "None of the three labs has an entry on this board."
-        return out
-    for lab, r in best.items():
-        out["labs"][lab] = {k: r[k] for k in ("model", "score", "ci_low", "ci_high", "votes")}
-
-    order = sorted(best, key=lambda lab: -best[lab]["score"])
-    lead = best[order[0]]
-    out["winner"] = {"lab": order[0], **out["labs"][order[0]]}
-    # Tie rule: another lab's best model is tied when its upper bound reaches the leader's lower bound.
-    out["tied_with"] = [lab for lab in order[1:] if best[lab]["ci_high"] >= lead["ci_low"]]
-    if len(order) == 1:
+        key = r["org"] or "?" + r["model"]
+        if key not in best or r["score"] > best[key]["score"]:
+            best[key] = r
+    ranked = sorted(best.values(), key=lambda r: -r["score"])
+    entry = lambda r, rank: {"rank": rank, "lab": r["org"] or "unlisted", "lab_name": lab_name(r["org"]),
+                             **{k: r[k] for k in ("model", "score", "ci_low", "ci_high", "votes")}}
+    lead = ranked[0]
+    out["labs_ranked"] = len(ranked)
+    out["top"] = [entry(r, i + 1) for i, r in enumerate(ranked[:TOP_N])]
+    out["winner"] = {k: v for k, v in out["top"][0].items() if k != "rank"}
+    # Tie rule, over EVERY lab on the board: a lab is in range when its upper bound reaches the leader's lower bound.
+    in_range = [(i + 1, r) for i, r in enumerate(ranked) if i > 0 and r["ci_high"] >= lead["ci_low"]]
+    out["tied_with"] = [r["org"] or "unlisted" for _, r in in_range]
+    out["also_in_range"] = [entry(r, rank) for rank, r in in_range if rank > TOP_N]
+    if len(ranked) == 1:
         out["verdict"] = "only_entry"
     else:
-        out["verdict"] = "tie" if out["tied_with"] else "clear"
-        out["gap_to_next"] = lead["score"] - best[order[1]]["score"]
-    top = max(cat, key=lambda r: r["score"])
-    out["all_labs_position"] = 1 + sum(1 for r in cat if r["score"] > lead["score"])
-    out["all_labs_top"] = {"model": top["model"], "organization": top["org"] or "unknown", "score": top["score"]}
+        out["verdict"] = "tie" if in_range else "clear"
+        out["gap_to_next"] = lead["score"] - ranked[1]["score"]
+        out["next_high"] = max(r["ci_high"] for r in ranked[1:])
     out["status"] = "ok"
     return out
 
@@ -235,7 +248,7 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
         "configs_total": len(configs),
         "bytes_fetched": sum(m.get("bytes", 0) for m in manifest.values()),
         "tasks_ok": len(ok), "tasks_total": len(tasks),
-        "labs_seen": sorted({lab for t in ok for lab in LABS if t["labs"][lab]}),
+        "labs_seen": sorted({e["lab"] for t in ok for e in t["top"]}),
     }
     (run_dir / "manifest.json").write_text(json.dumps({"gate": gate, "sources": manifest}, indent=2))
     problems = []
@@ -243,8 +256,8 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
         problems.append("zero bytes fetched")
     if len(ok) < MIN_RESOLVED * len(tasks):
         problems.append(f"only {len(ok)}/{len(tasks)} tasks resolved")
-    if set(gate["labs_seen"]) != set(LABS):
-        problems.append(f"labs seen {gate['labs_seen']}, expected all of {list(LABS)}")
+    if len(gate["labs_seen"]) < TOP_N:
+        problems.append(f"only {len(gate['labs_seen'])} lab(s) seen across all tasks: {gate['labs_seen']}")
     if problems:
         raise BuildError("; ".join(problems) + f" (see {run_dir / 'manifest.json'})")
 
@@ -277,20 +290,29 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
     changes = (prev or {}).get("changes", [])
     if prev:
         changes = (diff_changes(prev.get("tasks", []), tasks, stamp) + changes)[:200]
-    # A board where only one of the three labs is ranked is not a lead over anyone; it is counted on its own.
-    leads = {lab: sum(1 for t in ok if t["verdict"] == "clear" and t["winner"]["lab"] == lab) for lab in LABS}
+    # A board with a single lab on it is not a lead over anyone; it is counted on its own.
+    leads = {}
+    for t in ok:
+        if t["verdict"] == "clear":
+            leads[t["winner"]["lab"]] = leads.get(t["winner"]["lab"], 0) + 1
+    labs = {}
+    for t in ok:
+        for e_ in t["top"] + t["also_in_range"]:
+            labs.setdefault(e_["lab"], {"name": e_["lab_name"], "top3": 0})
+        for e_ in t["top"]:
+            labs[e_["lab"]]["top3"] += 1
     data = {
         "name": "Model Board",
-        "schema": 1,
+        "schema": 2,
         "updated_at": stamp,
         "tracking_since": (prev or {}).get("tracking_since") or TRACKING_SINCE,
         "run_id": run_id,
         "fingerprint": fp,
-        "scope": "Compares Google, OpenAI and Anthropic models only. Other labs are not ranked here; "
-                 "all_labs_position shows where the winner sits among every lab on the source board.",
+        "scope": "Every lab on each Arena board is considered, each by its highest-scoring model. "
+                 "tasks[].top holds the three highest labs; also_in_range holds lower-ranked labs whose range still reaches the leader.",
         "method": {
-            "winner": "For each task, each lab's highest-scoring model on the source board is taken. The lab with the highest score is the winner.",
-            "tie": "verdict is 'tie' when another lab's best model has an upper confidence bound at or above the winner's lower bound; tied_with lists those labs.",
+            "winner": "For each task, each lab's highest-scoring model on the source board is taken. The lab with the highest score is the leader; top lists the three highest.",
+            "tie": "verdict is 'tie' when any other lab's best model has an upper confidence bound at or above the leader's lower bound; tied_with lists every such lab, including ones outside the top three.",
             "stale": f"source.stale is true when the board was published more than {STALE_DAYS} days before the run.",
             "refresh": "Checked every 12 hours. Republished only when a result changes.",
             "caution": "Arena scores are crowd preference votes (agent tasks: scores from real sessions). They show which answers people prefer, not verified accuracy.",
@@ -300,7 +322,7 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
             "url": DATASET_URL, "leaderboard_url": "https://arena.ai/leaderboard",
             "license": "CC BY 4.0", **meta,
         },
-        "labs": cfg["labs"],
+        "labs": labs,
         "groups": cfg["groups"],
         "audiences": cfg.get("audiences", []),
         "summary": {"clear_leads": leads,

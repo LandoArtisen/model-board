@@ -1,6 +1,6 @@
 # Model Board
 
-Which of Google, OpenAI and Anthropic has the best model for each task type. Live at https://models.areost.com
+Which AI labs have the best model for each task type: the top three on every board, whoever they are. Live at https://models.areost.com
 
 ## Two parts
 
@@ -27,12 +27,13 @@ After a page change: run the build and commit `docs/index.html` and `docs/assets
 
 ## Rules (set before any result was looked at)
 
-- Leader = the lab whose best model has the highest score on that Arena board.
-- Too close to call = another lab's upper bound reaches the leader's lower bound.
-- One lab only = the other two labs are not on that board; not counted as a win.
+- Every lab on an Arena board is ranked by its best model. The page shows the top three.
+- Leader = the lab with the highest score.
+- Too close to call = any other lab's upper bound reaches the leader's lower bound, including labs ranked fourth or lower.
+- One lab only = no other lab is on that board; not counted as a win.
 - Old data = board published more than 45 days before the run.
 - A task whose board cannot be read is listed as not checked, never dropped.
-- A run fails, and the data stays as it was, if nothing was fetched, fewer than 80% of tasks resolved, or a lab is missing everywhere.
+- A run fails, and the data stays as it was, if nothing was fetched, fewer than 80% of tasks resolved, or fewer than three labs are seen.
 
 The page works out each result from the ranges itself. `npm test` proves it reaches the same verdict as the pipeline on every live task.
 

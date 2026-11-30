@@ -1,7 +1,6 @@
 """Turns the board data into the plain files for LLMs (best.md, llms.txt). The page is the React app in src/."""
 import html
 
-LABS = ("google", "openai", "anthropic")
 e = html.escape
 
 
@@ -12,62 +11,50 @@ def num(x):
     return f"{x:,.0f}" if abs(x) >= 20 else f"{x:.3f}"
 
 
-def lab_name(data, lab):
-    return data["labs"][lab]["name"]
-
-
 def verdict_text(data, t):
     if t["status"] != "ok":
         return "Not checked"
     if t["verdict"] == "clear":
         return "Clear lead"
     if t["verdict"] == "only_entry":
-        return "Only one of the three labs is ranked"
-    return "Too close to call with " + " and ".join(lab_name(data, x) for x in t["tied_with"])
-
-
-def position_text(data, t):
-    pos, top = t["all_labs_position"], t["all_labs_top"]
-    if pos == 1:
-        return "Also first among all labs on this board."
-    return f"Number {pos} among all labs. The board leader is {top['model']} ({top['organization']})."
+        return "Only one lab is ranked"
+    n = len(t["tied_with"])
+    return f"Too close to call ({n} other lab{'' if n == 1 else 's'} within range)"
 
 
 # ---------------------------------------------------------------- plain files
 
 def markdown(data, site_url=""):
     s = data["summary"]
+    cell = lambda x: f"{x['lab_name']}: {x['model']}, {num(x['score'])} ({num(x['ci_low'])} to {num(x['ci_high'])})"
+    leads = sorted(s["clear_leads"].items(), key=lambda kv: (-kv[1], kv[0]))
     out = [
         "# Model Board: which model is best for what",
         "",
         f"Last change: {data['updated_at']}. Checked every 12 hours. Republished only when a result changes.",
         "",
-        "Scope: Google, OpenAI and Anthropic only.",
+        "Scope: every lab on each Arena board, each by its highest-scoring model. The three highest are shown per task.",
         f"Source: {data['source']['name']}, {data['source']['url']} ({data['source']['license']}).",
         "Scores are crowd preference votes on Arena, not verified accuracy.",
-        "A tie means the confidence ranges of the labs' best models overlap.",
+        "A tie means another lab's confidence range reaches the leader's range.",
         "",
-        "Clear leads: " + ", ".join(f"{lab_name(data, lab)} {s['clear_leads'][lab]}" for lab in LABS)
-        + f". Too close to call: {s['ties']}. Only one of the three labs ranked: {s.get('only_entry', 0)}. Not checked: {s['unchecked']}.",
+        "Clear leads: " + (", ".join(f"{data['labs'][lab]['name']} {n}" for lab, n in leads) or "none")
+        + f". Too close to call: {s['ties']}. Only one lab ranked: {s.get('only_entry', 0)}. Not checked: {s['unchecked']}.",
         "",
     ]
     for g in data["groups"]:
         rows = [t for t in data["tasks"] if t["group"] == g["id"]]
         if not rows:
             continue
-        out += [f"## {g['label']}", "", "| Task | Best model | Lab | Score | Verdict | Other labs' best | Published |", "|---|---|---|---|---|---|---|"]
+        out += [f"## {g['label']}", "", "| Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |", "|---|---|---|---|---|---|---|---|"]
         for t in rows:
             if t["status"] != "ok":
-                out.append(f"| {t['label']} | UNCHECKED | | | {t['reason']} | | |")
+                out.append(f"| {t['label']} | UNCHECKED: {t['reason']} | | | | | | |")
                 continue
-            w = t["winner"]
-            others = "; ".join(
-                f"{lab_name(data, lab)}: {t['labs'][lab]['model']} ({num(t['labs'][lab]['score'])})" if t["labs"][lab]
-                else f"{lab_name(data, lab)}: no entry"
-                for lab in LABS if lab != w["lab"])
+            top = [cell(x) for x in t["top"]] + [""] * (3 - len(t["top"]))
+            also = ", ".join(x["lab_name"] for x in t["also_in_range"]) or "none"
             old = " (old data)" if t["source"]["stale"] else ""
-            out.append(f"| {t['label']} | {w['model']} | {lab_name(data, w['lab'])} | {num(w['score'])} "
-                       f"({num(w['ci_low'])} to {num(w['ci_high'])}) | {verdict_text(data, t)} | {others} | {t['source']['published']}{old} |")
+            out.append(f"| {t['label']} | {verdict_text(data, t)} | {top[0]} | {top[1]} | {top[2]} | {also} | {t['labs_ranked']} | {t['source']['published']}{old} |")
         out.append("")
     if data["changes"]:
         out += ["## Recent changes", ""]
@@ -83,7 +70,7 @@ def llms_txt(data, site_url=""):
     return "\n".join([
         "# Model Board",
         "",
-        "> Which of Google (Gemini), OpenAI (ChatGPT) and Anthropic (Claude) has the best model for each task type: "
+        "> Which AI labs have the best model for each task type, with the top three on every board: "
         "design, math, coding, writing, business, images, video, vision, search, agents and languages. "
         "Checked every 12 hours. Republished only when a result changes.",
         "",
@@ -91,15 +78,17 @@ def llms_txt(data, site_url=""):
         "",
         "## Data",
         "",
-        f"- [best.json]({base}best.json): every task with the winner, each lab's best model, scores, confidence ranges, verdict and source.",
+        f"- [best.json]({base}best.json): every task with its top three labs, each lab's best model, scores, confidence ranges, verdict and source.",
         f"- [best.md]({base}best.md): the same as Markdown tables.",
         f"- [status.json]({base}status.json): when the last 12-hour check ran, and whether it changed anything.",
         "",
         "## How to read it",
         "",
-        "- tasks[].winner is the best model among the three labs only. all_labs_position says where it sits among every lab.",
-        "- verdict 'tie' means another lab's best model overlaps the winner's confidence range. Say it is too close to call.",
-        "- verdict 'only_entry' means only one of the three labs is on that board. It is not a win over the other two.",
+        "- tasks[].top lists the three highest-scoring labs on that board, each by its best model. tasks[].winner is the first of them.",
+        "- Every lab on the board is considered, not a fixed set. labs_ranked says how many there were.",
+        "- verdict 'tie' means another lab's best model overlaps the leader's confidence range. Say it is too close to call.",
+        "- also_in_range lists labs ranked fourth or lower that still overlap the leader. A tie can involve more than three labs.",
+        "- verdict 'only_entry' means only one lab is on that board. It is not a win over anyone.",
         "- status 'unchecked' means the source could not be read. Do not report a winner for that task.",
         "- source.stale true means the board is more than 45 days old.",
         "- Scores are crowd preference votes from Arena (agent tasks: scores from real sessions). They are not accuracy tests.",

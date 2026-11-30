@@ -1,20 +1,22 @@
 # Model Board
 
-> Which of Google (Gemini), OpenAI (ChatGPT) and Anthropic (Claude) has the best model for each task type: design, math, coding, writing, business, images, video, vision, search, agents and languages. Checked every 12 hours. Republished only when a result changes.
+> Which AI labs have the best model for each task type, with the top three on every board: design, math, coding, writing, business, images, video, vision, search, agents and languages. Checked every 12 hours. Republished only when a result changes.
 
-Last change: 2026-11-30T01:38:01Z
+Last change: 2026-11-30T05:17:20Z
 
 ## Data
 
-- [best.json](https://models.areost.com/best.json): every task with the winner, each lab's best model, scores, confidence ranges, verdict and source.
+- [best.json](https://models.areost.com/best.json): every task with its top three labs, each lab's best model, scores, confidence ranges, verdict and source.
 - [best.md](https://models.areost.com/best.md): the same as Markdown tables.
 - [status.json](https://models.areost.com/status.json): when the last 12-hour check ran, and whether it changed anything.
 
 ## How to read it
 
-- tasks[].winner is the best model among the three labs only. all_labs_position says where it sits among every lab.
-- verdict 'tie' means another lab's best model overlaps the winner's confidence range. Say it is too close to call.
-- verdict 'only_entry' means only one of the three labs is on that board. It is not a win over the other two.
+- tasks[].top lists the three highest-scoring labs on that board, each by its best model. tasks[].winner is the first of them.
+- Every lab on the board is considered, not a fixed set. labs_ranked says how many there were.
+- verdict 'tie' means another lab's best model overlaps the leader's confidence range. Say it is too close to call.
+- also_in_range lists labs ranked fourth or lower that still overlap the leader. A tie can involve more than three labs.
+- verdict 'only_entry' means only one lab is on that board. It is not a win over anyone.
 - status 'unchecked' means the source could not be read. Do not report a winner for that task.
 - source.stale true means the board is more than 45 days old.
 - Scores are crowd preference votes from Arena (agent tasks: scores from real sessions). They are not accuracy tests.

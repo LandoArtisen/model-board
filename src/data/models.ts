@@ -2,7 +2,8 @@
 // There is no sample data here: everything comes from /best.json and /status.json, which build.py
 // writes twice a day.
 
-export type LabId = 'Google' | 'Anthropic' | 'OpenAI';
+/** A lab's display name, as best.json gives it. Any lab on a board can appear; there is no fixed set. */
+export type LabId = string;
 
 /** 'All', or the id of a user type from best.json `audiences`. */
 export type RoleId = string;
@@ -32,9 +33,12 @@ export interface TaskBenchmark {
   modelsRanked: number;
   entries: ModelEntry[];
   stale: boolean;
-  /** Where the leader sits among every lab on the source board, not only these three. */
-  allLabsPosition: number | null;
-  allLabsTop: string | null;
+  /** How many labs the source board ranks. The card shows the top three of them. */
+  labsRanked: number;
+  /** Labs ranked fourth or lower whose range still reaches the leader's. They make a result too close to call. */
+  alsoInRange: { lab: LabId; model: string; rank: number }[];
+  /** The highest upper bound among every lab except the leader, including labs outside the top three. */
+  nextHigh: number | null;
   /** The verdict the pipeline reached, kept so the page can be checked against it. */
   pipelineVerdict: 'clear' | 'tie' | 'only_entry';
   /** When this task's result last changed, if a change has been logged. */
@@ -51,6 +55,8 @@ export interface BoardData {
   tasks: TaskBenchmark[];
   roles: RoleOption[];
   unchecked: { id: string; title: string; reason: string }[];
+  /** Labs that reach a top three or a tie somewhere on the board. */
+  labCount: number;
   updatedOn: string;
   trackingSince: string;
   publishedRange: string;
@@ -64,44 +70,39 @@ export interface BoardStatus {
   result: string;
 }
 
-export const LAB_META: Record<
-  LabId,
-  {
-    name: LabId;
-    textClass: string;
-    barClass: string;
-    dotClass: string;
-    ringClass: string;
-    softBgClass: string;
-  }
-> = {
-  Google: {
-    name: 'Google',
-    textClass: 'text-blue-700',
-    barClass: 'bg-blue-600',
-    dotClass: 'bg-blue-600',
-    ringClass: 'ring-blue-600/25',
-    softBgClass: 'bg-blue-50/70',
-  },
-  Anthropic: {
-    name: 'Anthropic',
-    textClass: 'text-amber-800',
-    barClass: 'bg-amber-700',
-    dotClass: 'bg-amber-700',
-    ringClass: 'ring-amber-700/25',
-    softBgClass: 'bg-amber-50/70',
-  },
-  OpenAI: {
-    name: 'OpenAI',
-    textClass: 'text-teal-800',
-    barClass: 'bg-teal-700',
-    dotClass: 'bg-teal-700',
-    ringClass: 'ring-teal-700/25',
-    softBgClass: 'bg-teal-50/70',
-  },
-};
+export interface LabStyle {
+  textClass: string;
+  barClass: string;
+}
 
-const LAB_BY_KEY: Record<string, LabId> = { google: 'Google', anthropic: 'Anthropic', openai: 'OpenAI' };
+/* Any lab can appear. The three best-known keep the colours they had; the rest take the next free
+   colour, in order of how often they reach a top three, so two labs on one card rarely look alike.
+   Green and amber are left out: the plot uses them for the gap and the overlap. */
+const FIXED_STYLES: Record<string, LabStyle> = {
+  Google: { textClass: 'text-blue-700', barClass: 'bg-blue-600' },
+  Anthropic: { textClass: 'text-orange-800', barClass: 'bg-orange-700' },
+  OpenAI: { textClass: 'text-teal-800', barClass: 'bg-teal-700' },
+};
+const PALETTE: LabStyle[] = [
+  { textClass: 'text-violet-700', barClass: 'bg-violet-600' },
+  { textClass: 'text-rose-700', barClass: 'bg-rose-600' },
+  { textClass: 'text-cyan-800', barClass: 'bg-cyan-700' },
+  { textClass: 'text-fuchsia-700', barClass: 'bg-fuchsia-600' },
+  { textClass: 'text-indigo-700', barClass: 'bg-indigo-600' },
+  { textClass: 'text-pink-700', barClass: 'bg-pink-600' },
+  { textClass: 'text-sky-800', barClass: 'bg-sky-700' },
+  { textClass: 'text-purple-800', barClass: 'bg-purple-700' },
+  { textClass: 'text-red-800', barClass: 'bg-red-700' },
+  { textClass: 'text-stone-700', barClass: 'bg-stone-600' },
+];
+const FALLBACK_STYLE: LabStyle = { textClass: 'text-slate-700', barClass: 'bg-slate-600' };
+let labStyles: Record<string, LabStyle> = { ...FIXED_STYLES };
+
+/** Colour for a lab's name and its mark on the plot. */
+export function labMeta(lab: LabId): LabStyle {
+  return labStyles[lab] ?? FALLBACK_STYLE;
+}
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** "2026-11-22" or an ISO timestamp -> "22 Nov 2026" */
@@ -117,13 +118,14 @@ export function splitModel(name: string): { model: string; setting?: string } {
 }
 
 /* The shape of /best.json, as written by build.py. Only the fields the page reads. */
-interface RawLab { model: string; score: number; ci_low: number; ci_high: number; votes: number | null }
+interface RawLab { rank: number; lab: string; lab_name: string; model: string; score: number; ci_low: number; ci_high: number; votes: number | null }
 interface RawTask {
   id: string; label: string; group: string; what: string; status: string; reason: string | null;
   verdict: 'clear' | 'tie' | 'only_entry' | null;
-  labs: Record<string, RawLab | null>;
-  all_labs_position: number | null;
-  all_labs_top: { model: string; organization: string } | null;
+  top: RawLab[];
+  also_in_range: RawLab[];
+  labs_ranked: number | null;
+  next_high: number | null;
   source: { config: string; category: string; published: string | null; models_ranked: number | null; stale: boolean | null };
 }
 export interface RawBoard {
@@ -131,6 +133,7 @@ export interface RawBoard {
   tracking_since?: string;
   source: { name: string; url: string; license: string };
   groups: { id: string; label: string }[];
+  labs?: Record<string, { name: string; top3: number }>;
   audiences?: { id: string; label: string; note?: string; tasks: string[] }[];
   tasks: RawTask[];
   changes?: { date: string; task: string }[];
@@ -143,12 +146,9 @@ export function adaptBoard(raw: RawBoard): BoardData {
   const unchecked: BoardData['unchecked'] = [];
 
   for (const t of raw.tasks) {
-    const entries: ModelEntry[] = [];
-    for (const [key, v] of Object.entries(t.labs)) {
-      const lab = LAB_BY_KEY[key];
-      if (!lab || !v) continue;
-      entries.push({ lab, ...splitModel(v.model), score: v.score, low: v.ci_low, high: v.ci_high, votes: v.votes });
-    }
+    const entries: ModelEntry[] = (t.top ?? []).map((v) => ({
+      lab: v.lab_name, ...splitModel(v.model), score: v.score, low: v.ci_low, high: v.ci_high, votes: v.votes,
+    }));
     if (t.status !== 'ok' || !t.verdict || entries.length === 0 || !t.source.published) {
       unchecked.push({ id: t.id, title: t.label, reason: t.reason ?? 'The source could not be read on the last check.' });
       continue;
@@ -166,18 +166,30 @@ export function adaptBoard(raw: RawBoard): BoardData {
       modelsRanked: t.source.models_ranked ?? 0,
       entries,
       stale: Boolean(t.source.stale),
-      allLabsPosition: t.all_labs_position,
-      allLabsTop: t.all_labs_top ? `${t.all_labs_top.model} (${t.all_labs_top.organization})` : null,
+      labsRanked: t.labs_ranked ?? entries.length,
+      alsoInRange: (t.also_in_range ?? []).map((v) => ({ lab: v.lab_name, model: v.model, rank: v.rank })),
+      nextHigh: t.next_high,
       pipelineVerdict: t.verdict,
       changedOn: changed ? formatDay(changed.date) : null,
     });
   }
+
+  // Colours: fixed for the three long-standing labs, then the palette in order of top-three appearances.
+  const seen = new Map<string, number>();
+  for (const task of tasks) for (const en of task.entries) seen.set(en.lab, (seen.get(en.lab) ?? 0) + 1);
+  for (const task of tasks) for (const en of task.alsoInRange) if (!seen.has(en.lab)) seen.set(en.lab, 0);
+  labStyles = { ...FIXED_STYLES };
+  [...seen.entries()]
+    .filter(([lab]) => !FIXED_STYLES[lab])
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .forEach(([lab], i) => { labStyles[lab] = i < PALETTE.length ? PALETTE[i] : FALLBACK_STYLE; });
 
   const days = raw.tasks.map((t) => t.source.published).filter((d): d is string => Boolean(d)).sort();
   const publishedRange = days.length === 0 ? 'unknown' : days[0] === days[days.length - 1] ? formatDay(days[0]) : `${formatDay(days[0])} to ${formatDay(days[days.length - 1])}`;
 
   return {
     tasks,
+    labCount: seen.size,
     roles: [{ id: 'All', label: 'All roles' }, ...audiences.map((a) => ({ id: a.id, label: a.label, note: a.note }))],
     unchecked,
     updatedOn: formatDay(raw.updated_at),

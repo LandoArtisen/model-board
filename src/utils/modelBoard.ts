@@ -8,8 +8,10 @@ export interface EvaluatedTask {
   sortedEntries: ModelEntry[];
   leader: ModelEntry;
   runnerUp: ModelEntry | null;
-  /** The other lab whose range reaches highest. It, not the runner-up on score, decides how wide the gap is. */
-  nearest: ModelEntry | null;
+  /** The highest upper bound among every other lab on the board (not only the three shown). It decides how wide the gap is. */
+  nearestHigh: number | null;
+  /** Labs within the leader's range: the shown ones first, then any ranked fourth or lower. */
+  contenderLabs: LabId[];
   contenders: ModelEntry[];
   scoreGap: number;
   intervalGap: number;
@@ -47,6 +49,8 @@ export interface BoardSummary {
   oneLab: number;
   leadsByLab: Record<LabId, number>;
   contenderByLab: Record<LabId, number>;
+  /** Labs ordered by how many shown tasks they are top tier on, then by clear leads. */
+  labsByCoverage: LabId[];
   takeaway: string;
 }
 
@@ -83,14 +87,15 @@ export function evaluateTaskOutcome(task: TaskBenchmark): EvaluatedTask {
   const leader = sortedEntries[0];
   const runnerUp = sortedEntries[1] ?? null;
 
-  if (!runnerUp) {
+  if (!runnerUp || task.labsRanked <= 1) {
     return {
       task,
       outcome: 'one-lab',
       sortedEntries,
       leader,
       runnerUp: null,
-      nearest: null,
+      nearestHigh: null,
+      contenderLabs: [leader.lab],
       contenders: [leader],
       scoreGap: 0,
       intervalGap: 0,
@@ -101,9 +106,12 @@ export function evaluateTaskOutcome(task: TaskBenchmark): EvaluatedTask {
 
   const contenders = sortedEntries.filter((entry) => entry.high >= leader.low);
   const scoreGap = Number((leader.score - runnerUp.score).toFixed(4));
-  const nearest = sortedEntries.slice(1).reduce((a, b) => (b.high > a.high ? b : a));
-  const intervalGap = Number((leader.low - nearest.high).toFixed(4));
-  const isClearLead = contenders.length === 1;
+  const shownHigh = Math.max(...sortedEntries.slice(1).map((entry) => entry.high));
+  const nearestHigh = Math.max(shownHigh, task.nextHigh ?? shownHigh);
+  const intervalGap = Number((leader.low - nearestHigh).toFixed(4));
+  // A lab ranked fourth or lower can still reach the leader's range, so the three shown are not the whole story.
+  const contenderLabs = [...contenders.map((c) => c.lab), ...task.alsoInRange.map((c) => c.lab)];
+  const isClearLead = contenderLabs.length === 1;
 
   if (isClearLead) {
     return {
@@ -112,20 +120,25 @@ export function evaluateTaskOutcome(task: TaskBenchmark): EvaluatedTask {
       sortedEntries,
       leader,
       runnerUp,
-      nearest,
+      nearestHigh,
+      contenderLabs,
       contenders,
       scoreGap,
       intervalGap,
       marginLabel: formatMargin(scoreGap, task.unit),
-      explanation: `${leader.lab}'s whole range sits above the others. ${nearest.lab}'s range stops ${gapWords(intervalGap, task.unit)} short of it.`,
+      explanation: `${leader.lab}'s whole range sits above every other lab on this board. The nearest range stops ${gapWords(intervalGap, task.unit)} short of it.`,
     };
   }
 
-  const otherLabs = contenders.slice(1).map((c) => c.lab);
+  const otherLabs = contenderLabs.slice(1);
+  const named = otherLabs.slice(0, 3);
+  const rest = otherLabs.length - named.length;
   const joinedOthers =
-    otherLabs.length === 1
-      ? otherLabs[0]
-      : `${otherLabs.slice(0, -1).join(', ')} and ${otherLabs[otherLabs.length - 1]}`;
+    rest > 0
+      ? `${named.join(', ')} and ${rest} more ${rest === 1 ? 'lab' : 'labs'}`
+      : named.length === 1
+        ? named[0]
+        : `${named.slice(0, -1).join(', ')} and ${named[named.length - 1]}`;
 
   return {
     task,
@@ -133,17 +146,18 @@ export function evaluateTaskOutcome(task: TaskBenchmark): EvaluatedTask {
     sortedEntries,
     leader,
     runnerUp,
-    nearest,
+    nearestHigh,
+    contenderLabs,
     contenders,
     scoreGap,
     intervalGap,
-    marginLabel: `${contenders.length}-way overlap`,
-    explanation: `${joinedOthers}'s range${otherLabs.length > 1 ? 's reach' : ' reaches'} into ${leader.lab}'s. The scores are ${gapWords(scoreGap, task.unit)} apart, which is less than the uncertainty, so this board cannot separate them.`,
+    marginLabel: `${contenderLabs.length}-way overlap`,
+    explanation: `${otherLabs.length > 1 ? `The ranges of ${joinedOthers} reach` : `${joinedOthers}'s range reaches`} into ${leader.lab}'s. The scores are ${gapWords(scoreGap, task.unit)} apart, which is less than the uncertainty, so this board cannot separate them.`,
   };
 }
 
 export function computeRangeScale(evaluated: EvaluatedTask): RangePlotMetrics {
-  const { sortedEntries, leader, nearest, outcome, contenders } = evaluated;
+  const { sortedEntries, leader, nearestHigh, outcome, contenders } = evaluated;
   const rawMin = Math.min(...sortedEntries.map((e) => e.low));
   const rawMax = Math.max(...sortedEntries.map((e) => e.high));
   const span = Math.max(rawMax - rawMin, evaluated.task.unit === 'ips' ? 0.01 : 20);
@@ -158,8 +172,8 @@ export function computeRangeScale(evaluated: EvaluatedTask): RangePlotMetrics {
   let bandStartPct = leaderLowPct;
   let bandWidthPct = 0;
 
-  if (nearest) {
-    const runnerHighPct = toPct(nearest.high);
+  if (nearestHigh !== null) {
+    const runnerHighPct = toPct(nearestHigh);
     if (outcome === 'clear-lead') {
       bandStartPct = runnerHighPct;
       bandWidthPct = Math.max(0, leaderLowPct - runnerHighPct);
@@ -201,7 +215,7 @@ export function filterTasks(tasks: EvaluatedTask[], filters: FilterState): Evalu
     }
 
     if (filters.labLens) {
-      const isTopTier = item.contenders.some((c) => c.lab === filters.labLens);
+      const isTopTier = item.contenderLabs.includes(filters.labLens);
       if (!isTopTier) {
         return false;
       }
@@ -230,8 +244,9 @@ export function computeBoardSummary(
   roleLabel: string | null,
   labLens: LabId | null
 ): BoardSummary {
-  const leadsByLab: Record<LabId, number> = { Google: 0, Anthropic: 0, OpenAI: 0 };
-  const contenderByLab: Record<LabId, number> = { Google: 0, Anthropic: 0, OpenAI: 0 };
+  const leadsByLab: Record<LabId, number> = {};
+  const contenderByLab: Record<LabId, number> = {};
+  const bump = (rec: Record<LabId, number>, lab: LabId) => { rec[lab] = (rec[lab] ?? 0) + 1; };
 
   let clearLeads = 0;
   let tooClose = 0;
@@ -240,12 +255,12 @@ export function computeBoardSummary(
   for (const item of tasks) {
     if (item.outcome === 'clear-lead') {
       clearLeads += 1;
-      leadsByLab[item.leader.lab] += 1;
-      contenderByLab[item.leader.lab] += 1;
+      bump(leadsByLab, item.leader.lab);
+      bump(contenderByLab, item.leader.lab);
     } else if (item.outcome === 'too-close') {
       tooClose += 1;
-      for (const contender of item.contenders) {
-        contenderByLab[contender.lab] += 1;
+      for (const lab of new Set(item.contenderLabs)) {
+        bump(contenderByLab, lab);
       }
     } else {
       oneLab += 1;
@@ -253,23 +268,23 @@ export function computeBoardSummary(
   }
 
   const total = tasks.length;
+  const labsByCoverage = Object.keys(contenderByLab).sort((a, b) => {
+    if (contenderByLab[b] !== contenderByLab[a]) return contenderByLab[b] - contenderByLab[a];
+    if ((leadsByLab[b] ?? 0) !== (leadsByLab[a] ?? 0)) return (leadsByLab[b] ?? 0) - (leadsByLab[a] ?? 0);
+    return a.localeCompare(b);
+  });
   let takeaway = 'No tasks match the current filters.';
 
   if (total > 0) {
     if (labLens) {
-      const leads = leadsByLab[labLens];
-      const ties = contenderByLab[labLens] - leads;
+      const leads = leadsByLab[labLens] ?? 0;
+      const ties = (contenderByLab[labLens] ?? 0) - leads;
       takeaway = `${labLens} holds a clear lead on ${leads} ${leads === 1 ? 'task' : 'tasks'} and shares the top tier on ${ties} more across the ${total} shown.`;
-    } else {
-      const rankedLabs = (['Anthropic', 'Google', 'OpenAI'] as LabId[]).sort((a, b) => {
-        if (contenderByLab[b] !== contenderByLab[a]) {
-          return contenderByLab[b] - contenderByLab[a];
-        }
-        return leadsByLab[b] - leadsByLab[a];
-      });
-      const bestLab = rankedLabs[0];
+    } else if (labsByCoverage.length > 0) {
+      const bestLab = labsByCoverage[0];
+      const bestLeads = leadsByLab[bestLab] ?? 0;
       const scopeLabel = roleLabel === null ? 'across all tracked tasks' : `for ${roleLabel.toLowerCase()} work`;
-      takeaway = `${bestLab} covers the widest top tier ${scopeLabel}: ${leadsByLab[bestLab]} clear ${leadsByLab[bestLab] === 1 ? 'lead' : 'leads'} and ${contenderByLab[bestLab] - leadsByLab[bestLab]} ties (${contenderByLab[bestLab]} of ${total}).`;
+      takeaway = `${bestLab} covers the widest top tier ${scopeLabel}: ${bestLeads} clear ${bestLeads === 1 ? 'lead' : 'leads'} and ${contenderByLab[bestLab] - bestLeads} ties (${contenderByLab[bestLab]} of ${total}).`;
     }
   }
 
@@ -280,6 +295,7 @@ export function computeBoardSummary(
     oneLab,
     leadsByLab,
     contenderByLab,
+    labsByCoverage,
     takeaway,
   };
 }

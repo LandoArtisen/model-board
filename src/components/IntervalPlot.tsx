@@ -1,4 +1,4 @@
-import { LAB_META } from '../data/models';
+import { labMeta as styleOf } from '../data/models';
 import {
   computeRangeScale,
   formatScore,
@@ -21,7 +21,7 @@ export function IntervalPlot({ evaluated, compact = false }: IntervalPlotProps) 
     >
       <div className={compact ? 'space-y-2' : 'space-y-3'}>
         {metrics.rows.map((row) => {
-          const labMeta = LAB_META[row.entry.lab];
+          const labMeta = styleOf(row.entry.lab);
           const rangeWidth = Math.max(2, row.highPct - row.lowPct);
 
           return (
@@ -34,7 +34,8 @@ export function IntervalPlot({ evaluated, compact = false }: IntervalPlotProps) 
               }`}
             >
               <span
-                className={`font-medium whitespace-nowrap ${
+                title={row.entry.lab}
+                className={`truncate font-medium ${
                   row.isContender ? labMeta.textClass : 'text-slate-500'
                 }`}
               >

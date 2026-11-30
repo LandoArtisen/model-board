@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { RotateCcw, Search, X } from 'lucide-react';
 import {
-  LAB_META,
+  labMeta,
   formatDay,
   loadBoard,
   type BoardData,
@@ -23,7 +23,8 @@ import {
 import { EvidencePanel } from './components/EvidencePanel';
 import { ModelCard } from './components/ModelCard';
 
-const LABS: LabId[] = ['Anthropic', 'Google', 'OpenAI'];
+/** How many labs the Lab Lens shows. They are the ones with the widest top-tier coverage, whoever they are. */
+const LENS_SIZE = 6;
 
 /** Loads the live pipeline files, then draws the board. Nothing is shown from a built-in sample. */
 export default function App() {
@@ -86,6 +87,16 @@ function Board({ board, status }: { board: BoardData; status: BoardStatus | null
     () => filterTasks(evaluatedTasks, { role, outcome, labLens, query }),
     [evaluatedTasks, role, outcome, labLens, query]
   );
+
+  // The lens buttons are worked out with the lens itself switched off, so they do not reshuffle when one is picked.
+  const lensSummary = useMemo(
+    () => computeBoardSummary(filterTasks(evaluatedTasks, { role, outcome, labLens: null, query }), roleLabel, null),
+    [evaluatedTasks, role, outcome, query, roleLabel]
+  );
+  const lensLabs = useMemo(() => {
+    const labs = lensSummary.labsByCoverage.slice(0, LENS_SIZE);
+    return labLens && !labs.includes(labLens) ? [...labs.slice(0, LENS_SIZE - 1), labLens] : labs;
+  }, [lensSummary, labLens]);
 
   const summary = useMemo(
     () => computeBoardSummary(filteredTasks, roleLabel, labLens),
@@ -195,14 +206,15 @@ function Board({ board, status }: { board: BoardData; status: BoardStatus | null
         <section className="grid grid-cols-1 gap-6 border-b border-slate-200 pb-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="text-xs font-medium text-slate-500">
-              Google · Anthropic · OpenAI · {checkedLine} · Source boards {board.publishedRange}
+              Top 3 labs on every task · {board.labCount} labs in the running · {checkedLine} · Source boards {board.publishedRange}
             </p>
             <h1 className="mt-1.5 max-w-2xl text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
               Which AI model leads for your work?
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              Compare top models across real tasks. A leader is named only when
-              its entire confidence interval clears every rival; overlapping
+              The three best labs on each real task, whoever they are, each by
+              its best model. A leader is named only when
+              its entire confidence interval clears every other lab; overlapping
               scores stay marked too close to call.
             </p>
           </div>
@@ -214,7 +226,7 @@ function Board({ board, status }: { board: BoardData; status: BoardStatus | null
           >
             <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
               <span className="truncate">
-                Lab lens · click to filter top-tier coverage
+                Lab lens · the {lensLabs.length} labs most often top tier · click to filter
               </span>
               <span className="font-mono tabular-nums text-slate-700 whitespace-nowrap shrink-0">
                 {summary.total} tasks
@@ -222,9 +234,10 @@ function Board({ board, status }: { board: BoardData; status: BoardStatus | null
             </div>
 
             <div className="mt-3 grid grid-cols-3 gap-2">
-              {LABS.map((lab) => {
+              {lensLabs.map((lab) => {
                 const isActive = labLens === lab;
-                const meta = LAB_META[lab];
+                const meta = labMeta(lab);
+                const leads = lensSummary.leadsByLab[lab] ?? 0;
                 return (
                   <button
                     key={lab}
@@ -249,15 +262,15 @@ function Board({ board, status }: { board: BoardData; status: BoardStatus | null
                         isActive ? 'text-white' : 'text-slate-900'
                       }`}
                     >
-                      {summary.leadsByLab[lab]} lead
-                      {summary.leadsByLab[lab] === 1 ? '' : 's'}
+                      {leads} lead
+                      {leads === 1 ? '' : 's'}
                     </div>
                     <div
                       className={`truncate font-mono text-[11px] tabular-nums sm:text-xs ${
                         isActive ? 'text-slate-300' : 'text-slate-500'
                       }`}
                     >
-                      {summary.contenderByLab[lab]}/{summary.total} top
+                      {lensSummary.contenderByLab[lab] ?? 0}/{lensSummary.total} top
                     </div>
                   </button>
                 );
@@ -460,8 +473,8 @@ function Board({ board, status }: { board: BoardData; status: BoardStatus | null
             </h2>
             <ul className="mt-2.5 space-y-1.5 leading-relaxed">
               <li>
-                Each card compares each lab&apos;s highest-ranked model on that
-                task&apos;s evaluation board.
+                Every lab on a task&apos;s board is ranked by its best model.
+                Each card shows the top three, whoever they are.
               </li>
               <li>
                 <span className="font-medium text-emerald-700">Clear lead</span>{' '}
@@ -498,8 +511,9 @@ function Board({ board, status }: { board: BoardData; status: BoardStatus | null
                 the reasoning effort tested on the board.
               </li>
               <li>
-                Only these three labs are compared. Each task&apos;s evidence says
-                where its leader sits among all labs.
+                A lab ranked fourth or lower can still be within the
+                leader&apos;s range. The card says how many, and the evidence
+                names them.
               </li>
               {board.unchecked.length > 0 && (
                 <li>

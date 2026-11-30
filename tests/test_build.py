@@ -50,16 +50,24 @@ t = resolve(FILL + [row("G", "google", 1500, 1490, 1510), row("O", "openai", 160
 check("CONTROL planted higher score flips the winner", t["winner"]["lab"] == "openai" and t["winner"]["model"] == "O")
 
 t = resolve(FILL + [row("G-old", "google", 1500, 1490, 1510), row("G-new", "google", 1520, 1510, 1530), row("O", "openai", 1400, 1390, 1410)])
-check("a lab's best model is its highest score", t["labs"]["google"]["model"] == "G-new")
+check("a lab's best model is its highest score, and a lab appears once", [x["model"] for x in t["top"] if x["lab"] == "google"] == ["G-new"])
 
 t = resolve(FILL + [row("X", "xai", 1700, 1690, 1710), row("G", "google", 1500, 1490, 1510), row("O", "openai", 1400, 1390, 1410)])
-check("another lab on top is reported, not hidden", t["all_labs_position"] == 2 and t["all_labs_top"]["model"] == "X")
+check("any lab can lead: the board is not limited to a fixed three", t["winner"]["lab"] == "xai" and t["winner"]["model"] == "X" and [x["lab"] for x in t["top"]] == ["xai", "google", "openai"])
 
-t = resolve(FILL + [row("G", "google", 1500, 1490, 1510)])
-check("one lab only gives only_entry, not a win over absent labs", t["verdict"] == "only_entry" and t["labs"]["openai"] is None)
+t = resolve([row(f"g-{i}", "google", 1500 - i, 1490 - i, 1510 - i) for i in range(6)])
+check("one lab only gives only_entry, not a win", t["verdict"] == "only_entry" and len(t["top"]) == 1 and t["labs_ranked"] == 1)
 
-t = resolve([row("G", "google", 1500, 1490, 1510, cat="other")] + FILL)
-check("no entry from the three labs is UNCHECKED", t["status"] == "unchecked" and t["winner"] is None, t["reason"])
+t = resolve(FILL + [row("G", "google", 1500, 1490, 1510), row("A", "anthropic", 1400, 1390, 1410), row("O", "openai", 1300, 1290, 1310), row("W", "wide", 1250, 1000, 1495)])
+check("a lab ranked 4th whose range reaches the leader still makes it a tie, and is listed",
+      t["verdict"] == "tie" and [x["lab"] for x in t["top"]] == ["google", "anthropic", "openai"] and [x["lab"] for x in t["also_in_range"]] == ["wide"] and t["also_in_range"][0]["rank"] == 4,
+      f"{t['verdict']} also={[x['lab'] for x in t['also_in_range']]}")
+
+t = resolve([row(f"m-{i}", "", 1500 - 10 * i, 1499 - 10 * i, 1501 - 10 * i) for i in range(6)])
+check("rows with no lab named are kept apart, not merged into one lab", t["labs_ranked"] == 6 and t["top"][0]["lab_name"] == "Unlisted lab")
+
+check("lab ids are respelled, never expanded", [build.lab_name(x) for x in ("openai", "xai", "microsoft-ai", "moonshot", "bfl", "Stability AI")] == ["OpenAI", "xAI", "Microsoft AI", "Moonshot", "BFL", "Stability AI"],
+      str([build.lab_name(x) for x in ("openai", "xai", "microsoft-ai", "moonshot", "bfl", "Stability AI")]))
 
 t = build.resolve_task({**TASK, "category": "gone"}, {"c": FILL}, {}, TODAY)
 check("missing category is UNCHECKED", t["status"] == "unchecked", t["reason"])
@@ -74,9 +82,10 @@ old = [row("G-jan", "google", 1900, 1890, 1910, date="2026-01-09")]
 t = resolve(FILL + old + [row("G", "google", 1500, 1490, 1510), row("O", "openai", 1400, 1390, 1410)])
 check("rows from an older publish date are ignored", t["winner"]["model"] == "G" and t["source"]["published"] == "2026-11-22")
 
-t = resolve(FILL + [{"model_name": "Ag", "organization": "Anthropic ", "score": 0.3, "score_ci_lower": 0.28, "score_ci_upper": 0.32,
-                     "observation_count": 50, "rank": 1, "category": "math", "leaderboard_publish_date": "2026-11-22"}])
-check("agent-board columns and mixed-case lab names are read", t["status"] == "ok" and t["winner"]["lab"] == "anthropic")
+agent = lambda m, org, s: {"model_name": m, "organization": org, "score": s, "score_ci_lower": s - 0.02, "score_ci_upper": s + 0.02,
+                           "observation_count": 50, "rank": 1, "category": "math", "leaderboard_publish_date": "2026-11-22"}
+t = resolve([agent("Ag", "Anthropic ", 0.30)] + [agent(f"a-{i}", f"lab{i}", 0.20 - i / 100) for i in range(5)])
+check("agent-board columns and mixed-case lab ids are read", t["status"] == "ok" and t["winner"]["lab"] == "anthropic" and t["verdict"] == "clear")
 
 # --- whole-build checks on real data, offline
 tmp = pathlib.Path(tempfile.mkdtemp(prefix="mb-test-"))

@@ -1,9 +1,4 @@
 {
-  "labs": {
-    "google": {"name": "Google", "product": "Gemini"},
-    "openai": {"name": "OpenAI", "product": "ChatGPT"},
-    "anthropic": {"name": "Anthropic", "product": "Claude"}
-  },
   "groups": [
     {"id": "general", "label": "General use"},
     {"id": "build", "label": "Design and building"},

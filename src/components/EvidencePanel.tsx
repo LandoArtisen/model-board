@@ -1,5 +1,5 @@
 import { X } from 'lucide-react';
-import { LAB_META } from '../data/models';
+import { labMeta as styleOf } from '../data/models';
 import {
   formatRange,
   formatScore,
@@ -76,7 +76,7 @@ export function EvidencePanel({ evaluated, onClose }: EvidencePanelProps) {
           <div className="text-sm font-medium text-slate-900">
             {outcome === 'clear-lead' ? (
               <span>
-                <span className={LAB_META[contenders[0].lab].textClass}>
+                <span className={styleOf(contenders[0].lab).textClass}>
                   {contenders[0].lab}
                 </span>{' '}
                 {contenders[0].model}
@@ -88,7 +88,7 @@ export function EvidencePanel({ evaluated, onClose }: EvidencePanelProps) {
                 {contenders.map((entry, idx) => (
                   <span key={entry.lab}>
                     {idx > 0 && <span className="text-slate-400"> / </span>}
-                    <span className={LAB_META[entry.lab].textClass}>
+                    <span className={styleOf(entry.lab).textClass}>
                       {entry.lab}
                     </span>{' '}
                     <span className="text-slate-800">{entry.model}</span>
@@ -130,7 +130,7 @@ export function EvidencePanel({ evaluated, onClose }: EvidencePanelProps) {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {sortedEntries.map((entry) => {
-                  const labMeta = LAB_META[entry.lab];
+                  const labMeta = styleOf(entry.lab);
                   const isTop = contenders.some((c) => c.lab === entry.lab);
 
                   return (
@@ -175,7 +175,7 @@ export function EvidencePanel({ evaluated, onClose }: EvidencePanelProps) {
             <div>
               <dt className="text-slate-500">Published</dt>
               <dd className="mt-0.5 font-mono tabular-nums text-slate-800">
-                {task.publishedDate} · {task.modelsRanked} models ranked
+                {task.publishedDate} · {task.labsRanked} labs, {task.modelsRanked} models ranked
                 {task.stale ? ' · old data' : ''}
               </dd>
             </div>
@@ -188,13 +188,11 @@ export function EvidencePanel({ evaluated, onClose }: EvidencePanelProps) {
               </dd>
             </div>
             <div>
-              <dt className="text-slate-500">Among all labs</dt>
+              <dt className="text-slate-500">Also within range</dt>
               <dd className="mt-0.5 text-slate-800">
-                {task.allLabsPosition === 1
-                  ? 'Also first on the full board'
-                  : task.allLabsPosition
-                    ? `Number ${task.allLabsPosition}. Board leader: ${task.allLabsTop ?? 'unknown'}`
-                    : 'Unknown'}
+                {task.alsoInRange.length === 0
+                  ? 'No lab below the top three reaches the leader'
+                  : task.alsoInRange.map((x) => `${x.lab} (#${x.rank})`).join(', ')}
               </dd>
             </div>
             <div>

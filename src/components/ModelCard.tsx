@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { LAB_META, type LabId } from '../data/models';
+import { labMeta, type LabId } from '../data/models';
 import type { EvaluatedTask } from '../utils/modelBoard';
 import { IntervalPlot } from './IntervalPlot';
 
@@ -70,7 +70,7 @@ export function ModelCard({
           <div className="mt-2 min-h-[2.75rem] text-sm leading-snug text-slate-700">
             {outcome === 'clear-lead' ? (
               <p>
-                <span className={`font-semibold ${LAB_META[leader.lab].textClass}`}>
+                <span className={`font-semibold ${labMeta(leader.lab).textClass}`}>
                   {leader.lab}
                 </span>{' '}
                 <span className="font-medium text-slate-900">
@@ -85,12 +85,17 @@ export function ModelCard({
                     {index > 0 && (
                       <span className="mx-1 text-slate-400">or</span>
                     )}
-                    <span className={`font-semibold ${LAB_META[entry.lab].textClass}`}>
+                    <span className={`font-semibold ${labMeta(entry.lab).textClass}`}>
                       {entry.lab}
                     </span>{' '}
                     <span className="text-slate-800">{entry.model}</span>
                   </span>
                 ))}
+                {task.alsoInRange.length > 0 && (
+                  <span className="text-slate-500">
+                    {' '}+ {task.alsoInRange.length} more within range
+                  </span>
+                )}
               </p>
             )}
           </div>
@@ -102,7 +107,7 @@ export function ModelCard({
 
         <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
           <span className="font-mono tabular-nums">
-            {task.modelsRanked} models · {task.publishedDate}
+            Top 3 of {task.labsRanked} labs · {task.publishedDate}
             {task.stale ? ' · old data' : ''}
           </span>
           <span
