@@ -63,14 +63,17 @@
     {"id": "korean", "group": "lang", "label": "Korean", "what": "Prompts in Korean.", "config": "text_style_control", "category": "korean"},
     {"id": "chinese", "group": "lang", "label": "Chinese", "what": "Prompts in Chinese.", "config": "text_style_control", "category": "chinese"}
   ],
-  "intents": [
-    {"label": "Build a website", "tasks": ["web-design", "mockup-to-site", "react", "html"]},
-    {"label": "Write code", "tasks": ["coding", "software-it", "agents"]},
-    {"label": "Write something", "tasks": ["creative-writing", "writing", "business-pitch"]},
-    {"label": "Do math", "tasks": ["math", "math-work", "science"]},
-    {"label": "Make an image", "tasks": ["text-to-image", "image-edit"]},
-    {"label": "Make a video", "tasks": ["text-to-video", "image-to-video", "video-edit"]},
-    {"label": "Research a topic", "tasks": ["search", "documents", "expert"]},
-    {"label": "Read a photo or PDF", "tasks": ["vision", "ocr", "diagrams", "documents"]}
+  "audiences": [
+    {"id": "general", "label": "General", "note": "Everyday questions and chat.", "tasks": ["overall", "long-chats", "instructions", "search"]},
+    {"id": "researcher", "label": "Researcher", "note": "Hard questions, sources and long documents.", "tasks": ["expert", "hard-prompts", "science", "search", "documents", "long-prompts"]},
+    {"id": "educator", "label": "Educator", "note": "Teaching, homework help and explaining.", "tasks": ["homework", "math", "science", "writing", "diagrams"]},
+    {"id": "engineer", "label": "Engineer", "note": "Code, software work and agents.", "tasks": ["coding", "software-it", "agents", "react", "html", "math-work"]},
+    {"id": "designer", "label": "Designer", "note": "Sites, mockups and images.", "tasks": ["web-design", "mockup-to-site", "text-to-image", "image-edit"]},
+    {"id": "writer", "label": "Writer", "note": "Stories, editing and media writing.", "tasks": ["creative-writing", "writing", "media"]},
+    {"id": "pitch", "label": "Pitch decks", "note": "Arena has no board for decks. These are the closest: the business writing, the page design and the images.", "tasks": ["business-pitch", "writing", "web-design", "text-to-image"]},
+    {"id": "business", "label": "Business", "note": "Plans, finance, contracts and files.", "tasks": ["business-pitch", "legal", "documents", "search"]},
+    {"id": "creator", "label": "Image and video maker", "note": "Making and editing pictures and clips.", "tasks": ["text-to-image", "image-edit", "text-to-video", "image-to-video", "video-edit"]},
+    {"id": "legal-medical", "label": "Legal or medical", "note": "Specialist questions. Votes are preferences, not accuracy checks.", "tasks": ["legal", "medicine", "expert", "documents"]},
+    {"id": "multilingual", "label": "Other languages", "note": "Working in a language other than English.", "tasks": ["spanish", "french", "german", "japanese", "korean", "chinese"]}
   ]
 }

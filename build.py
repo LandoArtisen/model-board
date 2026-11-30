@@ -37,7 +37,7 @@ LABS = ("google", "openai", "anthropic")
 STALE_DAYS = 45        # a board older than this is flagged as old data
 MIN_CATEGORY_ROWS = 5  # fewer ranked models than this is not a board
 MIN_RESOLVED = 0.8     # below this share of resolved tasks the run fails
-FORMAT_VERSION = "3"   # bump to force a republish after a page change
+FORMAT_VERSION = "4"   # bump to force a republish after a page change
 
 
 TRACKING_SINCE = "2026-11-29"  # first day the board was published; changes are logged from here
@@ -218,10 +218,10 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
     run_dir.mkdir(parents=True, exist_ok=False)  # a run never reuses another run's folder
 
     known = {t["id"] for t in cfg["tasks"]}
-    for it in cfg.get("intents", []):
+    for it in cfg.get("audiences", []):
         missing = [x for x in it["tasks"] if x not in known]
         if missing:
-            raise BuildError(f"tasks.json: job '{it['label']}' names unknown task(s) {missing}")
+            raise BuildError(f"tasks.json: user type '{it['label']}' names unknown task(s) {missing}")
     configs = sorted({t["config"] for t in cfg["tasks"]})
     boards, manifest = load_boards(configs, run_dir, offline)
     tasks = [resolve_task(t, boards, manifest, now.date()) for t in cfg["tasks"]]
@@ -300,7 +300,7 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
         },
         "labs": cfg["labs"],
         "groups": cfg["groups"],
-        "intents": cfg.get("intents", []),
+        "audiences": cfg.get("audiences", []),
         "summary": {"clear_leads": leads,
                     "ties": sum(1 for t in ok if t["verdict"] == "tie"),
                     "only_entry": sum(1 for t in ok if t["verdict"] == "only_entry"),

@@ -1,10 +1,10 @@
 {
  "name": "Model Board",
  "schema": 1,
- "updated_at": "2026-11-30T01:05:57Z",
+ "updated_at": "2026-11-30T01:38:01Z",
  "tracking_since": "2026-11-29",
- "run_id": "20261130T010557Z-07696a",
- "fingerprint": "c9452485ce9a140ddec2547eff5fe32f309b6e53bb6ab0d3f7fa7eff16fa9b0f",
+ "run_id": "20261130T013801Z-ec7a39",
+ "fingerprint": "98120c0cd8d5c8c77b4bd40ffedc2dbf603e7a3e1eeeabd2a8536deddbd7d020",
  "scope": "Compares Google, OpenAI and Anthropic models only. Other labs are not ranked here; all_labs_position shows where the winner sits among every lab on the source board.",
  "method": {
   "winner": "For each task, each lab's highest-scoring model on the source board is taken. The lab with the highest score is the winner.",
@@ -70,70 +70,133 @@
    "label": "Languages"
   }
  ],
- "intents": [
+ "audiences": [
   {
-   "label": "Build a website",
+   "id": "general",
+   "label": "General",
+   "note": "Everyday questions and chat.",
    "tasks": [
-    "web-design",
-    "mockup-to-site",
-    "react",
-    "html"
+    "overall",
+    "long-chats",
+    "instructions",
+    "search"
    ]
   },
   {
-   "label": "Write code",
+   "id": "researcher",
+   "label": "Researcher",
+   "note": "Hard questions, sources and long documents.",
+   "tasks": [
+    "expert",
+    "hard-prompts",
+    "science",
+    "search",
+    "documents",
+    "long-prompts"
+   ]
+  },
+  {
+   "id": "educator",
+   "label": "Educator",
+   "note": "Teaching, homework help and explaining.",
+   "tasks": [
+    "homework",
+    "math",
+    "science",
+    "writing",
+    "diagrams"
+   ]
+  },
+  {
+   "id": "engineer",
+   "label": "Engineer",
+   "note": "Code, software work and agents.",
    "tasks": [
     "coding",
     "software-it",
-    "agents"
+    "agents",
+    "react",
+    "html",
+    "math-work"
    ]
   },
   {
-   "label": "Write something",
+   "id": "designer",
+   "label": "Designer",
+   "note": "Sites, mockups and images.",
    "tasks": [
-    "creative-writing",
-    "writing",
-    "business-pitch"
-   ]
-  },
-  {
-   "label": "Do math",
-   "tasks": [
-    "math",
-    "math-work",
-    "science"
-   ]
-  },
-  {
-   "label": "Make an image",
-   "tasks": [
+    "web-design",
+    "mockup-to-site",
     "text-to-image",
     "image-edit"
    ]
   },
   {
-   "label": "Make a video",
+   "id": "writer",
+   "label": "Writer",
+   "note": "Stories, editing and media writing.",
    "tasks": [
+    "creative-writing",
+    "writing",
+    "media"
+   ]
+  },
+  {
+   "id": "pitch",
+   "label": "Pitch decks",
+   "note": "Arena has no board for decks. These are the closest: the business writing, the page design and the images.",
+   "tasks": [
+    "business-pitch",
+    "writing",
+    "web-design",
+    "text-to-image"
+   ]
+  },
+  {
+   "id": "business",
+   "label": "Business",
+   "note": "Plans, finance, contracts and files.",
+   "tasks": [
+    "business-pitch",
+    "legal",
+    "documents",
+    "search"
+   ]
+  },
+  {
+   "id": "creator",
+   "label": "Image and video maker",
+   "note": "Making and editing pictures and clips.",
+   "tasks": [
+    "text-to-image",
+    "image-edit",
     "text-to-video",
     "image-to-video",
     "video-edit"
    ]
   },
   {
-   "label": "Research a topic",
+   "id": "legal-medical",
+   "label": "Legal or medical",
+   "note": "Specialist questions. Votes are preferences, not accuracy checks.",
    "tasks": [
-    "search",
-    "documents",
-    "expert"
+    "legal",
+    "medicine",
+    "expert",
+    "documents"
    ]
   },
   {
-   "label": "Read a photo or PDF",
+   "id": "multilingual",
+   "label": "Other languages",
+   "note": "Working in a language other than English.",
    "tasks": [
-    "vision",
-    "ocr",
-    "diagrams",
-    "documents"
+    "spanish",
+    "french",
+    "german",
+    "japanese",
+    "korean",
+    "chinese"
    ]
   }
  ],

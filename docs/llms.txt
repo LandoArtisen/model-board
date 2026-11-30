@@ -2,7 +2,7 @@
 
 > Which of Google (Gemini), OpenAI (ChatGPT) and Anthropic (Claude) has the best model for each task type: design, math, coding, writing, business, images, video, vision, search, agents and languages. Checked every 12 hours. Republished only when a result changes.
 
-Last change: 2026-11-30T01:05:57Z
+Last change: 2026-11-30T01:38:01Z
 
 ## Data
 

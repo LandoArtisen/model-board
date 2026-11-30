@@ -159,11 +159,8 @@ h2 { font-family: var(--display); font-size: clamp(1.4rem, 2.6vw, 1.8rem); line-
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem 3.5rem; align-items: start }
 h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 5.6vw, 4.2rem); line-height: 1; margin: .5rem 0 .9rem; letter-spacing: -.03em; text-wrap: balance }
 .lede { max-width: 44ch; margin: 0 0 1.3rem; color: var(--muted); font-size: 1.08rem }
-.ask { display: flex; align-items: center; gap: .6rem; border: 2px solid var(--ink); border-radius: 14px; background: var(--surface); padding: .2rem .9rem; max-width: 34rem }
-.ask span { font-family: var(--mono); color: var(--muted) }
-.ask input, #q2 { font: inherit; color: var(--ink); background: transparent; border: 0; outline: 0; flex: 1 1 auto; min-width: 0; padding: .65rem 0 }
-.ask:focus-within { outline: 3px solid var(--accent); outline-offset: 2px }
-.intents { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 0; max-width: 36rem }
+.intents { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; max-width: 36rem }
+.intent { font-size: 1.02rem !important; padding: .55rem 1rem !important; border-width: 1.5px !important }
 .intent, .chips button { cursor: pointer; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: .42rem .85rem; font-size: .92rem; transition: background .14s, border-color .14s, color .14s }
 .intent:hover, .chips button:hover { border-color: var(--ink) }
 .intent[aria-pressed="true"], .chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
@@ -175,7 +172,14 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 5.6
 .tally p { margin: 0; font-size: .92rem; color: var(--muted) } .tally b { color: var(--ink) }
 
 .result { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--lift); padding: 1.1rem 1.3rem 1.3rem; min-width: 0 }
-.tabcap { margin: 0 0 .5rem }
+.tabcap { margin: 0 0 .15rem }
+.p-note { margin: 0 0 .7rem; color: var(--muted); font-size: .93rem }
+.mini { border-top: 1px solid var(--line) }
+.mini > button { width: 100%; text-align: left; cursor: pointer; background: none; border: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .8rem; align-items: baseline; padding: .65rem .2rem; transition: background .14s }
+.mini > button:hover { background: color-mix(in srgb, var(--sunk) 55%, transparent) }
+.mini .rt { font-size: 1.12rem } .mini .state { justify-self: end }
+.mini .body { display: none; padding: .2rem .2rem 1rem }
+.mini.open .body { display: block } .mini.open > button .ans, .mini.open > button .state { display: none } .mini.open .rt { font-size: 1.45rem }
 .tabs { display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; margin: 0 -.3rem .9rem; padding: 0 .3rem .1rem; border-bottom: 1px solid var(--line) }
 .tabs::-webkit-scrollbar { display: none }
 .tabs button { flex: none; cursor: pointer; background: none; border: 0; border-bottom: 3px solid transparent; padding: .4rem .55rem .5rem; font-size: .92rem; color: var(--muted); transition: color .14s, border-color .14s }
@@ -239,7 +243,10 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 5.6
 /* sticky filters */
 .controls { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; padding-block: .6rem; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px) }
 .controls .wrap { display: flex; gap: .6rem; align-items: center }
-#q2 { flex: 0 1 15rem; min-width: 8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); padding: .42rem .85rem }
+.pick { display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; color: var(--muted); flex: 0 1 auto; min-width: 0 }
+.pick select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .4rem .7rem; max-width: 100%; min-width: 0; cursor: pointer }
+.controls .wrap { flex-wrap: wrap }
+#count { margin-left: auto }
 .chips { display: flex; gap: .35rem; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; padding: 2px }
 .chips::-webkit-scrollbar { display: none }
 .chips button { flex: none; font-size: .88rem; padding: .36rem .75rem; display: inline-flex; align-items: center; gap: .4rem }
@@ -307,7 +314,7 @@ code { font-family: var(--mono); font-size: .9em }
   .toc a.on { border-color: var(--ink) }
 }
 @media (max-width: 620px) {
-  .controls .wrap { flex-wrap: wrap } #q2 { flex: 1 1 10rem } .chips { flex: 1 1 100%; order: 3 }
+  .pick { flex: 1 1 100% } .pick select { flex: 1 1 auto }
   .mast nav { display: none } .gmeta { margin-left: 0; flex-basis: 100% }
   .row summary { grid-template-columns: minmax(0, 1fr) } .cta { grid-column: 1; grid-row: auto } .row summary > .state { justify-self: start; grid-row: 2 }
   .chart .r { grid-template-columns: 4.8rem minmax(0, 1fr) 3.2rem } .fresh div { grid-template-columns: 7.5rem minmax(0, 1fr) }
@@ -315,7 +322,7 @@ code { font-family: var(--mono); font-size: .9em }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   .swap > *, .band, .fl .row:not([hidden]) { animation: none }
-  .intent, .chips button, .tabs button, .row summary, .toc a, .rcard { transition: none }
+  .intent, .mini > button, .row summary, .toc a, .rcard { transition: none }
 }
 """
 
@@ -343,40 +350,37 @@ JS = """
   }); });
   wide.addEventListener('change', function () { select(selected || rows[0], false); });
 
-  /* the opening: a job or a search fills the tabs, a tab fills the answer */
-  var panel = id('panel'), tabs = id('tabs'), cap = id('tabcap'), intents = $('.intent');
-  function show(taskId) {
-    var r = byId[taskId]; if (!r) return;
-    $('button', tabs).forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.task === taskId)); });
-    var h = d.createElement('h2'); h.className = 'p-title'; h.textContent = r.dataset.label;
-    var a = d.createElement('a'); a.className = 'more'; a.href = '#' + taskId; a.textContent = 'Why this result? \\u2192';
-    panel.innerHTML = ''; panel.appendChild(h); panel.appendChild(r.querySelector('.answer').cloneNode(true)); panel.appendChild(a);
+  /* the opening: pick who you are, get that short list of answers; one of them is open at a time */
+  var panel = id('panel'), cap = id('tabcap'), note = id('p-note'), kinds = $('.intent'), who = id('who'), res = id('res'), count = id('count'), reset = id('reset');
+  function mini(taskId, open) {
+    var r = byId[taskId], box = d.createElement('div'), b = d.createElement('button'), body = d.createElement('div'), a = d.createElement('a');
+    box.className = 'mini' + (open ? ' open' : ''); b.type = 'button'; b.setAttribute('aria-expanded', String(!!open));
+    ['.rt', '.state', '.ans'].forEach(function (s) { b.appendChild(r.querySelector('summary ' + s).cloneNode(true)); });
+    body.className = 'body'; body.appendChild(r.querySelector('.answer').cloneNode(true));
+    a.className = 'more'; a.href = '#' + taskId; a.textContent = 'Why this result? →'; body.appendChild(a);
+    b.addEventListener('click', function () {
+      $('.mini', panel).forEach(function (m) { var on = m === box && !box.classList.contains('open');
+        m.classList.toggle('open', on); m.querySelector('button').setAttribute('aria-expanded', String(on)); if (on) replay(m.querySelector('.body'), 'swap'); });
+    });
+    box.appendChild(b); box.appendChild(body); return box;
+  }
+  function tasksOf(b) { return b.dataset.tasks.split(' ').filter(function (t) { return byId[t]; }); }
+  function pickKind(b) {
+    kinds.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    cap.textContent = 'For: ' + b.textContent; note.textContent = b.dataset.note;
+    panel.innerHTML = ''; tasksOf(b).forEach(function (t, i) { panel.appendChild(mini(t, i === 0)); });
     replay(panel, 'swap');
   }
-  function setTabs(ids, caption, emptyText) {
-    tabs.innerHTML = ''; cap.textContent = caption;
-    ids.forEach(function (t) {
-      var b = d.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.task = t; b.textContent = byId[t].dataset.label;
-      b.addEventListener('click', function () { show(t); }); tabs.appendChild(b);
-    });
-    tabs.hidden = !ids.length;
-    if (ids.length) show(ids[0]); else { panel.innerHTML = ''; var p = d.createElement('p'); p.className = 'p-none'; p.textContent = emptyText; panel.appendChild(p); }
-  }
-  function pickIntent(b) {
-    intents.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-    setTabs(b.dataset.tasks.split(' ').filter(function (t) { return byId[t]; }), b.textContent, '');
-  }
-  intents.forEach(function (b) { b.addEventListener('click', function () { if (q.value) { q.value = q2.value = ''; paint(); } pickIntent(b); }); });
+  kinds.forEach(function (b) { b.addEventListener('click', function () { pickKind(b); who.value = b.dataset.kind; paint(); }); });
 
-  /* search and filters: rows, section counts, side list, summary and empty state all change together */
-  var q = id('q'), q2 = id('q2'), state = 'all', chips = $('.chips button'), count = id('count'), reset = id('reset');
-  function paint(fromSearch) {
-    var text = q.value.trim().toLowerCase(), shown = [];
+  /* the board's two pickers: rows, section counts, side list, summary and empty state all change together */
+  function paint() {
+    var kind = kinds.filter(function (b) { return b.dataset.kind === who.value; })[0], allow = kind ? tasksOf(kind) : null, state = res.value, shown = [];
     rows.forEach(function (r) {
-      var ok = (state === 'all' || r.dataset.state === state || (r.dataset.state === 'clear' && r.dataset.lab === state)) && (!text || r.dataset.text.indexOf(text) !== -1);
+      var ok = (!allow || allow.indexOf(r.id) !== -1) && (state === 'all' || r.dataset.state === state || (r.dataset.state === 'clear' && r.dataset.lab === state));
       r.hidden = !ok; if (ok) shown.push(r);
     });
-    var filtered = state !== 'all' || !!text;
+    var filtered = !!allow || state !== 'all';
     $('section.group').forEach(function (s) {
       var all = $('.row', s), n = all.filter(function (x) { return !x.hidden; }).length, m = s.querySelector('.gmeta');
       s.hidden = !n; m.textContent = filtered ? n + ' shown of ' + all.length : m.dataset.full;
@@ -387,18 +391,12 @@ JS = """
     id('none').hidden = shown.length !== 0;
     count.textContent = filtered ? shown.length + ' of ' + rows.length + ' shown' : rows.length + ' tasks';
     reset.hidden = !filtered;
-    if (fromSearch) {
-      if (text) { intents.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-        setTabs(shown.slice(0, 5).map(function (r) { return r.id; }), shown.length + (shown.length === 1 ? ' match' : ' matches') + ' for \\u201c' + text + '\\u201d', 'No task matches. Try another word, or pick a job above.'); }
-      else pickIntent(intents[0]);
-    }
     if (wide.matches && shown.length && (!selected || selected.hidden)) select(shown[0], false);
     replay(board, 'fl');
   }
-  [q, q2].forEach(function (el) { el.addEventListener('input', function () { (el === q ? q2 : q).value = el.value; paint(true); }); });
-  chips.forEach(function (b) { b.addEventListener('click', function () {
-    state = b.dataset.state; chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); }); paint(false); }); });
-  function clearAll() { q.value = q2.value = ''; state = 'all'; chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.state === 'all')); }); paint(true); }
+  who.addEventListener('change', function () { var k = kinds.filter(function (b) { return b.dataset.kind === who.value; })[0]; if (k) pickKind(k); paint(); });
+  res.addEventListener('change', paint);
+  function clearAll() { who.value = 'all'; res.value = 'all'; paint(); }
   reset.addEventListener('click', clearAll); id('none-reset').addEventListener('click', clearAll);
 
   function fromHash() {
@@ -407,7 +405,8 @@ JS = """
     select(r, true); return true;
   }
   addEventListener('hashchange', fromHash);
-  paint(false);
+  $('.mini', panel).forEach(function (m, i) { panel.replaceChild(mini(m.dataset.task, i === 0), m); });
+  paint();
   if (!fromHash() && wide.matches) select(rows[0], false);
 
   /* reading bar, side list highlight, back to top */
@@ -591,6 +590,11 @@ def row_html(data, t):
             f'<span class="cta">Why this result?</span></summary><div class="ev">{evidence_html(data, t)}</div></details>')
 
 
+def mini_html(data, t, is_open):
+    """One line of the opening's short list. The script rebuilds these from the board rows when a user type is picked."""
+    return f'<div class="mini{" open" if is_open else ""}" data-task="{e(t["id"])}"><div class="body" style="display:block"><h2 class="rt">{e(t["label"])}</h2>{answer_html(data, t)}</div></div>'
+
+
 def board_notes(data):
     """Specific observations worked out from the current snapshot. Each one points at the part of the board it describes."""
     ok = [t for t in data["tasks"] if t["status"] == "ok"]
@@ -640,13 +644,12 @@ def page(data, full=True, site_url=""):
     if s["unchecked"]:
         tally += f' · <b>{s["unchecked"]}</b> not checked'
 
-    intents = data.get("intents") or []
-    chips = "".join(f'<button type="button" class="intent" aria-pressed="{"true" if i == 0 else "false"}" data-tasks="{e(" ".join(it["tasks"]))}">{e(it["label"])}</button>'
-                    for i, it in enumerate(intents))
-    first = [t for t in (intents[0]["tasks"] if intents else [data["tasks"][0]["id"]]) if t in tasks]
-    tab_html = "".join(f'<button type="button" role="tab" data-task="{e(t)}" aria-selected="{"true" if i == 0 else "false"}">{e(tasks[t]["label"])}</button>' for i, t in enumerate(first))
-    panel = (f'<h2 class="p-title">{e(tasks[first[0]]["label"])}</h2>{answer_html(data, tasks[first[0]])}'
-             f'<a class="more" href="#{e(first[0])}">Why this result? →</a>')
+    kinds = data.get("audiences") or []
+    chips = "".join(f'<button type="button" class="intent" aria-pressed="{"true" if i == 0 else "false"}" data-kind="{e(k["id"])}" data-note="{e(k["note"])}" '
+                    f'data-tasks="{e(" ".join(k["tasks"]))}">{e(k["label"])}</button>' for i, k in enumerate(kinds))
+    first = [t for t in kinds[0]["tasks"] if t in tasks]
+    panel = "".join(mini_html(data, tasks[t], i == 0) for i, t in enumerate(first))
+    who_opts = '<option value="all">Everyone</option>' + "".join(f'<option value="{e(k["id"])}">{e(k["label"])}</option>' for k in kinds)
 
     groups, toc = [], []
     for g in data["groups"]:
@@ -677,7 +680,7 @@ def page(data, full=True, site_url=""):
                    'a lead becomes too close to call, or a close result becomes a clear lead.</p>')
     last_change = day(data["changes"][0]["date"]) if data["changes"] else f"none since {day(data['tracking_since'])}"
 
-    desc = (f"Pick a job and see which of Google, OpenAI and Anthropic has the best model for it. {s['ties']} of {s['tasks']} are too close to call, "
+    desc = (f"Pick your kind of work and see which of Google, OpenAI and Anthropic has the best model for it. {s['ties']} of {s['tasks']} are too close to call, "
             "and the board says so. Checked every 12 hours.")
     og = ""
     if site_url:
@@ -699,17 +702,16 @@ def page(data, full=True, site_url=""):
 <header class="hero" id="top-of-page"><div class="wrap">
 <div>
 <p class="label">Which AI model is best for what</p>
-<h1>What are you working on?</h1>
-<p class="lede">Pick a job. You get the best model of the three labs, or a plain statement that it is too close to call.</p>
-<label class="ask"><span aria-hidden="true">/</span><input id="q" type="search" placeholder="Type a job or a model: math, design, pitch…" aria-label="Find a task or a model" autocomplete="off"></label>
-<div class="intents" role="group" aria-label="Common jobs">{chips}</div>
+<h1>What kind of work do you do?</h1>
+<p class="lede">Pick the one closest to you. You get the best model for each of its jobs, or a plain statement that it is too close to call.</p>
+<div class="intents" role="group" aria-label="Kind of work">{chips}</div>
 <div class="tally"><p class="label">The board today · {s["tasks"]} tasks</p>
 <div class="split" role="img" aria-label="{n_clear} clear leads, {s["ties"]} too close to call, {n_one} with one lab only">{split}</div>
 <p>{tally}</p></div>
 </div>
 <div class="result" aria-live="polite">
-<p class="label tabcap" id="tabcap">{e(intents[0]["label"]) if intents else "Start here"}</p>
-<div class="tabs" id="tabs" role="tablist">{tab_html}</div>
+<p class="label tabcap" id="tabcap">For: {e(kinds[0]["label"])}</p>
+<p class="p-note" id="p-note">{e(kinds[0]["note"])}</p>
 <div id="panel">{panel}</div>
 </div>
 </div></header>
@@ -727,22 +729,18 @@ def page(data, full=True, site_url=""):
 {rail}
 </div></section>
 <div class="controls"><div class="wrap">
-<input id="q2" type="search" placeholder="Filter tasks…" aria-label="Filter tasks" autocomplete="off">
-<div class="chips" role="group" aria-label="Show">
-<button type="button" data-state="all" aria-pressed="true">All</button>
-<button type="button" data-state="clear" aria-pressed="false">Clear lead</button>
-<button type="button" data-state="tie" aria-pressed="false">Too close to call</button>
-<button type="button" data-state="only" aria-pressed="false">One lab only</button>
-<button type="button" class="google" data-state="google" aria-pressed="false"><i></i>Google leads</button>
-<button type="button" class="openai" data-state="openai" aria-pressed="false"><i></i>OpenAI leads</button>
-<button type="button" class="anthropic" data-state="anthropic" aria-pressed="false"><i></i>Anthropic leads</button>
-</div><span id="count">{s["tasks"]} tasks</span><button type="button" id="reset" hidden>Clear</button>
+<label class="pick">Show tasks for <select id="who">{who_opts}</select></label>
+<label class="pick">with result <select id="res">
+<option value="all">any</option><option value="clear">clear lead</option><option value="tie">too close to call</option><option value="only">one lab only</option>
+<option value="google">Google leads</option><option value="openai">OpenAI leads</option><option value="anthropic">Anthropic leads</option>
+</select></label>
+<span id="count">{s["tasks"]} tasks</span><button type="button" id="reset" hidden>Clear</button>
 </div></div>
 <div class="wrap board" id="board">
 <nav class="toc" aria-label="Sections"><p class="label">Sections</p>{"".join(toc)}</nav>
 <main>
 {"".join(groups)}
-<p class="empty" id="none" hidden>No task matches that. <button type="button" id="none-reset">Clear the search and filters</button></p>
+<p class="empty" id="none" hidden>No task fits both choices. <button type="button" id="none-reset">Show all tasks</button></p>
 <section class="changes" id="changes"><p class="label">Log</p><h2>What changed</h2>{changes}</section>
 </main>
 <aside class="insp ev" id="insp" aria-label="Evidence for the selected task" aria-live="polite"></aside>
