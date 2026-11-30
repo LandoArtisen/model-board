@@ -1,6 +1,6 @@
 // Google Analytics 4. Paste the property's Measurement ID (looks like "G-XXXXXXXXXX") between the quotes,
 // then run `npm run build` and commit docs/. While it is empty nothing is loaded and nothing is sent.
-export const GA_MEASUREMENT_ID = '';
+export const GA_MEASUREMENT_ID = 'G-T3418C64V9';
 
 type Gtag = (...args: unknown[]) => void;
 declare global {
