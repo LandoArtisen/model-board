@@ -2,7 +2,7 @@
 
 > Which of Google (Gemini), OpenAI (ChatGPT) and Anthropic (Claude) has the best model for each task type: design, math, coding, writing, business, images, video, vision, search, agents and languages. Checked every 12 hours. Republished only when a result changes.
 
-Last change: 2026-11-30T00:02:01Z
+Last change: 2026-11-30T00:18:10Z
 
 ## Data
 
@@ -13,6 +13,7 @@ Last change: 2026-11-30T00:02:01Z
 
 - tasks[].winner is the best model among the three labs only. all_labs_position says where it sits among every lab.
 - verdict 'tie' means another lab's best model overlaps the winner's confidence range. Say it is too close to call.
+- verdict 'only_entry' means only one of the three labs is on that board. It is not a win over the other two.
 - status 'unchecked' means the source could not be read. Do not report a winner for that task.
 - source.stale true means the board is more than 45 days old.
 - Scores are crowd preference votes from Arena (agent tasks: scores from real sessions). They are not accuracy tests.

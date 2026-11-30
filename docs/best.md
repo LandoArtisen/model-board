@@ -1,13 +1,13 @@
 # Model Board: which model is best for what
 
-Last change: 2026-11-30T00:02:01Z. Checked every 12 hours. Republished only when a result changes.
+Last change: 2026-11-30T00:18:10Z. Checked every 12 hours. Republished only when a result changes.
 
 Scope: Google, OpenAI and Anthropic only.
 Source: Arena Leaderboard Dataset, https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0).
 Scores are crowd preference votes on Arena, not verified accuracy.
 A tie means the confidence ranges of the labs' best models overlap.
 
-Clear leads: Google 6, OpenAI 2, Anthropic 5. Too close to call: 27. Not checked: 0.
+Clear leads: Google 4, OpenAI 2, Anthropic 5. Too close to call: 27. Only one of the three labs ranked: 2. Not checked: 0.
 
 ## General use
 
