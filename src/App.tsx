@@ -20,6 +20,7 @@ import {
   filterTasks,
   type OutcomeKind,
 } from './utils/modelBoard';
+import { track } from './analytics';
 import { EvidencePanel } from './components/EvidencePanel';
 import { ModelCard } from './components/ModelCard';
 
@@ -137,6 +138,7 @@ function Board({ board, status }: { board: BoardData; status: BoardStatus | null
   const handleSelectTask = (id: string) => {
     setSelectedId(id);
     setShowEvidence(true);
+    track('inspect_task', { task: id });
     requestAnimationFrame(() => {
       document
         .getElementById('evidence')
@@ -146,6 +148,7 @@ function Board({ board, status }: { board: BoardData; status: BoardStatus | null
 
   const handleToggleLabLens = (lab: LabId) => {
     setLabLens((prev) => (prev === lab ? null : lab));
+    track('select_lab', { lab });
   };
 
   return (
@@ -301,7 +304,7 @@ function Board({ board, status }: { board: BoardData; status: BoardStatus | null
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setRole(item.id)}
+                    onClick={() => { setRole(item.id); track('select_role', { role: item.label }); }}
                     aria-pressed={isSelected}
                     className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 ${
                       isSelected
