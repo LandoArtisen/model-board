@@ -37,7 +37,7 @@ LABS = ("google", "openai", "anthropic")
 STALE_DAYS = 45        # a board older than this is flagged as old data
 MIN_CATEGORY_ROWS = 5  # fewer ranked models than this is not a board
 MIN_RESOLVED = 0.8     # below this share of resolved tasks the run fails
-FORMAT_VERSION = "1"   # bump to force a republish after a page change
+FORMAT_VERSION = "2"   # bump to force a republish after a page change
 
 
 class BuildError(Exception):
@@ -258,7 +258,8 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
     changes = (prev or {}).get("changes", [])
     if prev:
         changes = (diff_changes(prev.get("tasks", []), tasks, stamp) + changes)[:200]
-    leads = {lab: sum(1 for t in ok if t["verdict"] in ("clear", "only_entry") and t["winner"]["lab"] == lab) for lab in LABS}
+    # A board where only one of the three labs is ranked is not a lead over anyone; it is counted on its own.
+    leads = {lab: sum(1 for t in ok if t["verdict"] == "clear" and t["winner"]["lab"] == lab) for lab in LABS}
     data = {
         "name": "Model Board",
         "schema": 1,
@@ -283,6 +284,7 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
         "groups": cfg["groups"],
         "summary": {"clear_leads": leads,
                     "ties": sum(1 for t in ok if t["verdict"] == "tie"),
+                    "only_entry": sum(1 for t in ok if t["verdict"] == "only_entry"),
                     "unchecked": len(tasks) - len(ok), "tasks": len(tasks)},
         "tasks": tasks,
         "changes": changes,
@@ -292,7 +294,7 @@ def build(out_dir, offline=None, force=False, now=None, runs_dir=None):
         "best.json": json.dumps(data, indent=1, ensure_ascii=False) + "\n",
         "best.md": render.markdown(data, site_url),
         "llms.txt": render.llms_txt(data, site_url),
-        "index.html": render.page(data, full=True),
+        "index.html": render.page(data, full=True, site_url=site_url),
         "robots.txt": "User-agent: *\nAllow: /\n",
     }
     out_dir.mkdir(parents=True, exist_ok=True)
