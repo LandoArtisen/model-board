@@ -1,6 +1,6 @@
 # Model Board: which model is best for what
 
-Last change: 2026-11-29T23:48:17Z. Checked every 12 hours. Republished only when a result changes.
+Last change: 2026-11-30T00:02:01Z. Checked every 12 hours. Republished only when a result changes.
 
 Scope: Google, OpenAI and Anthropic only.
 Source: Arena Leaderboard Dataset, https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0).

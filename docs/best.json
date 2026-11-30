@@ -1,8 +1,8 @@
 {
  "name": "Model Board",
  "schema": 1,
- "updated_at": "2026-11-29T23:48:17Z",
- "run_id": "20261129T234817Z-9bb959",
+ "updated_at": "2026-11-30T00:02:01Z",
+ "run_id": "20261130T000201Z-fa1dfe",
  "fingerprint": "afe54eba8d01e26a6539afb2d7c36cdff0bd682f88fd8281842a6141f73c0624",
  "scope": "Compares Google, OpenAI and Anthropic models only. Other labs are not ranked here; all_labs_position shows where the winner sits among every lab on the source board.",
  "method": {
