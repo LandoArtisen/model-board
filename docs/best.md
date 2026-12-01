@@ -1,6 +1,6 @@
 # Model Board: which model is best for what
 
-Last change: 2026-11-30T05:17:20Z. Checked every 12 hours. Republished only when a result changes.
+Last change: 2026-12-01T07:44:00Z. Checked every 12 hours. Republished only when a result changes.
 
 Scope: every lab on each Arena board, each by its highest-scoring model. The three highest are shown per task.
 Source: Arena Leaderboard Dataset, https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0).
@@ -25,7 +25,7 @@ Clear leads: Anthropic 5, Google 3, OpenAI 2. Too close to call: 30. Only one la
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
 | Website and app design | Clear lead | Anthropic: Claude Fable 5.2 (xHigh), 1,822 (1,806 to 1,837) | Google: Gemini 4 Carbon (High), 1,769 (1,754 to 1,784) | OpenAI: GPT-6 Astra (Max), 1,764 (1,756 to 1,772) | none | 26 | 2026-11-23 |
-| Mockup or screenshot to website | Clear lead | Anthropic: Claude Opus 5.5 (Max), 1,758 (1,740 to 1,777) | OpenAI: GPT-6 Astra (Max), 1,719 (1,708 to 1,729) | Alibaba: Qwen4-Max (xHigh), 1,675 (1,659 to 1,691) | none | 17 | 2026-11-19 |
+| Mockup or screenshot to website | Clear lead | Anthropic: Claude Opus 5.5 (Max), 1,765 (1,748 to 1,782) | OpenAI: GPT-6 Astra (Max), 1,718 (1,707 to 1,728) | Alibaba: Qwen4-Max (xHigh), 1,676 (1,660 to 1,692) | none | 17 | 2026-11-30 |
 | React apps | Clear lead | Anthropic: Claude Fable 5.2 (xHigh), 1,884 (1,863 to 1,904) | Google: Gemini 4 Carbon (High), 1,793 (1,775 to 1,811) | Alibaba: Qwen4-Max (xHigh), 1,786 (1,766 to 1,807) | none | 25 | 2026-11-23 |
 | Plain HTML pages | Too close to call (1 other lab within range) | OpenAI: GPT-6.2 Sol (Max), 1,851 (1,814 to 1,888) | Google: Gemini 4 Neon (xHigh), 1,805 (1,770 to 1,840) | Anthropic: Claude Fable 5.2 (xHigh), 1,778 (1,743 to 1,813) | none | 26 | 2026-11-23 |
 | Coding help in chat | Too close to call (4 other labs within range) | Google: Gemini 4 Carbon (High), 1,567 (1,548 to 1,586) | Anthropic: Claude Fable 5 (High), 1,551 (1,545 to 1,558) | Meta: Muse Wonder (Max), 1,549 (1,539 to 1,559) | OpenAI, Xiaomi | 74 | 2026-11-22 |
@@ -56,8 +56,8 @@ Clear leads: Anthropic 5, Google 3, OpenAI 2. Too close to call: 30. Only one la
 |---|---|---|---|---|---|---|---|
 | Making images | Clear lead | OpenAI: GPT-Image-2.5 Sunburst, 1,430 (1,425 to 1,434) | Microsoft AI: MAI-Image-2.7, 1,378 (1,370 to 1,386) | xAI: Grok Imagine Image 2.0, 1,318 (1,310 to 1,325) | none | 22 | 2026-11-29 |
 | Editing images | Clear lead | OpenAI: GPT-Image-2.5 Sunburst, 1,519 (1,515 to 1,523) | Microsoft AI: MAI-Image-2.7, 1,472 (1,465 to 1,479) | xAI: Grok Imagine Image 2.0, 1,438 (1,432 to 1,444) | none | 17 | 2026-11-29 |
-| Making video | Clear lead | Google: Gemini Omni 1.2 Flash, 1,540 (1,524 to 1,556) | BFL: FLUX 3 Video, 1,491 (1,474 to 1,508) | xAI: Grok Imagine Video 1.5, 1,488 (1,469 to 1,506) | none | 20 | 2026-11-09 |
-| Image to video | Too close to call (3 other labs within range) | Google: Gemini Omni 1.2 Flash, 1,503 (1,491 to 1,515) | ByteDance: Dreamina Seedance 2.5 (720p), 1,494 (1,486 to 1,502) | MiniMax: MiniMax H3, 1,493 (1,488 to 1,499) | Alibaba | 18 | 2026-11-09 |
+| Making video | Clear lead | Google: Gemini Omni 1.2 Flash, 1,541 (1,532 to 1,549) | Kling: kling-4.0-20261103, 1,505 (1,489 to 1,522) | xAI: Grok Imagine Video 1.5, 1,487 (1,469 to 1,506) | none | 20 | 2026-11-30 |
+| Image to video | Too close to call (1 other lab within range) | Google: Gemini Omni 1.2 Flash, 1,510 (1,504 to 1,517) | Kling: kling-4.0-20261103, 1,498 (1,478 to 1,518) | MiniMax: MiniMax H3, 1,495 (1,490 to 1,501) | none | 18 | 2026-11-30 |
 | Editing video | Too close to call (2 other labs within range) | Alibaba: Wan 3.0, 1,424 (1,410 to 1,437) | ByteDance: Dreamina Seedance 2.5 (720p), 1,419 (1,407 to 1,431) | Google: Gemini Omni 1.2 Flash, 1,396 (1,379 to 1,412) | none | 9 | 2026-11-10 |
 
 ## Reading images and documents
@@ -68,7 +68,7 @@ Clear leads: Anthropic 5, Google 3, OpenAI 2. Too close to call: 30. Only one la
 | Reading text in images | Too close to call (3 other labs within range) | Anthropic: Claude Fable 5 (High), 1,327 (1,319 to 1,334) | Alibaba: Qwen3.8-Max, 1,313 (1,306 to 1,321) | Google: Gemini 3.8 Flash (High), 1,313 (1,305 to 1,321) | Meta | 19 | 2026-11-25 |
 | Reading charts and diagrams | Too close to call (2 other labs within range) | Anthropic: Claude Fable 5 (High), 1,351 (1,341 to 1,361) | Google: Gemini 3.8 Flash (High), 1,336 (1,324 to 1,349) | OpenAI: GPT-6.1 Sol (Max), 1,329 (1,312 to 1,347) | none | 19 | 2026-11-25 |
 | Homework from a photo | Too close to call (3 other labs within range) | Anthropic: Claude Fable 5 (High), 1,353 (1,339 to 1,368) | OpenAI: GPT-6.1 Sol (Max), 1,340 (1,320 to 1,361) | Google: Gemini 3.8 Flash (High), 1,339 (1,323 to 1,354) | Alibaba | 18 | 2026-11-25 |
-| Working with documents | Clear lead | Anthropic: Claude Fable 5.1 (Max), 1,515 (1,500 to 1,530) | OpenAI: GPT-5.5 (High), 1,484 (1,479 to 1,490) | Google: Gemini 3.8 Flash (High), 1,482 (1,474 to 1,490) | none | 9 | 2026-11-09 |
+| Working with documents | Clear lead | Anthropic: Claude Fable 5.1 (Max), 1,514 (1,499 to 1,529) | OpenAI: GPT-5.5 (High), 1,485 (1,479 to 1,490) | Google: Gemini 3.8 Flash (High), 1,484 (1,476 to 1,491) | none | 9 | 2026-11-30 |
 
 ## Search and agents
 
