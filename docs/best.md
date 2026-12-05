@@ -1,6 +1,6 @@
 # Model Board: which model is best for what
 
-Last change: 2026-12-04T14:00:26Z. Checked every 12 hours. Republished only when a result changes.
+Last change: 2026-12-05T14:22:10Z. Checked every 12 hours. Republished only when a result changes.
 
 Scope: every lab on each Arena board, each by its highest-scoring model. The three highest are shown per task.
 Source: Arena Leaderboard Dataset, https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0).
@@ -24,10 +24,10 @@ Clear leads: Anthropic 5, Google 3, OpenAI 3. Too close to call: 29. Only one la
 
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
-| Website and app design | Clear lead | Anthropic: Claude Opus 5.5 (Max), 1,817 (1,807 to 1,828) | OpenAI: GPT-6.2 Astra (Max), 1,770 (1,757 to 1,782) | Google: Gemini 4 Carbon (High), 1,760 (1,748 to 1,771) | none | 27 | 2026-12-02 |
+| Website and app design | Clear lead | Anthropic: Claude Opus 5.5 (Max), 1,818 (1,808 to 1,828) | OpenAI: GPT-6.2 Astra (Max), 1,771 (1,759 to 1,784) | Google: Gemini 4 Carbon (High), 1,759 (1,748 to 1,770) | none | 28 | 2026-12-04 |
 | Mockup or screenshot to website | Clear lead | Anthropic: Claude Opus 5.5 (Max), 1,765 (1,748 to 1,782) | OpenAI: GPT-6 Astra (Max), 1,718 (1,707 to 1,728) | Alibaba: Qwen4-Max (xHigh), 1,676 (1,660 to 1,692) | none | 17 | 2026-11-30 |
-| React apps | Clear lead | Anthropic: Claude Fable 5.2 (xHigh), 1,880 (1,862 to 1,899) | Google: Gemini 4 Neon (xHigh), 1,792 (1,778 to 1,806) | Alibaba: Qwen4-Max (xHigh), 1,782 (1,762 to 1,802) | none | 26 | 2026-12-02 |
-| Plain HTML pages | Clear lead | OpenAI: GPT-6.2 Astra (Max), 1,859 (1,822 to 1,896) | Anthropic: Claude Opus 5.5 (Max), 1,772 (1,738 to 1,806) | Google: Gemini 4 Neon (xHigh), 1,754 (1,726 to 1,781) | none | 27 | 2026-12-02 |
+| React apps | Clear lead | Anthropic: Claude Fable 5.2 (xHigh), 1,883 (1,865 to 1,901) | Google: Gemini 4 Neon (xHigh), 1,794 (1,780 to 1,808) | Alibaba: Qwen4-Max (xHigh), 1,782 (1,762 to 1,801) | none | 27 | 2026-12-04 |
+| Plain HTML pages | Clear lead | OpenAI: GPT-6.2 Astra (Max), 1,854 (1,819 to 1,889) | Anthropic: Claude Opus 5.5 (Max), 1,772 (1,739 to 1,806) | Google: Gemini 4 Neon (xHigh), 1,752 (1,725 to 1,779) | none | 28 | 2026-12-04 |
 | Coding help in chat | Too close to call (4 other labs within range) | Google: Gemini 4 Carbon (High), 1,567 (1,548 to 1,586) | Anthropic: Claude Fable 5 (High), 1,551 (1,545 to 1,558) | Meta: Muse Wonder (Max), 1,549 (1,539 to 1,559) | OpenAI, Xiaomi | 74 | 2026-11-22 |
 | Software and IT work | Too close to call (5 other labs within range) | Google: Gemini 4 Carbon (High), 1,549 (1,533 to 1,564) | Meta: Muse Wonder (Max), 1,545 (1,537 to 1,554) | Anthropic: Claude Opus 4.7 (High), 1,540 (1,535 to 1,546) | OpenAI, Xiaomi, Moonshot | 77 | 2026-11-22 |
 
@@ -75,7 +75,7 @@ Clear leads: Anthropic 5, Google 3, OpenAI 3. Too close to call: 29. Only one la
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
 | Web search answers | Too close to call (3 other labs within range) | Amazon: Amazon-Web-Search-Agent, 1,266 (1,251 to 1,281) | Alibaba: Qwen3.8-Max, 1,261 (1,250 to 1,272) | OpenAI: GPT-5.6 Sol (xHigh), 1,256 (1,250 to 1,263) | Anthropic | 9 | 2026-11-19 |
-| Agent tasks | Clear lead | Anthropic: Claude Fable 5.2 (Max), 0.335 (0.298 to 0.372) | Google: Gemini 4 Neon (xHigh), 0.213 (0.192 to 0.233) | OpenAI: GPT-6 Astra (Max), 0.183 (0.156 to 0.210) | none | 20 | 2026-12-03 |
+| Agent tasks | Clear lead | Anthropic: Claude Fable 5.2 (Max), 0.334 (0.298 to 0.371) | Google: Gemini 4 Neon (xHigh), 0.213 (0.193 to 0.233) | OpenAI: GPT-6 Astra (Max), 0.181 (0.154 to 0.208) | none | 20 | 2026-12-04 |
 
 ## Languages
 
