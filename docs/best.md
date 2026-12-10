@@ -1,6 +1,6 @@
 # Model Board: which model is best for what
 
-Last change: 2026-12-09T18:57:53Z. Checked every 12 hours. Republished only when a result changes.
+Last change: 2026-12-10T20:54:00Z. Checked every 12 hours. Republished only when a result changes.
 
 Scope: every lab on each Arena board, each by its highest-scoring model. The three highest are shown per task.
 Source: Arena Leaderboard Dataset, https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0).
@@ -75,7 +75,7 @@ Clear leads: Anthropic 5, Google 3, OpenAI 3. Too close to call: 29. Only one la
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
 | Web search answers | Too close to call (3 other labs within range) | Amazon: Amazon-Web-Search-Agent, 1,266 (1,251 to 1,281) | Alibaba: Qwen3.8-Max, 1,261 (1,250 to 1,272) | OpenAI: GPT-5.6 Sol (xHigh), 1,256 (1,250 to 1,263) | Anthropic | 9 | 2026-11-19 |
-| Agent tasks | Clear lead | Anthropic: Claude Fable 5.2 (Max), 0.332 (0.295 to 0.368) | Google: Gemini 4 Neon (xHigh), 0.214 (0.194 to 0.235) | OpenAI: GPT-6 Astra (Max), 0.177 (0.149 to 0.204) | none | 20 | 2026-12-08 |
+| Agent tasks | Clear lead | Anthropic: Claude Fable 5.2 (Max), 0.330 (0.298 to 0.362) | Google: Gemini 4 Carbon (High), 0.210 (0.201 to 0.218) | OpenAI: GPT-6 Astra (Max), 0.171 (0.144 to 0.198) | none | 20 | 2026-12-09 |
 
 ## Languages
 
