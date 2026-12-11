@@ -2,7 +2,7 @@
 
 > Which AI labs have the best model for each task type, with the top three on every board: design, math, coding, writing, business, images, video, vision, search, agents and languages. Checked every 12 hours. Republished only when a result changes.
 
-Last change: 2026-12-10T20:54:00Z
+Last change: 2026-12-11T21:57:59Z
 
 ## Data
 

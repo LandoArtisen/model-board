@@ -1,6 +1,6 @@
 # Model Board: which model is best for what
 
-Last change: 2026-12-10T20:54:00Z. Checked every 12 hours. Republished only when a result changes.
+Last change: 2026-12-11T21:57:59Z. Checked every 12 hours. Republished only when a result changes.
 
 Scope: every lab on each Arena board, each by its highest-scoring model. The three highest are shown per task.
 Source: Arena Leaderboard Dataset, https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0).
@@ -24,10 +24,10 @@ Clear leads: Anthropic 5, Google 3, OpenAI 3. Too close to call: 29. Only one la
 
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
-| Website and app design | Clear lead | Anthropic: Claude Fable 5.2 (xHigh), 1,817 (1,804 to 1,831) | OpenAI: GPT-6.2 Astra (Max), 1,769 (1,758 to 1,781) | Google: Gemini 4 Neon (xHigh), 1,759 (1,748 to 1,770) | none | 28 | 2026-12-08 |
+| Website and app design | Clear lead | Anthropic: Claude Opus 5.5 (Max), 1,817 (1,808 to 1,827) | OpenAI: GPT-6.2 Astra (Max), 1,772 (1,761 to 1,784) | Google: Gemini 4 Neon (xHigh), 1,761 (1,751 to 1,771) | none | 28 | 2026-12-10 |
 | Mockup or screenshot to website | Clear lead | Anthropic: Claude Opus 5.5 (Max), 1,765 (1,748 to 1,782) | OpenAI: GPT-6 Astra (Max), 1,718 (1,707 to 1,728) | Alibaba: Qwen4-Max (xHigh), 1,676 (1,660 to 1,692) | none | 17 | 2026-11-30 |
-| React apps | Clear lead | Anthropic: Claude Fable 5.2 (xHigh), 1,881 (1,864 to 1,899) | Google: Gemini 4 Neon (xHigh), 1,795 (1,781 to 1,808) | OpenAI: GPT-6.2 Astra (Max), 1,776 (1,761 to 1,790) | none | 27 | 2026-12-08 |
-| Plain HTML pages | Clear lead | OpenAI: GPT-6.2 Astra (Max), 1,849 (1,816 to 1,883) | Anthropic: Claude Opus 5.5 (Max), 1,776 (1,743 to 1,808) | Google: Gemini 4 Carbon (High), 1,753 (1,723 to 1,784) | none | 28 | 2026-12-08 |
+| React apps | Clear lead | Anthropic: Claude Fable 5.2 (xHigh), 1,878 (1,861 to 1,895) | Google: Gemini 4 Neon (xHigh), 1,796 (1,783 to 1,809) | OpenAI: GPT-6.2 Astra (Max), 1,777 (1,763 to 1,791) | none | 27 | 2026-12-10 |
+| Plain HTML pages | Clear lead | OpenAI: GPT-6.2 Astra (Max), 1,854 (1,822 to 1,885) | Anthropic: Claude Fable 5.2 (xHigh), 1,780 (1,751 to 1,809) | Google: Gemini 4 Neon (xHigh), 1,751 (1,725 to 1,776) | none | 28 | 2026-12-10 |
 | Coding help in chat | Too close to call (4 other labs within range) | Google: Gemini 4 Carbon (High), 1,567 (1,548 to 1,586) | Anthropic: Claude Fable 5 (High), 1,551 (1,545 to 1,558) | Meta: Muse Wonder (Max), 1,549 (1,539 to 1,559) | OpenAI, Xiaomi | 74 | 2026-11-22 |
 | Software and IT work | Too close to call (5 other labs within range) | Google: Gemini 4 Carbon (High), 1,549 (1,533 to 1,564) | Meta: Muse Wonder (Max), 1,545 (1,537 to 1,554) | Anthropic: Claude Opus 4.7 (High), 1,540 (1,535 to 1,546) | OpenAI, Xiaomi, Moonshot | 77 | 2026-11-22 |
 
@@ -75,7 +75,7 @@ Clear leads: Anthropic 5, Google 3, OpenAI 3. Too close to call: 29. Only one la
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
 | Web search answers | Too close to call (3 other labs within range) | Amazon: Amazon-Web-Search-Agent, 1,266 (1,251 to 1,281) | Alibaba: Qwen3.8-Max, 1,261 (1,250 to 1,272) | OpenAI: GPT-5.6 Sol (xHigh), 1,256 (1,250 to 1,263) | Anthropic | 9 | 2026-11-19 |
-| Agent tasks | Clear lead | Anthropic: Claude Fable 5.2 (Max), 0.330 (0.298 to 0.362) | Google: Gemini 4 Carbon (High), 0.210 (0.201 to 0.218) | OpenAI: GPT-6 Astra (Max), 0.171 (0.144 to 0.198) | none | 20 | 2026-12-09 |
+| Agent tasks | Clear lead | Anthropic: Claude Fable 5.2 (Max), 0.331 (0.299 to 0.363) | Google: Gemini 4 Carbon (High), 0.210 (0.201 to 0.219) | OpenAI: GPT-6 Astra (Max), 0.169 (0.141 to 0.196) | none | 20 | 2026-12-10 |
 
 ## Languages
 
@@ -91,6 +91,7 @@ Clear leads: Anthropic 5, Google 3, OpenAI 3. Too close to call: 29. Only one la
 
 ## Recent changes
 
+- 2026-12-11: Website and app design: Claude Fable 5.2 (xHigh) (clear) -> Claude Opus 5.5 (Max) (clear)
 - 2026-12-09: Website and app design: Claude Opus 5.5 (Max) (clear) -> Claude Fable 5.2 (xHigh) (clear)
 - 2026-12-04: Website and app design: Claude Fable 5.2 (xHigh) (clear) -> Claude Opus 5.5 (Max) (clear)
 - 2026-12-04: Plain HTML pages: GPT-6.2 Sol (Max) (tie) -> GPT-6.2 Astra (Max) (clear)
