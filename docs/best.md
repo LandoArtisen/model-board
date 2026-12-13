@@ -1,13 +1,13 @@
 # Model Board: which model is best for what
 
-Last change: 2026-12-11T21:57:59Z. Checked every 12 hours. Republished only when a result changes.
+Last change: 2026-12-13T19:56:18Z. Checked every 12 hours. Republished only when a result changes.
 
 Scope: every lab on each Arena board, each by its highest-scoring model. The three highest are shown per task.
 Source: Arena Leaderboard Dataset, https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0).
 Scores are crowd preference votes on Arena, not verified accuracy.
 A tie means another lab's confidence range reaches the leader's range.
 
-Clear leads: Anthropic 5, Google 3, OpenAI 3. Too close to call: 29. Only one lab ranked: 0. Not checked: 0.
+Clear leads: Anthropic 4, Google 3, OpenAI 3. Too close to call: 30. Only one lab ranked: 0. Not checked: 0.
 
 ## General use
 
@@ -75,7 +75,7 @@ Clear leads: Anthropic 5, Google 3, OpenAI 3. Too close to call: 29. Only one la
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
 | Web search answers | Too close to call (3 other labs within range) | Amazon: Amazon-Web-Search-Agent, 1,266 (1,251 to 1,281) | Alibaba: Qwen3.8-Max, 1,261 (1,250 to 1,272) | OpenAI: GPT-5.6 Sol (xHigh), 1,256 (1,250 to 1,263) | Anthropic | 9 | 2026-11-19 |
-| Agent tasks | Clear lead | Anthropic: Claude Fable 5.2 (Max), 0.331 (0.299 to 0.363) | Google: Gemini 4 Carbon (High), 0.210 (0.201 to 0.219) | OpenAI: GPT-6 Astra (Max), 0.169 (0.141 to 0.196) | none | 20 | 2026-12-10 |
+| Agent tasks | Too close to call (1 other lab within range) | Anthropic: Claude Fable 5.2 (Max), 0.329 (0.297 to 0.362) | OpenAI: GPT-6.3 Astra (Max), 0.284 (0.243 to 0.325) | Google: Gemini 4 Neon (xHigh), 0.217 (0.198 to 0.235) | none | 20 | 2026-12-12 |
 
 ## Languages
 
@@ -91,6 +91,7 @@ Clear leads: Anthropic 5, Google 3, OpenAI 3. Too close to call: 29. Only one la
 
 ## Recent changes
 
+- 2026-12-13: Agent tasks: Claude Fable 5.2 (Max) (clear) -> Claude Fable 5.2 (Max) (tie)
 - 2026-12-11: Website and app design: Claude Fable 5.2 (xHigh) (clear) -> Claude Opus 5.5 (Max) (clear)
 - 2026-12-09: Website and app design: Claude Opus 5.5 (Max) (clear) -> Claude Fable 5.2 (xHigh) (clear)
 - 2026-12-04: Website and app design: Claude Fable 5.2 (xHigh) (clear) -> Claude Opus 5.5 (Max) (clear)

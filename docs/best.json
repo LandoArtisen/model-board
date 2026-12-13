@@ -1,10 +1,10 @@
 {
  "name": "Model Board",
  "schema": 2,
- "updated_at": "2026-12-11T21:57:59Z",
+ "updated_at": "2026-12-13T19:56:18Z",
  "tracking_since": "2026-11-29",
- "run_id": "20261211T215759Z-504377",
- "fingerprint": "e71a446dc4dba6649dfd012c3271023749b3c67250dd96df879d296ea8d9e132",
+ "run_id": "20261213T195618Z-c953dc",
+ "fingerprint": "0352dd64ca9abdc110bb370317eb74d70957e1e88427c689a109d9db3bab0b20",
  "scope": "Every lab on each Arena board is considered, each by its highest-scoring model. tasks[].top holds the three highest labs; also_in_range holds lower-ranked labs whose range still reaches the leader.",
  "method": {
   "winner": "For each task, each lab's highest-scoring model on the source board is taken. The lab with the highest score is the leader; top lists the three highest.",
@@ -19,8 +19,8 @@
   "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   "leaderboard_url": "https://arena.ai/leaderboard",
   "license": "CC BY 4.0",
-  "dataset_last_modified": "2026-12-11T04:07:18.000Z",
-  "dataset_revision": "f6bfae69b6574261bc12ef1d80622d4cdfbde3bd"
+  "dataset_last_modified": "2026-12-13T04:05:40.000Z",
+  "dataset_revision": "59bcb8bdf6ece76553766e8d78e5008db9c636e9"
  },
  "labs": {
   "google": {
@@ -267,10 +267,10 @@
  "summary": {
   "clear_leads": {
    "google": 3,
-   "anthropic": 5,
+   "anthropic": 4,
    "openai": 3
   },
-  "ties": 29,
+  "ties": 30,
   "only_entry": 0,
   "unchecked": 0,
   "tasks": 40
@@ -2622,49 +2622,51 @@
    "group": "tools",
    "what": "Multi-step work with tools. Scored from real sessions, not votes.",
    "status": "ok",
-   "verdict": "clear",
+   "verdict": "tie",
    "winner": {
     "lab": "anthropic",
     "lab_name": "Anthropic",
     "model": "Claude Fable 5.2 (Max)",
-    "score": 0.33112667509148286,
-    "ci_low": 0.29923222661012944,
-    "ci_high": 0.3630211235728363,
-    "votes": 527744
+    "score": 0.32926081971629273,
+    "ci_low": 0.2968301139265299,
+    "ci_high": 0.36169152550605554,
+    "votes": 521222
    },
-   "tied_with": [],
-   "gap_to_next": 0.1210923077645977,
-   "next_high": 0.21881519756596876,
+   "tied_with": [
+    "openai"
+   ],
+   "gap_to_next": 0.04532178398221737,
+   "next_high": 0.32529818549401945,
    "top": [
     {
      "rank": 1,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5.2 (Max)",
-     "score": 0.33112667509148286,
-     "ci_low": 0.29923222661012944,
-     "ci_high": 0.3630211235728363,
-     "votes": 527744
+     "score": 0.32926081971629273,
+     "ci_low": 0.2968301139265299,
+     "ci_high": 0.36169152550605554,
+     "votes": 521222
     },
     {
      "rank": 2,
-     "lab": "google",
-     "lab_name": "Google",
-     "model": "Gemini 4 Carbon (High)",
-     "score": 0.21003436732688516,
-     "ci_low": 0.20125353708780155,
-     "ci_high": 0.21881519756596876,
-     "votes": 1290966
+     "lab": "openai",
+     "lab_name": "OpenAI",
+     "model": "GPT-6.3 Astra (Max)",
+     "score": 0.28393903573407536,
+     "ci_low": 0.24257988597413127,
+     "ci_high": 0.32529818549401945,
+     "votes": 70997
     },
     {
      "rank": 3,
-     "lab": "openai",
-     "lab_name": "OpenAI",
-     "model": "GPT-6 Astra (Max)",
-     "score": 0.1688367196510201,
-     "ci_low": 0.14145215661709643,
-     "ci_high": 0.19622128268494377,
-     "votes": 143965
+     "lab": "google",
+     "lab_name": "Google",
+     "model": "Gemini 4 Neon (xHigh)",
+     "score": 0.21684981622411825,
+     "ci_low": 0.1982992704812913,
+     "ci_high": 0.2354003619669452,
+     "votes": 279455
     }
    ],
    "also_in_range": [],
@@ -2672,8 +2674,8 @@
    "source": {
     "config": "agent",
     "category": "overall",
-    "published": "2026-12-10",
-    "models_ranked": 75,
+    "published": "2026-12-12",
+    "models_ranked": 76,
     "stale": false
    },
    "reason": null
@@ -3425,6 +3427,23 @@
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-13T19:56:18Z",
+   "task": "agents",
+   "label": "Agent tasks",
+   "from": {
+    "status": "ok",
+    "lab": "anthropic",
+    "model": "Claude Fable 5.2 (Max)",
+    "verdict": "clear"
+   },
+   "to": {
+    "status": "ok",
+    "lab": "anthropic",
+    "model": "Claude Fable 5.2 (Max)",
+    "verdict": "tie"
+   }
+  },
   {
    "date": "2026-12-11T21:57:59Z",
    "task": "web-design",
