@@ -1,13 +1,13 @@
 # Model Board: which model is best for what
 
-Last change: 2026-12-16T15:58:20Z. Checked every 12 hours. Republished only when a result changes.
+Last change: 2026-12-17T11:40:34Z. Checked every 12 hours. Republished only when a result changes.
 
 Scope: every lab on each Arena board, each by its highest-scoring model. The three highest are shown per task.
 Source: Arena Leaderboard Dataset, https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0).
 Scores are crowd preference votes on Arena, not verified accuracy.
 A tie means another lab's confidence range reaches the leader's range.
 
-Clear leads: OpenAI 6, Anthropic 3, Google 1. Too close to call: 30. Only one lab ranked: 0. Not checked: 0.
+Clear leads: OpenAI 6, Anthropic 3, Meta 2. Too close to call: 29. Only one lab ranked: 0. Not checked: 0.
 
 ## General use
 
@@ -54,11 +54,11 @@ Clear leads: OpenAI 6, Anthropic 3, Google 1. Too close to call: 30. Only one la
 
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
-| Making images | Clear lead | OpenAI: GPT-Image-2.5 Sunburst, 1,429 (1,425 to 1,433) | Microsoft AI: MAI-Image-2.7, 1,377 (1,367 to 1,387) | Google: Gemini Nano Banana 3, 1,356 (1,342 to 1,369) | none | 22 | 2026-12-08 |
-| Editing images | Clear lead | OpenAI: GPT-Image-2.5 Sunburst, 1,518 (1,514 to 1,522) | Google: Gemini Nano Banana 3, 1,480 (1,470 to 1,491) | Microsoft AI: MAI-Image-2.7, 1,474 (1,467 to 1,480) | none | 17 | 2026-12-08 |
-| Making video | Clear lead | Google: Gemini Omni 1.2 Flash, 1,541 (1,532 to 1,549) | Kling: kling-4.0-20261103, 1,505 (1,489 to 1,522) | xAI: Grok Imagine Video 1.5, 1,487 (1,469 to 1,506) | none | 20 | 2026-11-30 |
-| Image to video | Too close to call (1 other lab within range) | Google: Gemini Omni 1.2 Flash, 1,510 (1,504 to 1,517) | Kling: kling-4.0-20261103, 1,498 (1,478 to 1,518) | MiniMax: MiniMax H3, 1,495 (1,490 to 1,501) | none | 18 | 2026-11-30 |
-| Editing video | Too close to call (2 other labs within range) | Alibaba: Wan 3.0, 1,424 (1,410 to 1,437) | ByteDance: Dreamina Seedance 2.5 (720p), 1,419 (1,407 to 1,431) | Google: Gemini Omni 1.2 Flash, 1,396 (1,379 to 1,412) | none | 9 | 2026-11-10 |
+| Making images | Clear lead | OpenAI: GPT-Image-2.5 Sunburst, 1,428 (1,424 to 1,433) | Microsoft AI: MAI-Image-2.7, 1,378 (1,368 to 1,387) | Meta: Muse Image 2, 1,368 (1,359 to 1,376) | none | 22 | 2026-12-16 |
+| Editing images | Clear lead | OpenAI: GPT-Image-2.5 Sunburst, 1,518 (1,514 to 1,522) | Microsoft AI: MAI-Image-2.7, 1,475 (1,469 to 1,481) | Google: Gemini Nano Banana 3, 1,471 (1,463 to 1,478) | none | 17 | 2026-12-16 |
+| Making video | Clear lead | Meta: Muse Video 2, 1,595 (1,563 to 1,627) | Google: Gemini Omni 1.2 Flash, 1,539 (1,530 to 1,548) | Kling: kling-4.0-20261103, 1,507 (1,491 to 1,524) | none | 20 | 2026-12-16 |
+| Image to video | Clear lead | Meta: Muse Video 2, 1,580 (1,563 to 1,598) | Google: Gemini Omni 1.2 Flash, 1,508 (1,499 to 1,517) | Kling: kling-4.0-20261103, 1,497 (1,477 to 1,516) | none | 19 | 2026-12-16 |
+| Editing video | Too close to call (1 other lab within range) | Meta: Muse Video 2, 1,451 (1,429 to 1,472) | Alibaba: Wan 3.0, 1,424 (1,410 to 1,438) | ByteDance: Dreamina Seedance 2.5 (720p), 1,413 (1,402 to 1,424) | none | 10 | 2026-12-16 |
 
 ## Reading images and documents
 
@@ -91,6 +91,9 @@ Clear leads: OpenAI 6, Anthropic 3, Google 1. Too close to call: 30. Only one la
 
 ## Recent changes
 
+- 2026-12-17: Making video: Gemini Omni 1.2 Flash (clear) -> Muse Video 2 (clear)
+- 2026-12-17: Image to video: Gemini Omni 1.2 Flash (tie) -> Muse Video 2 (clear)
+- 2026-12-17: Editing video: Wan 3.0 (tie) -> Muse Video 2 (tie)
 - 2026-12-16: Everyday chat: Gemini 4 Carbon (High) (tie) -> GPT-6.3 Astra (Max) (tie)
 - 2026-12-16: Hard, multi-step prompts: Gemini 4 Carbon (High) (tie) -> GPT-6.3 Astra (Max) (tie)
 - 2026-12-16: Following instructions exactly: Gemini 4 Argon (High) (tie) -> Gemini 4 Carbon (High) (tie)
@@ -108,6 +111,3 @@ Clear leads: OpenAI 6, Anthropic 3, Google 1. Too close to call: 30. Only one la
 - 2026-12-16: Spanish: Kimi K3.1 Pro (Max) (tie) -> Gemini 4 Carbon (High) (tie)
 - 2026-12-16: French: Gemini 4 Neon (High) (tie) -> Claude Fable 5.2 (Max) (tie)
 - 2026-12-16: Japanese: Claude Fable 5.1 (Max) (tie) -> Gemini 4 Neon (xHigh) (tie)
-- 2026-12-16: Korean: Claude Opus 5.5 (High) (tie) -> Gemini 4 Argon (High) (tie)
-- 2026-12-16: Chinese: Gemini 4 Hydrogen (High) (tie) -> Gemini 4 Argon (High) (tie)
-- 2026-12-14: Website and app design: Claude Opus 5.5 (Max) (clear) -> GPT-6.3 Astra (Max) (clear)

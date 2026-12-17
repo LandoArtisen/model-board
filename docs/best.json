@@ -1,10 +1,10 @@
 {
  "name": "Model Board",
  "schema": 2,
- "updated_at": "2026-12-16T15:58:20Z",
+ "updated_at": "2026-12-17T11:40:34Z",
  "tracking_since": "2026-11-29",
- "run_id": "20261216T155820Z-da3883",
- "fingerprint": "1aa83b8d68c9d8bf267672e0b67bb63058225926a1bb34709f787a1ede54ad5f",
+ "run_id": "20261217T114034Z-b60821",
+ "fingerprint": "b74f163f7d662393a46b99a04aac878839cec79af209a0156549b8fe6bf1d4a7",
  "scope": "Every lab on each Arena board is considered, each by its highest-scoring model. tasks[].top holds the three highest labs; also_in_range holds lower-ranked labs whose range still reaches the leader.",
  "method": {
   "winner": "For each task, each lab's highest-scoring model on the source board is taken. The lab with the highest score is the leader; top lists the three highest.",
@@ -19,8 +19,8 @@
   "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   "leaderboard_url": "https://arena.ai/leaderboard",
   "license": "CC BY 4.0",
-  "dataset_last_modified": "2026-12-16T04:05:58.000Z",
-  "dataset_revision": "7b3d1fc8b7225480bddccebb75193ce17df5c61c"
+  "dataset_last_modified": "2026-12-17T04:03:54.000Z",
+  "dataset_revision": "9c49d29675fecb931b3b50f51d2730fe62fd5dc0"
  },
  "labs": {
   "openai": {
@@ -29,11 +29,11 @@
   },
   "google": {
    "name": "Google",
-   "top3": 38
+   "top3": 36
   },
   "meta": {
    "name": "Meta",
-   "top3": 14
+   "top3": 18
   },
   "anthropic": {
    "name": "Anthropic",
@@ -62,14 +62,6 @@
   "kling": {
    "name": "Kling",
    "top3": 2
-  },
-  "xai": {
-   "name": "xAI",
-   "top3": 1
-  },
-  "minimax": {
-   "name": "MiniMax",
-   "top3": 1
   },
   "bytedance": {
    "name": "ByteDance",
@@ -248,9 +240,9 @@
   "clear_leads": {
    "openai": 6,
    "anthropic": 3,
-   "google": 1
+   "meta": 2
   },
-  "ties": 30,
+  "ties": 29,
   "only_entry": 0,
   "unchecked": 0,
   "tasks": 40
@@ -1817,44 +1809,44 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-Image-2.5 Sunburst",
-    "score": 1428.9518260681232,
-    "ci_low": 1424.5881144687112,
-    "ci_high": 1433.3155376675352,
-    "votes": 92974
+    "score": 1428.4616976296531,
+    "ci_low": 1424.2351471071033,
+    "ci_high": 1432.6882481522032,
+    "votes": 106442
    },
    "tied_with": [],
-   "gap_to_next": 51.944955464216946,
-   "next_high": 1386.9243921209143,
+   "gap_to_next": 50.91849004151413,
+   "next_high": 1386.7586332946576,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-Image-2.5 Sunburst",
-     "score": 1428.9518260681232,
-     "ci_low": 1424.5881144687112,
-     "ci_high": 1433.3155376675352,
-     "votes": 92974
+     "score": 1428.4616976296531,
+     "ci_low": 1424.2351471071033,
+     "ci_high": 1432.6882481522032,
+     "votes": 106442
     },
     {
      "rank": 2,
      "lab": "microsoft-ai",
      "lab_name": "Microsoft AI",
      "model": "MAI-Image-2.7",
-     "score": 1377.0068706039062,
-     "ci_low": 1367.0893490868982,
-     "ci_high": 1386.9243921209143,
-     "votes": 4680
+     "score": 1377.543207588139,
+     "ci_low": 1368.3277818816202,
+     "ci_high": 1386.7586332946576,
+     "votes": 6846
     },
     {
      "rank": 3,
-     "lab": "google",
-     "lab_name": "Google",
-     "model": "Gemini Nano Banana 3",
-     "score": 1355.5469743546325,
-     "ci_low": 1342.2561475740147,
-     "ci_high": 1368.8378011352504,
-     "votes": 2341
+     "lab": "meta",
+     "lab_name": "Meta",
+     "model": "Muse Image 2",
+     "score": 1367.5079681187242,
+     "ci_low": 1359.0563254574668,
+     "ci_high": 1375.9596107799816,
+     "votes": 7059
     }
    ],
    "also_in_range": [],
@@ -1862,8 +1854,8 @@
    "source": {
     "config": "text_to_image",
     "category": "overall",
-    "published": "2026-12-08",
-    "models_ranked": 89,
+    "published": "2026-12-16",
+    "models_ranked": 90,
     "stale": false
    },
    "reason": null
@@ -1879,44 +1871,44 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-Image-2.5 Sunburst",
-    "score": 1518.4119032218696,
-    "ci_low": 1514.4629765249156,
-    "ci_high": 1522.3608299188236,
-    "votes": 193821
+    "score": 1518.4133182958515,
+    "ci_low": 1514.4044948823434,
+    "ci_high": 1522.4221417093593,
+    "votes": 211894
    },
    "tied_with": [],
-   "gap_to_next": 37.97234246418702,
-   "next_high": 1490.9292268413164,
+   "gap_to_next": 43.19091817999856,
+   "next_high": 1481.4105326616411,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-Image-2.5 Sunburst",
-     "score": 1518.4119032218696,
-     "ci_low": 1514.4629765249156,
-     "ci_high": 1522.3608299188236,
-     "votes": 193821
+     "score": 1518.4133182958515,
+     "ci_low": 1514.4044948823434,
+     "ci_high": 1522.4221417093593,
+     "votes": 211894
     },
     {
      "rank": 2,
-     "lab": "google",
-     "lab_name": "Google",
-     "model": "Gemini Nano Banana 3",
-     "score": 1480.4395607576826,
-     "ci_low": 1469.9498946740487,
-     "ci_high": 1490.9292268413164,
-     "votes": 3471
-    },
-    {
-     "rank": 3,
      "lab": "microsoft-ai",
      "lab_name": "Microsoft AI",
      "model": "MAI-Image-2.7",
-     "score": 1473.6075626677302,
-     "ci_low": 1467.4093248093627,
-     "ci_high": 1479.8058005260978,
-     "votes": 29775
+     "score": 1475.222400115853,
+     "ci_low": 1469.0342675700647,
+     "ci_high": 1481.4105326616411,
+     "votes": 37877
+    },
+    {
+     "rank": 3,
+     "lab": "google",
+     "lab_name": "Google",
+     "model": "Gemini Nano Banana 3",
+     "score": 1470.5496960154326,
+     "ci_low": 1463.120312281371,
+     "ci_high": 1477.9790797494943,
+     "votes": 23013
     }
    ],
    "also_in_range": [],
@@ -1924,8 +1916,8 @@
    "source": {
     "config": "image_edit",
     "category": "overall",
-    "published": "2026-12-08",
-    "models_ranked": 66,
+    "published": "2026-12-16",
+    "models_ranked": 67,
     "stale": false
    },
    "reason": null
@@ -1938,47 +1930,47 @@
    "status": "ok",
    "verdict": "clear",
    "winner": {
-    "lab": "google",
-    "lab_name": "Google",
-    "model": "Gemini Omni 1.2 Flash",
-    "score": 1540.647232999005,
-    "ci_low": 1532.2772390353343,
-    "ci_high": 1549.0172269626757,
-    "votes": 32626
+    "lab": "meta",
+    "lab_name": "Meta",
+    "model": "Muse Video 2",
+    "score": 1594.822098924142,
+    "ci_low": 1563.0448892878821,
+    "ci_high": 1626.5993085604018,
+    "votes": 1285
    },
    "tied_with": [],
-   "gap_to_next": 35.21938345557351,
-   "next_high": 1521.7615454692602,
+   "gap_to_next": 55.400144902657985,
+   "next_high": 1548.3580235698444,
    "top": [
     {
      "rank": 1,
-     "lab": "google",
-     "lab_name": "Google",
-     "model": "Gemini Omni 1.2 Flash",
-     "score": 1540.647232999005,
-     "ci_low": 1532.2772390353343,
-     "ci_high": 1549.0172269626757,
-     "votes": 32626
+     "lab": "meta",
+     "lab_name": "Meta",
+     "model": "Muse Video 2",
+     "score": 1594.822098924142,
+     "ci_low": 1563.0448892878821,
+     "ci_high": 1626.5993085604018,
+     "votes": 1285
     },
     {
      "rank": 2,
-     "lab": "kling",
-     "lab_name": "Kling",
-     "model": "kling-4.0-20261103",
-     "score": 1505.4278495434314,
-     "ci_low": 1489.0941536176026,
-     "ci_high": 1521.7615454692602,
-     "votes": 1366
+     "lab": "google",
+     "lab_name": "Google",
+     "model": "Gemini Omni 1.2 Flash",
+     "score": 1539.421954021484,
+     "ci_low": 1530.4858844731234,
+     "ci_high": 1548.3580235698444,
+     "votes": 57301
     },
     {
      "rank": 3,
-     "lab": "xai",
-     "lab_name": "xAI",
-     "model": "Grok Imagine Video 1.5",
-     "score": 1487.3794389088396,
-     "ci_low": 1468.8212162181349,
-     "ci_high": 1505.9376615995445,
-     "votes": 1248
+     "lab": "kling",
+     "lab_name": "Kling",
+     "model": "kling-4.0-20261103",
+     "score": 1507.1809832596168,
+     "ci_low": 1490.7421671315653,
+     "ci_high": 1523.6197993876685,
+     "votes": 1353
     }
    ],
    "also_in_range": [],
@@ -1986,8 +1978,8 @@
    "source": {
     "config": "text_to_video",
     "category": "overall",
-    "published": "2026-11-30",
-    "models_ranked": 51,
+    "published": "2026-12-16",
+    "models_ranked": 52,
     "stale": false
    },
    "reason": null
@@ -1998,60 +1990,58 @@
    "group": "media",
    "what": "Animate a still image.",
    "status": "ok",
-   "verdict": "tie",
+   "verdict": "clear",
    "winner": {
-    "lab": "google",
-    "lab_name": "Google",
-    "model": "Gemini Omni 1.2 Flash",
-    "score": 1510.3260254876639,
-    "ci_low": 1504.0036583703534,
-    "ci_high": 1516.6483926049743,
-    "votes": 69629
+    "lab": "meta",
+    "lab_name": "Meta",
+    "model": "Muse Video 2",
+    "score": 1580.3454950417063,
+    "ci_low": 1562.5487347535,
+    "ci_high": 1598.1422553299126,
+    "votes": 2245
    },
-   "tied_with": [
-    "kling"
-   ],
-   "gap_to_next": 12.478731910745182,
-   "next_high": 1517.6562601039534,
+   "tied_with": [],
+   "gap_to_next": 72.68673819414744,
+   "next_high": 1516.6662779107073,
    "top": [
     {
      "rank": 1,
-     "lab": "google",
-     "lab_name": "Google",
-     "model": "Gemini Omni 1.2 Flash",
-     "score": 1510.3260254876639,
-     "ci_low": 1504.0036583703534,
-     "ci_high": 1516.6483926049743,
-     "votes": 69629
+     "lab": "meta",
+     "lab_name": "Meta",
+     "model": "Muse Video 2",
+     "score": 1580.3454950417063,
+     "ci_low": 1562.5487347535,
+     "ci_high": 1598.1422553299126,
+     "votes": 2245
     },
     {
      "rank": 2,
-     "lab": "kling",
-     "lab_name": "Kling",
-     "model": "kling-4.0-20261103",
-     "score": 1497.8472935769187,
-     "ci_low": 1478.0383270498837,
-     "ci_high": 1517.6562601039534,
-     "votes": 1380
+     "lab": "google",
+     "lab_name": "Google",
+     "model": "Gemini Omni 1.2 Flash",
+     "score": 1507.6587568475588,
+     "ci_low": 1498.6512357844103,
+     "ci_high": 1516.6662779107073,
+     "votes": 129827
     },
     {
      "rank": 3,
-     "lab": "minimax",
-     "lab_name": "MiniMax",
-     "model": "MiniMax H3",
-     "score": 1495.4272085928555,
-     "ci_low": 1490.1333133840676,
-     "ci_high": 1500.7211038016435,
-     "votes": 152480
+     "lab": "kling",
+     "lab_name": "Kling",
+     "model": "kling-4.0-20261103",
+     "score": 1496.5670978590365,
+     "ci_low": 1477.2585303210294,
+     "ci_high": 1515.8756653970436,
+     "votes": 1376
     }
    ],
    "also_in_range": [],
-   "labs_ranked": 18,
+   "labs_ranked": 19,
    "source": {
     "config": "image_to_video",
     "category": "overall",
-    "published": "2026-11-30",
-    "models_ranked": 51,
+    "published": "2026-12-16",
+    "models_ranked": 52,
     "stale": false
    },
    "reason": null
@@ -2064,59 +2054,58 @@
    "status": "ok",
    "verdict": "tie",
    "winner": {
-    "lab": "alibaba",
-    "lab_name": "Alibaba",
-    "model": "Wan 3.0",
-    "score": 1423.6790981613326,
-    "ci_low": 1409.8716828934091,
-    "ci_high": 1437.486513429256,
-    "votes": 2062
+    "lab": "meta",
+    "lab_name": "Meta",
+    "model": "Muse Video 2",
+    "score": 1450.8692589819022,
+    "ci_low": 1429.3873200253372,
+    "ci_high": 1472.3511979384673,
+    "votes": 842
    },
    "tied_with": [
-    "bytedance",
-    "google"
+    "alibaba"
    ],
-   "gap_to_next": 4.896910644648642,
-   "next_high": 1430.8437230456152,
+   "gap_to_next": 26.50722883723779,
+   "next_high": 1438.2543207027275,
    "top": [
     {
      "rank": 1,
-     "lab": "alibaba",
-     "lab_name": "Alibaba",
-     "model": "Wan 3.0",
-     "score": 1423.6790981613326,
-     "ci_low": 1409.8716828934091,
-     "ci_high": 1437.486513429256,
-     "votes": 2062
+     "lab": "meta",
+     "lab_name": "Meta",
+     "model": "Muse Video 2",
+     "score": 1450.8692589819022,
+     "ci_low": 1429.3873200253372,
+     "ci_high": 1472.3511979384673,
+     "votes": 842
     },
     {
      "rank": 2,
-     "lab": "bytedance",
-     "lab_name": "ByteDance",
-     "model": "Dreamina Seedance 2.5 (720p)",
-     "score": 1418.782187516684,
-     "ci_low": 1406.7206519877527,
-     "ci_high": 1430.8437230456152,
-     "votes": 5227
+     "lab": "alibaba",
+     "lab_name": "Alibaba",
+     "model": "Wan 3.0",
+     "score": 1424.3620301446645,
+     "ci_low": 1410.4697395866017,
+     "ci_high": 1438.2543207027275,
+     "votes": 2057
     },
     {
      "rank": 3,
-     "lab": "google",
-     "lab_name": "Google",
-     "model": "Gemini Omni 1.2 Flash",
-     "score": 1395.6437478978598,
-     "ci_low": 1379.1941452406459,
-     "ci_high": 1412.0933505550736,
-     "votes": 1167
+     "lab": "bytedance",
+     "lab_name": "ByteDance",
+     "model": "Dreamina Seedance 2.5 (720p)",
+     "score": 1412.9432466300746,
+     "ci_low": 1401.8374191450944,
+     "ci_high": 1424.049074115055,
+     "votes": 8154
     }
    ],
    "also_in_range": [],
-   "labs_ranked": 9,
+   "labs_ranked": 10,
    "source": {
     "config": "video_edit",
     "category": "overall",
-    "published": "2026-11-10",
-    "models_ranked": 12,
+    "published": "2026-12-16",
+    "models_ranked": 13,
     "stale": false
    },
    "reason": null
@@ -3187,6 +3176,57 @@
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-17T11:40:34Z",
+   "task": "text-to-video",
+   "label": "Making video",
+   "from": {
+    "status": "ok",
+    "lab": "google",
+    "model": "Gemini Omni 1.2 Flash",
+    "verdict": "clear"
+   },
+   "to": {
+    "status": "ok",
+    "lab": "meta",
+    "model": "Muse Video 2",
+    "verdict": "clear"
+   }
+  },
+  {
+   "date": "2026-12-17T11:40:34Z",
+   "task": "image-to-video",
+   "label": "Image to video",
+   "from": {
+    "status": "ok",
+    "lab": "google",
+    "model": "Gemini Omni 1.2 Flash",
+    "verdict": "tie"
+   },
+   "to": {
+    "status": "ok",
+    "lab": "meta",
+    "model": "Muse Video 2",
+    "verdict": "clear"
+   }
+  },
+  {
+   "date": "2026-12-17T11:40:34Z",
+   "task": "video-edit",
+   "label": "Editing video",
+   "from": {
+    "status": "ok",
+    "lab": "alibaba",
+    "model": "Wan 3.0",
+    "verdict": "tie"
+   },
+   "to": {
+    "status": "ok",
+    "lab": "meta",
+    "model": "Muse Video 2",
+    "verdict": "tie"
+   }
+  },
   {
    "date": "2026-12-16T15:58:20Z",
    "task": "overall",
