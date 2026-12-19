@@ -1,10 +1,10 @@
 {
  "name": "Model Board",
  "schema": 2,
- "updated_at": "2026-12-19T10:46:03Z",
+ "updated_at": "2026-12-19T20:16:05Z",
  "tracking_since": "2026-11-29",
- "run_id": "20261219T104603Z-a5a3fc",
- "fingerprint": "781ffddee083185b9c2f0f96835e205cae5f4f1f20c1b3530bfaf5790390f73b",
+ "run_id": "20261219T201605Z-e54657",
+ "fingerprint": "82f1337aad4cc521d303aa2000e95fd2b389676f344b9158dc30525c10ba94f4",
  "scope": "Every lab on each Arena board is considered, each by its highest-scoring model. tasks[].top holds the three highest labs; also_in_range holds lower-ranked labs whose range still reaches the leader.",
  "method": {
   "winner": "For each task, each lab's highest-scoring model on the source board is taken. The lab with the highest score is the leader; top lists the three highest.",
@@ -2517,44 +2517,44 @@
     "lab": "anthropic",
     "lab_name": "Anthropic",
     "model": "Claude Fable 5.2 (Max)",
-    "score": 0.34517903959385476,
-    "ci_low": 0.32231331018844367,
-    "ci_high": 0.36804476899926586,
-    "votes": 798109
+    "score": 0.3463308613578665,
+    "ci_low": 0.3233417343463034,
+    "ci_high": 0.3693199883694296,
+    "votes": 802966
    },
    "tied_with": [],
-   "gap_to_next": 0.054367242627815504,
-   "next_high": 0.3161888672703371,
+   "gap_to_next": 0.05260699355814058,
+   "next_high": 0.319135563008683,
    "top": [
     {
      "rank": 1,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5.2 (Max)",
-     "score": 0.34517903959385476,
-     "ci_low": 0.32231331018844367,
-     "ci_high": 0.36804476899926586,
-     "votes": 798109
+     "score": 0.3463308613578665,
+     "ci_low": 0.3233417343463034,
+     "ci_high": 0.3693199883694296,
+     "votes": 802966
     },
     {
      "rank": 2,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 0.29081179696603926,
-     "ci_low": 0.2654347266617414,
-     "ci_high": 0.3161888672703371,
-     "votes": 410734
+     "score": 0.2937238677997259,
+     "ci_low": 0.26831217259076884,
+     "ci_high": 0.319135563008683,
+     "votes": 409653
     },
     {
      "rank": 3,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Neon (xHigh)",
-     "score": 0.24015015685750823,
-     "ci_low": 0.22389754828238256,
-     "ci_high": 0.2564027654326339,
-     "votes": 550295
+     "score": 0.24004560860151722,
+     "ci_low": 0.22377486898995824,
+     "ci_high": 0.2563163482130762,
+     "votes": 554521
     }
    ],
    "also_in_range": [],
@@ -2562,8 +2562,8 @@
    "source": {
     "config": "agent",
     "category": "overall",
-    "published": "2026-12-17",
-    "models_ranked": 75,
+    "published": "2026-12-18",
+    "models_ranked": 78,
     "stale": false
    },
    "reason": null
