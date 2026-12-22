@@ -1,10 +1,10 @@
 {
  "name": "Model Board",
  "schema": 2,
- "updated_at": "2026-12-19T20:16:05Z",
+ "updated_at": "2026-12-22T12:41:38Z",
  "tracking_since": "2026-11-29",
- "run_id": "20261219T201605Z-e54657",
- "fingerprint": "82f1337aad4cc521d303aa2000e95fd2b389676f344b9158dc30525c10ba94f4",
+ "run_id": "20261222T124138Z-16bd9b",
+ "fingerprint": "fcc0018859a3555cd4e37b4b87800d29d26cd30b49dd92b321a9c76bc9583d72",
  "scope": "Every lab on each Arena board is considered, each by its highest-scoring model. tasks[].top holds the three highest labs; also_in_range holds lower-ranked labs whose range still reaches the leader.",
  "method": {
   "winner": "For each task, each lab's highest-scoring model on the source board is taken. The lab with the highest score is the leader; top lists the three highest.",
@@ -19,8 +19,8 @@
   "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   "leaderboard_url": "https://arena.ai/leaderboard",
   "license": "CC BY 4.0",
-  "dataset_last_modified": "2026-12-19T04:04:01.000Z",
-  "dataset_revision": "89fca2b172af5547b5a42d9bf00dbd719fc05545"
+  "dataset_last_modified": "2026-12-22T04:12:06.000Z",
+  "dataset_revision": "70449207fc59b03d3f41b4ad976e4f849596d83f"
  },
  "labs": {
   "openai": {
@@ -29,7 +29,7 @@
   },
   "google": {
    "name": "Google",
-   "top3": 36
+   "top3": 34
   },
   "meta": {
    "name": "Meta",
@@ -39,21 +39,25 @@
    "name": "Anthropic",
    "top3": 26
   },
-  "moonshot": {
-   "name": "Moonshot",
-   "top3": 2
-  },
-  "zai": {
-   "name": "Zai",
-   "top3": 0
-  },
   "xiaomi": {
    "name": "Xiaomi",
    "top3": 0
   },
+  "moonshot": {
+   "name": "Moonshot",
+   "top3": 4
+  },
   "alibaba": {
    "name": "Alibaba",
-   "top3": 5
+   "top3": 4
+  },
+  "zai": {
+   "name": "Zai",
+   "top3": 1
+  },
+  "deepseek": {
+   "name": "DeepSeek",
+   "top3": 0
   },
   "microsoft-ai": {
    "name": "Microsoft AI",
@@ -61,19 +65,23 @@
   },
   "kling": {
    "name": "Kling",
-   "top3": 2
+   "top3": 1
+  },
+  "minimax": {
+   "name": "MiniMax",
+   "top3": 1
   },
   "bytedance": {
    "name": "ByteDance",
    "top3": 1
   },
+  "mistral": {
+   "name": "Mistral",
+   "top3": 0
+  },
   "amazon": {
    "name": "Amazon",
    "top3": 1
-  },
-  "minimax": {
-   "name": "MiniMax",
-   "top3": 0
   }
  },
  "groups": [
@@ -263,44 +271,44 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1549.6385769546907,
-    "ci_low": 1538.5847917091291,
-    "ci_high": 1560.692362200252,
-    "votes": 4143
+    "score": 1551.5404968490843,
+    "ci_low": 1541.3527526610264,
+    "ci_high": 1561.7282410371417,
+    "votes": 5008
    },
    "tied_with": [],
-   "gap_to_next": 22.6265263505652,
-   "next_high": 1533.622776302445,
+   "gap_to_next": 23.233926650212652,
+   "next_high": 1534.7797396568835,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1549.6385769546907,
-     "ci_low": 1538.5847917091291,
-     "ci_high": 1560.692362200252,
-     "votes": 4143
+     "score": 1551.5404968490843,
+     "ci_low": 1541.3527526610264,
+     "ci_high": 1561.7282410371417,
+     "votes": 5008
     },
     {
      "rank": 2,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Carbon (High)",
-     "score": 1527.0120506041255,
-     "ci_low": 1520.4013249058064,
-     "ci_high": 1533.622776302445,
-     "votes": 12069
+     "score": 1528.3065701988717,
+     "ci_low": 1521.8334007408594,
+     "ci_high": 1534.7797396568835,
+     "votes": 12857
     },
     {
      "rank": 3,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Wonder (Max)",
-     "score": 1513.1599390656163,
-     "ci_low": 1507.9673298284786,
-     "ci_high": 1518.352548302754,
-     "votes": 24740
+     "score": 1513.8151172197722,
+     "ci_low": 1508.6353775389248,
+     "ci_high": 1518.9948569006197,
+     "votes": 25614
     }
    ],
    "also_in_range": [],
@@ -308,8 +316,8 @@
    "source": {
     "config": "text_style_control",
     "category": "overall",
-    "published": "2026-12-18",
-    "models_ranked": 431,
+    "published": "2026-12-20",
+    "models_ranked": 433,
     "stale": false
    },
    "reason": null
@@ -325,46 +333,46 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1568.4599313019394,
-    "ci_low": 1554.6146210075372,
-    "ci_high": 1582.3052415963411,
-    "votes": 2429
+    "score": 1570.7293038356465,
+    "ci_low": 1557.9842949536683,
+    "ci_high": 1583.474312717625,
+    "votes": 2975
    },
    "tied_with": [
     "google"
    ],
-   "gap_to_next": 16.822036769714032,
-   "next_high": 1559.691050751766,
+   "gap_to_next": 17.114672124529307,
+   "next_high": 1561.481669607371,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1568.4599313019394,
-     "ci_low": 1554.6146210075372,
-     "ci_high": 1582.3052415963411,
-     "votes": 2429
+     "score": 1570.7293038356465,
+     "ci_low": 1557.9842949536683,
+     "ci_high": 1583.474312717625,
+     "votes": 2975
     },
     {
      "rank": 2,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Carbon (High)",
-     "score": 1551.6378945322253,
-     "ci_low": 1543.5847383126843,
-     "ci_high": 1559.691050751766,
-     "votes": 7463
+     "score": 1553.6146317111172,
+     "ci_low": 1545.7475938148632,
+     "ci_high": 1561.481669607371,
+     "votes": 7944
     },
     {
      "rank": 3,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Wonder (Max)",
-     "score": 1532.1729824872632,
-     "ci_low": 1525.9655928742764,
-     "ci_high": 1538.3803721002496,
-     "votes": 15639
+     "score": 1533.051534376854,
+     "ci_low": 1526.8820536419837,
+     "ci_high": 1539.2210151117242,
+     "votes": 16187
     }
    ],
    "also_in_range": [],
@@ -372,8 +380,8 @@
    "source": {
     "config": "text_style_control",
     "category": "hard_prompts",
-    "published": "2026-12-18",
-    "models_ranked": 431,
+    "published": "2026-12-20",
+    "models_ranked": 433,
     "stale": false
    },
    "reason": null
@@ -386,54 +394,52 @@
    "status": "ok",
    "verdict": "tie",
    "winner": {
-    "lab": "openai",
-    "lab_name": "OpenAI",
-    "model": "GPT-6.3 Astra (Max)",
-    "score": 1570.6431414046303,
-    "ci_low": 1534.7043582092438,
-    "ci_high": 1606.581924600017,
-    "votes": 272
+    "lab": "google",
+    "lab_name": "Google",
+    "model": "Gemini 4 Carbon (High)",
+    "score": 1559.7063440129732,
+    "ci_low": 1539.754808492688,
+    "ci_high": 1579.6578795332584,
+    "votes": 922
    },
    "tied_with": [
-    "google",
+    "openai",
     "anthropic",
     "meta",
-    "moonshot",
-    "zai",
     "xiaomi"
    ],
-   "gap_to_next": 11.771940266848105,
-   "next_high": 1579.454366895377,
+   "gap_to_next": 0.7089716234811476,
+   "next_high": 1591.7127147645533,
    "top": [
     {
      "rank": 1,
-     "lab": "openai",
-     "lab_name": "OpenAI",
-     "model": "GPT-6.3 Astra (Max)",
-     "score": 1570.6431414046303,
-     "ci_low": 1534.7043582092438,
-     "ci_high": 1606.581924600017,
-     "votes": 272
-    },
-    {
-     "rank": 2,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Carbon (High)",
-     "score": 1558.8712011377822,
-     "ci_low": 1538.2880353801877,
-     "ci_high": 1579.454366895377,
-     "votes": 878
+     "score": 1559.7063440129732,
+     "ci_low": 1539.754808492688,
+     "ci_high": 1579.6578795332584,
+     "votes": 922
+    },
+    {
+     "rank": 2,
+     "lab": "openai",
+     "lab_name": "OpenAI",
+     "model": "GPT-6.3 Astra (Max)",
+     "score": 1558.997372389492,
+     "ci_low": 1526.2820300144308,
+     "ci_high": 1591.7127147645533,
+     "votes": 325
     },
     {
      "rank": 3,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Opus 5.5 (High)",
-     "score": 1552.58143491494,
-     "ci_low": 1538.59710273364,
-     "ci_high": 1566.56576709624,
-     "votes": 2133
+     "score": 1552.5511352327308,
+     "ci_low": 1538.6431159376846,
+     "ci_high": 1566.459154527777,
+     "votes": 2163
     }
    ],
    "also_in_range": [
@@ -442,48 +448,28 @@
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Wonder (Max)",
-     "score": 1530.2713141888007,
-     "ci_low": 1516.9405349398958,
-     "ci_high": 1543.602093437706,
-     "votes": 2184
-    },
-    {
-     "rank": 5,
-     "lab": "moonshot",
-     "lab_name": "Moonshot",
-     "model": "Kimi K3 (Max)",
-     "score": 1529.3283676401072,
-     "ci_low": 1519.7231010875053,
-     "ci_high": 1538.9336341927092,
-     "votes": 4312
-    },
-    {
-     "rank": 6,
-     "lab": "zai",
-     "lab_name": "Zai",
-     "model": "GLM-5.3 (Max)",
-     "score": 1526.7686558815185,
-     "ci_low": 1516.2053929492954,
-     "ci_high": 1537.3319188137416,
-     "votes": 3642
+     "score": 1532.4820784061433,
+     "ci_low": 1519.2811220766275,
+     "ci_high": 1545.683034735659,
+     "votes": 2237
     },
     {
      "rank": 7,
      "lab": "xiaomi",
      "lab_name": "Xiaomi",
      "model": "MiMo-V2.6-Pro",
-     "score": 1525.6960439787595,
-     "ci_low": 1497.5559711742508,
-     "ci_high": 1553.8361167832682,
-     "votes": 439
+     "score": 1525.9655590530356,
+     "ci_low": 1497.7634065992138,
+     "ci_high": 1554.1677115068571,
+     "votes": 438
     }
    ],
    "labs_ranked": 42,
    "source": {
     "config": "text_style_control",
     "category": "expert",
-    "published": "2026-12-18",
-    "models_ranked": 380,
+    "published": "2026-12-20",
+    "models_ranked": 382,
     "stale": false
    },
    "reason": null
@@ -499,46 +485,46 @@
     "lab": "google",
     "lab_name": "Google",
     "model": "Gemini 4 Carbon (High)",
-    "score": 1533.8312367221513,
-    "ci_low": 1523.56014563838,
-    "ci_high": 1544.1023278059229,
-    "votes": 4167
+    "score": 1536.55639590896,
+    "ci_low": 1526.5211902771334,
+    "ci_high": 1546.591601540786,
+    "votes": 4403
    },
    "tied_with": [
     "openai"
    ],
-   "gap_to_next": 4.647013315759523,
-   "next_high": 1547.1042034241368,
+   "gap_to_next": 4.853699842360129,
+   "next_high": 1548.2345167125159,
    "top": [
     {
      "rank": 1,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Carbon (High)",
-     "score": 1533.8312367221513,
-     "ci_low": 1523.56014563838,
-     "ci_high": 1544.1023278059229,
-     "votes": 4167
+     "score": 1536.55639590896,
+     "ci_low": 1526.5211902771334,
+     "ci_high": 1546.591601540786,
+     "votes": 4403
     },
     {
      "rank": 2,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1529.1842234063918,
-     "ci_low": 1511.264243388647,
-     "ci_high": 1547.1042034241368,
-     "votes": 1300
+     "score": 1531.7026960665999,
+     "ci_low": 1515.1708754206843,
+     "ci_high": 1548.2345167125159,
+     "votes": 1568
     },
     {
      "rank": 3,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Opus 5.5 (High)",
-     "score": 1511.9202716716634,
-     "ci_low": 1504.073764138759,
-     "ci_high": 1519.7667792045677,
-     "votes": 8525
+     "score": 1512.2715544323692,
+     "ci_low": 1504.4617562371159,
+     "ci_high": 1520.081352627623,
+     "votes": 8640
     }
    ],
    "also_in_range": [],
@@ -546,8 +532,8 @@
    "source": {
     "config": "text_style_control",
     "category": "instruction_following",
-    "published": "2026-12-18",
-    "models_ranked": 430,
+    "published": "2026-12-20",
+    "models_ranked": 432,
     "stale": false
    },
    "reason": null
@@ -563,46 +549,46 @@
     "lab": "google",
     "lab_name": "Google",
     "model": "Gemini 4 Carbon (High)",
-    "score": 1549.6850073135884,
-    "ci_low": 1540.0881493090192,
-    "ci_high": 1559.2818653181575,
-    "votes": 5162
+    "score": 1551.752206126907,
+    "ci_low": 1542.3888950081769,
+    "ci_high": 1561.1155172456372,
+    "votes": 5485
    },
    "tied_with": [
     "openai"
    ],
-   "gap_to_next": 4.8360400403553285,
-   "next_high": 1561.027664524433,
+   "gap_to_next": 3.278639804546401,
+   "next_high": 1563.4476361712814,
    "top": [
     {
      "rank": 1,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Carbon (High)",
-     "score": 1549.6850073135884,
-     "ci_low": 1540.0881493090192,
-     "ci_high": 1559.2818653181575,
-     "votes": 5162
+     "score": 1551.752206126907,
+     "ci_low": 1542.3888950081769,
+     "ci_high": 1561.1155172456372,
+     "votes": 5485
     },
     {
      "rank": 2,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1544.848967273233,
-     "ci_low": 1528.6702700220326,
-     "ci_high": 1561.027664524433,
-     "votes": 1790
+     "score": 1548.4735663223605,
+     "ci_low": 1533.4994964734396,
+     "ci_high": 1563.4476361712814,
+     "votes": 2159
     },
     {
      "rank": 3,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5 (High)",
-     "score": 1522.581083697792,
-     "ci_low": 1517.0779692262931,
-     "ci_high": 1528.0841981692906,
-     "votes": 20699
+     "score": 1522.8736117482174,
+     "ci_low": 1517.3699971643384,
+     "ci_high": 1528.3772263320961,
+     "votes": 20686
     }
    ],
    "also_in_range": [],
@@ -610,8 +596,8 @@
    "source": {
     "config": "text_style_control",
     "category": "longer_query",
-    "published": "2026-12-18",
-    "models_ranked": 409,
+    "published": "2026-12-20",
+    "models_ranked": 411,
     "stale": false
    },
    "reason": null
@@ -627,46 +613,46 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1572.6793187016947,
-    "ci_low": 1546.7036853781174,
-    "ci_high": 1598.654952025272,
-    "votes": 578
+    "score": 1571.1054903221698,
+    "ci_low": 1547.7425524707683,
+    "ci_high": 1594.4684281735713,
+    "votes": 729
    },
    "tied_with": [
     "google"
    ],
-   "gap_to_next": 30.071624480527134,
-   "next_high": 1551.5566026256115,
+   "gap_to_next": 27.330070455880104,
+   "next_high": 1558.5671326825432,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1572.6793187016947,
-     "ci_low": 1546.7036853781174,
-     "ci_high": 1598.654952025272,
-     "votes": 578
+     "score": 1571.1054903221698,
+     "ci_low": 1547.7425524707683,
+     "ci_high": 1594.4684281735713,
+     "votes": 729
     },
     {
      "rank": 2,
      "lab": "google",
      "lab_name": "Google",
-     "model": "Gemini 4 Argon (High)",
-     "score": 1542.6076942211675,
-     "ci_low": 1533.6587858167236,
-     "ci_high": 1551.5566026256115,
-     "votes": 6507
+     "model": "Gemini 4 Carbon (High)",
+     "score": 1543.7754198662897,
+     "ci_low": 1528.9837070500366,
+     "ci_high": 1558.5671326825432,
+     "votes": 1858
     },
     {
      "rank": 3,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Wonder (Max)",
-     "score": 1523.8994645488697,
-     "ci_low": 1512.8995208751203,
-     "ci_high": 1534.8994082226195,
-     "votes": 3705
+     "score": 1523.2223839850758,
+     "ci_low": 1512.395450250323,
+     "ci_high": 1534.049317719829,
+     "votes": 3866
     }
    ],
    "also_in_range": [],
@@ -674,8 +660,8 @@
    "source": {
     "config": "text_style_control",
     "category": "multi_turn",
-    "published": "2026-12-18",
-    "models_ranked": 428,
+    "published": "2026-12-20",
+    "models_ranked": 430,
     "stale": false
    },
    "reason": null
@@ -691,44 +677,44 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1942.3626908070667,
-    "ci_low": 1922.9153271901287,
-    "ci_high": 1961.8100544240044,
-    "votes": 1875
+    "score": 1939.4544139714376,
+    "ci_low": 1921.2645973200829,
+    "ci_high": 1957.6442306227927,
+    "votes": 2222
    },
    "tied_with": [],
-   "gap_to_next": 123.68131540936793,
-   "next_high": 1828.2614231340513,
+   "gap_to_next": 119.61666340387546,
+   "next_high": 1829.3045673832712,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1942.3626908070667,
-     "ci_low": 1922.9153271901287,
-     "ci_high": 1961.8100544240044,
-     "votes": 1875
+     "score": 1939.4544139714376,
+     "ci_low": 1921.2645973200829,
+     "ci_high": 1957.6442306227927,
+     "votes": 2222
     },
     {
      "rank": 2,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Opus 5.5 (Max)",
-     "score": 1818.6813753976987,
-     "ci_low": 1809.1013276613464,
-     "ci_high": 1828.2614231340513,
-     "votes": 6453
+     "score": 1819.8377505675621,
+     "ci_low": 1810.3709337518535,
+     "ci_high": 1829.3045673832712,
+     "votes": 6691
     },
     {
      "rank": 3,
-     "lab": "google",
-     "lab_name": "Google",
-     "model": "Gemini 4 Neon (xHigh)",
-     "score": 1759.1248272802593,
-     "ci_low": 1749.3796994924905,
-     "ci_high": 1768.869955068028,
-     "votes": 4846
+     "lab": "moonshot",
+     "lab_name": "Moonshot",
+     "model": "Kimi K3.2 Flash (Max)",
+     "score": 1775.8104231797734,
+     "ci_low": 1756.6597538332248,
+     "ci_high": 1794.9610925263214,
+     "votes": 1323
     }
    ],
    "also_in_range": [],
@@ -736,8 +722,8 @@
    "source": {
     "config": "webdev",
     "category": "overall",
-    "published": "2026-12-18",
-    "models_ranked": 173,
+    "published": "2026-12-21",
+    "models_ranked": 176,
     "stale": false
    },
    "reason": null
@@ -815,44 +801,44 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1980.8764863545734,
-    "ci_low": 1957.2304334125165,
-    "ci_high": 2004.5225392966304,
-    "votes": 1243
+    "score": 1975.4897367950887,
+    "ci_low": 1953.8481674802813,
+    "ci_high": 1997.1313061098956,
+    "votes": 1488
    },
    "tied_with": [],
-   "gap_to_next": 100.06120625527046,
-   "next_high": 1897.0603645683645,
+   "gap_to_next": 97.34068181884027,
+   "next_high": 1893.733163859886,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1980.8764863545734,
-     "ci_low": 1957.2304334125165,
-     "ci_high": 2004.5225392966304,
-     "votes": 1243
+     "score": 1975.4897367950887,
+     "ci_low": 1953.8481674802813,
+     "ci_high": 1997.1313061098956,
+     "votes": 1488
     },
     {
      "rank": 2,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5.2 (xHigh)",
-     "score": 1880.815280099303,
-     "ci_low": 1864.570195630241,
-     "ci_high": 1897.0603645683645,
-     "votes": 2125
+     "score": 1878.1490549762484,
+     "ci_low": 1862.564946092611,
+     "ci_high": 1893.733163859886,
+     "votes": 2282
     },
     {
      "rank": 3,
-     "lab": "google",
-     "lab_name": "Google",
-     "model": "Gemini 4 Neon (xHigh)",
-     "score": 1795.3691778913362,
-     "ci_low": 1783.2659841379214,
-     "ci_high": 1807.472371644751,
-     "votes": 3129
+     "lab": "moonshot",
+     "lab_name": "Moonshot",
+     "model": "Kimi K3.2 Flash (Max)",
+     "score": 1816.2973092543227,
+     "ci_low": 1792.90452206133,
+     "ci_high": 1839.6900964473155,
+     "votes": 865
     }
    ],
    "also_in_range": [],
@@ -860,8 +846,8 @@
    "source": {
     "config": "webdev",
     "category": "webdev-react",
-    "published": "2026-12-18",
-    "models_ranked": 157,
+    "published": "2026-12-21",
+    "models_ranked": 160,
     "stale": false
    },
    "reason": null
@@ -877,44 +863,44 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 2008.0696429857699,
-    "ci_low": 1950.8560058518806,
-    "ci_high": 2065.283280119659,
-    "votes": 315
+    "score": 2013.224960667113,
+    "ci_low": 1958.9953047007834,
+    "ci_high": 2067.454616633442,
+    "votes": 353
    },
    "tied_with": [],
-   "gap_to_next": 214.15687588887158,
-   "next_high": 1829.0447727877345,
+   "gap_to_next": 215.97416262847833,
+   "next_high": 1832.5166858385408,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 2008.0696429857699,
-     "ci_low": 1950.8560058518806,
-     "ci_high": 2065.283280119659,
-     "votes": 315
+     "score": 2013.224960667113,
+     "ci_low": 1958.9953047007834,
+     "ci_high": 2067.454616633442,
+     "votes": 353
     },
     {
      "rank": 2,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini Helium (xHigh)",
-     "score": 1793.9127670968983,
-     "ci_low": 1758.780761406062,
-     "ci_high": 1829.0447727877345,
-     "votes": 389
+     "score": 1797.2507980386347,
+     "ci_low": 1761.9849102387286,
+     "ci_high": 1832.5166858385408,
+     "votes": 394
     },
     {
      "rank": 3,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5.2 (xHigh)",
-     "score": 1780.7873698593353,
-     "ci_low": 1752.913156393352,
-     "ci_high": 1808.6615833253181,
-     "votes": 631
+     "score": 1780.1650586240353,
+     "ci_low": 1752.907795060558,
+     "ci_high": 1807.4223221875122,
+     "votes": 660
     }
    ],
    "also_in_range": [],
@@ -922,8 +908,8 @@
    "source": {
     "config": "webdev",
     "category": "webdev-html",
-    "published": "2026-12-18",
-    "models_ranked": 172,
+    "published": "2026-12-21",
+    "models_ranked": 175,
     "stale": false
    },
    "reason": null
@@ -939,79 +925,67 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1575.286062590792,
-    "ci_low": 1550.017673944787,
-    "ci_high": 1600.554451236797,
-    "votes": 574
+    "score": 1581.8260108607315,
+    "ci_low": 1559.3668877520854,
+    "ci_high": 1604.2851339693775,
+    "votes": 761
    },
    "tied_with": [
     "google",
-    "meta",
-    "anthropic",
-    "xiaomi"
+    "meta"
    ],
-   "gap_to_next": 17.978379481448883,
-   "next_high": 1564.9887922101307,
+   "gap_to_next": 24.1030195909766,
+   "next_high": 1565.3993030880383,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1575.286062590792,
-     "ci_low": 1550.017673944787,
-     "ci_high": 1600.554451236797,
-     "votes": 574
+     "score": 1581.8260108607315,
+     "ci_low": 1559.3668877520854,
+     "ci_high": 1604.2851339693775,
+     "votes": 761
     },
     {
      "rank": 2,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Argon (High)",
-     "score": 1557.307683109343,
-     "ci_low": 1549.626574008555,
-     "ci_high": 1564.9887922101307,
-     "votes": 9454
+     "score": 1557.7229912697549,
+     "ci_low": 1550.0466794514714,
+     "ci_high": 1565.3993030880383,
+     "votes": 9434
     },
     {
      "rank": 3,
-     "lab": "meta",
-     "lab_name": "Meta",
-     "model": "Muse Wonder (Max)",
-     "score": 1551.2488696484697,
-     "ci_low": 1542.1425102782164,
-     "ci_high": 1560.3552290187226,
-     "votes": 5512
+     "lab": "anthropic",
+     "lab_name": "Anthropic",
+     "model": "Claude Opus 4.7 (High)",
+     "score": 1551.444328716806,
+     "ci_low": 1545.5968343856316,
+     "ci_high": 1557.2918230479804,
+     "votes": 18179
     }
    ],
    "also_in_range": [
     {
      "rank": 4,
-     "lab": "anthropic",
-     "lab_name": "Anthropic",
-     "model": "Claude Opus 4.7 (High)",
-     "score": 1551.2010684447464,
-     "ci_low": 1545.3543201591638,
-     "ci_high": 1557.0478167303295,
-     "votes": 18208
-    },
-    {
-     "rank": 5,
-     "lab": "xiaomi",
-     "lab_name": "Xiaomi",
-     "model": "MiMo-V2.6-Pro",
-     "score": 1537.6384689009337,
-     "ci_low": 1519.520980937869,
-     "ci_high": 1555.755956863998,
-     "votes": 1072
+     "lab": "meta",
+     "lab_name": "Meta",
+     "model": "Muse Wonder (Max)",
+     "score": 1551.3783561035762,
+     "ci_low": 1542.3841886331616,
+     "ci_high": 1560.3725235739907,
+     "votes": 5720
     }
    ],
    "labs_ranked": 52,
    "source": {
     "config": "text_style_control",
     "category": "coding",
-    "published": "2026-12-18",
-    "models_ranked": 425,
+    "published": "2026-12-20",
+    "models_ranked": 427,
     "stale": false
    },
    "reason": null
@@ -1027,44 +1001,44 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1585.5071535642328,
-    "ci_low": 1566.9186789301377,
-    "ci_high": 1604.0956281983279,
-    "votes": 1189
+    "score": 1590.5177308919192,
+    "ci_low": 1573.3860537836513,
+    "ci_high": 1607.6494080001871,
+    "votes": 1479
    },
    "tied_with": [],
-   "gap_to_next": 36.88588311453668,
-   "next_high": 1556.3367031184716,
+   "gap_to_next": 41.73195502452063,
+   "next_high": 1556.4156469600453,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1585.5071535642328,
-     "ci_low": 1566.9186789301377,
-     "ci_high": 1604.0956281983279,
-     "votes": 1189
+     "score": 1590.5177308919192,
+     "ci_low": 1573.3860537836513,
+     "ci_high": 1607.6494080001871,
+     "votes": 1479
     },
     {
      "rank": 2,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Wonder (Max)",
-     "score": 1548.621270449696,
-     "ci_low": 1540.9058377809206,
-     "ci_high": 1556.3367031184716,
-     "votes": 8500
+     "score": 1548.7857758673986,
+     "ci_low": 1541.1559047747523,
+     "ci_high": 1556.4156469600453,
+     "votes": 8813
     },
     {
      "rank": 3,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Argon (High)",
-     "score": 1546.6595220862296,
-     "ci_low": 1540.097132432748,
-     "ci_high": 1553.2219117397112,
-     "votes": 14722
+     "score": 1546.7696466519724,
+     "ci_low": 1540.2078725706724,
+     "ci_high": 1553.3314207332724,
+     "votes": 14690
     }
    ],
    "also_in_range": [],
@@ -1072,8 +1046,8 @@
    "source": {
     "config": "text_style_control",
     "category": "industry_software_and_it_services",
-    "published": "2026-12-18",
-    "models_ranked": 430,
+    "published": "2026-12-20",
+    "models_ranked": 432,
     "stale": false
    },
    "reason": null
@@ -1089,44 +1063,44 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1590.3326119670282,
-    "ci_low": 1549.4936657151825,
-    "ci_high": 1631.171558218874,
-    "votes": 217
+    "score": 1587.7807733903178,
+    "ci_low": 1548.6609081084516,
+    "ci_high": 1626.9006386721842,
+    "votes": 239
    },
    "tied_with": [],
-   "gap_to_next": 58.025779616252066,
-   "next_high": 1545.6977292116142,
+   "gap_to_next": 56.011662260079675,
+   "next_high": 1545.1284544205005,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1590.3326119670282,
-     "ci_low": 1549.4936657151825,
-     "ci_high": 1631.171558218874,
-     "votes": 217
+     "score": 1587.7807733903178,
+     "ci_low": 1548.6609081084516,
+     "ci_high": 1626.9006386721842,
+     "votes": 239
     },
     {
      "rank": 2,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Argon (High)",
-     "score": 1532.3068323507762,
-     "ci_low": 1518.9159354899382,
-     "ci_high": 1545.6977292116142,
-     "votes": 2342
+     "score": 1531.7691111302381,
+     "ci_low": 1518.409767839976,
+     "ci_high": 1545.1284544205005,
+     "votes": 2348
     },
     {
      "rank": 3,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5.1 (Max)",
-     "score": 1526.8099223029747,
-     "ci_low": 1510.3683199190275,
-     "ci_high": 1543.251524686922,
-     "votes": 1327
+     "score": 1526.5639366871492,
+     "ci_low": 1510.1477904179146,
+     "ci_high": 1542.9800829563835,
+     "votes": 1331
     }
    ],
    "also_in_range": [],
@@ -1134,8 +1108,8 @@
    "source": {
     "config": "text_style_control",
     "category": "math",
-    "published": "2026-12-18",
-    "models_ranked": 414,
+    "published": "2026-12-20",
+    "models_ranked": 415,
     "stale": false
    },
    "reason": null
@@ -1151,39 +1125,38 @@
     "lab": "google",
     "lab_name": "Google",
     "model": "Gemini 4 Neon (xHigh)",
-    "score": 1547.585800940578,
-    "ci_low": 1523.3534374130534,
-    "ci_high": 1571.8181644681029,
-    "votes": 626
+    "score": 1549.9202028219624,
+    "ci_low": 1526.0752421812554,
+    "ci_high": 1573.7651634626695,
+    "votes": 651
    },
    "tied_with": [
     "anthropic",
     "meta",
     "openai",
-    "moonshot",
     "xiaomi"
    ],
-   "gap_to_next": 12.166080897076881,
-   "next_high": 1551.6584315097907,
+   "gap_to_next": 14.807000800076821,
+   "next_high": 1551.344753998815,
    "top": [
     {
      "rank": 1,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Neon (xHigh)",
-     "score": 1547.585800940578,
-     "ci_low": 1523.3534374130534,
-     "ci_high": 1571.8181644681029,
-     "votes": 626
+     "score": 1549.9202028219624,
+     "ci_low": 1526.0752421812554,
+     "ci_high": 1573.7651634626695,
+     "votes": 651
     },
     {
      "rank": 2,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5.1 (Max)",
-     "score": 1535.4197200435012,
-     "ci_low": 1519.1810085772117,
-     "ci_high": 1551.6584315097907,
+     "score": 1535.1132020218856,
+     "ci_low": 1518.8816500449561,
+     "ci_high": 1551.344753998815,
      "votes": 1419
     },
     {
@@ -1191,10 +1164,10 @@
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Wonder (Max)",
-     "score": 1520.4462495971302,
-     "ci_low": 1503.3925508581426,
-     "ci_high": 1537.499948336118,
-     "votes": 1289
+     "score": 1521.2086631065904,
+     "ci_low": 1504.1911753692036,
+     "ci_high": 1538.2261508439772,
+     "votes": 1302
     }
    ],
    "also_in_range": [
@@ -1203,29 +1176,19 @@
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.1 Sol (Max)",
-     "score": 1515.3089312798204,
-     "ci_low": 1497.3904837539933,
-     "ci_high": 1533.2273788056477,
-     "votes": 1118
-    },
-    {
-     "rank": 5,
-     "lab": "moonshot",
-     "lab_name": "Moonshot",
-     "model": "Kimi K3 (Max)",
-     "score": 1512.0027150900582,
-     "ci_low": 1499.6887577501911,
-     "ci_high": 1524.3166724299253,
-     "votes": 2627
+     "score": 1516.4152572971036,
+     "ci_low": 1498.5616704175268,
+     "ci_high": 1534.2688441766804,
+     "votes": 1125
     },
     {
      "rank": 6,
      "lab": "xiaomi",
      "lab_name": "Xiaomi",
      "model": "MiMo-V2.6-Pro",
-     "score": 1507.2473387553227,
-     "ci_low": 1468.1790867101324,
-     "ci_high": 1546.315590800513,
+     "score": 1507.248083089694,
+     "ci_low": 1468.1805728942138,
+     "ci_high": 1546.3155932851746,
      "votes": 218
     }
    ],
@@ -1233,7 +1196,7 @@
    "source": {
     "config": "text_style_control",
     "category": "industry_mathematical",
-    "published": "2026-12-18",
+    "published": "2026-12-20",
     "models_ranked": 409,
     "stale": false
    },
@@ -1250,68 +1213,56 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1560.5474432154115,
-    "ci_low": 1526.030558668735,
-    "ci_high": 1595.064327762088,
-    "votes": 316
+    "score": 1576.4144393306753,
+    "ci_low": 1544.2860390879118,
+    "ci_high": 1608.542839573439,
+    "votes": 376
    },
    "tied_with": [
-    "google",
     "anthropic",
-    "meta"
+    "google"
    ],
-   "gap_to_next": 19.56346174892542,
-   "next_high": 1556.3200078221162,
+   "gap_to_next": 34.50229137845736,
+   "next_high": 1557.7413562650142,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1560.5474432154115,
-     "ci_low": 1526.030558668735,
-     "ci_high": 1595.064327762088,
-     "votes": 316
+     "score": 1576.4144393306753,
+     "ci_low": 1544.2860390879118,
+     "ci_high": 1608.542839573439,
+     "votes": 376
     },
     {
      "rank": 2,
-     "lab": "google",
-     "lab_name": "Google",
-     "model": "Gemini 4 Argon (High)",
-     "score": 1540.983981466486,
-     "ci_low": 1532.0757072481665,
-     "ci_high": 1549.8922556848056,
-     "votes": 6309
-    },
-    {
-     "rank": 3,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5.2 (Max)",
-     "score": 1540.4291258479989,
-     "ci_low": 1524.538243873882,
-     "ci_high": 1556.3200078221162,
-     "votes": 1493
-    }
-   ],
-   "also_in_range": [
+     "score": 1541.912147952218,
+     "ci_low": 1526.0829396394217,
+     "ci_high": 1557.7413562650142,
+     "votes": 1507
+    },
     {
-     "rank": 4,
-     "lab": "meta",
-     "lab_name": "Meta",
-     "model": "Muse Wonder (Max)",
-     "score": 1525.7735603886376,
-     "ci_low": 1514.9109264316808,
-     "ci_high": 1536.6361943455945,
-     "votes": 3630
+     "rank": 3,
+     "lab": "google",
+     "lab_name": "Google",
+     "model": "Gemini 4 Argon (High)",
+     "score": 1540.7467304346644,
+     "ci_low": 1531.8383024163616,
+     "ci_high": 1549.6551584529673,
+     "votes": 6304
     }
    ],
+   "also_in_range": [],
    "labs_ranked": 55,
    "source": {
     "config": "text_style_control",
     "category": "industry_life_and_physical_and_social_science",
-    "published": "2026-12-18",
-    "models_ranked": 428,
+    "published": "2026-12-20",
+    "models_ranked": 430,
     "stale": false
    },
    "reason": null
@@ -1327,47 +1278,47 @@
     "lab": "google",
     "lab_name": "Google",
     "model": "Gemini 4 Carbon (High)",
-    "score": 1545.3078219845738,
-    "ci_low": 1532.4003802264192,
-    "ci_high": 1558.215263742729,
-    "votes": 2831
+    "score": 1545.5757057318413,
+    "ci_low": 1533.033339243774,
+    "ci_high": 1558.1180722199085,
+    "votes": 3021
    },
    "tied_with": [
     "openai",
     "anthropic"
    ],
-   "gap_to_next": 11.291605303471442,
-   "next_high": 1556.4733831827866,
+   "gap_to_next": 2.9580984128026557,
+   "next_high": 1563.405065211009,
    "top": [
     {
      "rank": 1,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Carbon (High)",
-     "score": 1545.3078219845738,
-     "ci_low": 1532.4003802264192,
-     "ci_high": 1558.215263742729,
-     "votes": 2831
+     "score": 1545.5757057318413,
+     "ci_low": 1533.033339243774,
+     "ci_high": 1558.1180722199085,
+     "votes": 3021
     },
     {
      "rank": 2,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1534.0162166811024,
-     "ci_low": 1511.5590501794186,
-     "ci_high": 1556.4733831827866,
-     "votes": 874
+     "score": 1542.6176073190386,
+     "ci_low": 1521.8301494270681,
+     "ci_high": 1563.405065211009,
+     "votes": 1059
     },
     {
      "rank": 3,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5.2 (Max)",
-     "score": 1523.2653916460677,
-     "ci_low": 1509.6329653534358,
-     "ci_high": 1536.897817938699,
-     "votes": 2313
+     "score": 1525.0720385115105,
+     "ci_low": 1511.5961033247272,
+     "ci_high": 1538.547973698294,
+     "votes": 2403
     }
    ],
    "also_in_range": [],
@@ -1375,8 +1326,8 @@
    "source": {
     "config": "text_style_control",
     "category": "creative_writing",
-    "published": "2026-12-18",
-    "models_ranked": 428,
+    "published": "2026-12-20",
+    "models_ranked": 430,
     "stale": false
    },
    "reason": null
@@ -1392,46 +1343,46 @@
     "lab": "google",
     "lab_name": "Google",
     "model": "Gemini 4 Carbon (High)",
-    "score": 1539.7602956856367,
-    "ci_low": 1528.2289625035858,
-    "ci_high": 1551.2916288676877,
-    "votes": 3395
+    "score": 1541.0069823728109,
+    "ci_low": 1529.680169547831,
+    "ci_high": 1552.3337951977908,
+    "votes": 3542
    },
    "tied_with": [
     "openai"
    ],
-   "gap_to_next": 17.398550876815534,
-   "next_high": 1543.1853731595547,
+   "gap_to_next": 12.718963700071754,
+   "next_high": 1547.7666406669634,
    "top": [
     {
      "rank": 1,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Carbon (High)",
-     "score": 1539.7602956856367,
-     "ci_low": 1528.2289625035858,
-     "ci_high": 1551.2916288676877,
-     "votes": 3395
+     "score": 1541.0069823728109,
+     "ci_low": 1529.680169547831,
+     "ci_high": 1552.3337951977908,
+     "votes": 3542
     },
     {
      "rank": 2,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1522.3617448088212,
-     "ci_low": 1501.5381164580876,
-     "ci_high": 1543.1853731595547,
-     "votes": 976
+     "score": 1528.288018672739,
+     "ci_low": 1508.809396678515,
+     "ci_high": 1547.7666406669634,
+     "votes": 1145
     },
     {
      "rank": 3,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Opus 5.5 (High)",
-     "score": 1517.3087649920951,
-     "ci_low": 1508.738193360381,
-     "ci_high": 1525.8793366238092,
-     "votes": 7315
+     "score": 1517.6990307413143,
+     "ci_low": 1509.1603013070408,
+     "ci_high": 1526.237760175588,
+     "votes": 7371
     }
    ],
    "also_in_range": [],
@@ -1439,8 +1390,8 @@
    "source": {
     "config": "text_style_control",
     "category": "industry_writing_and_literature_and_language",
-    "published": "2026-12-18",
-    "models_ranked": 429,
+    "published": "2026-12-20",
+    "models_ranked": 431,
     "stale": false
    },
    "reason": null
@@ -1456,55 +1407,79 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1550.2544713216137,
-    "ci_low": 1519.3945614949043,
-    "ci_high": 1581.114381148323,
-    "votes": 424
+    "score": 1537.4941509411333,
+    "ci_low": 1510.0065030082962,
+    "ci_high": 1564.9817988739705,
+    "votes": 520
    },
    "tied_with": [
-    "google"
+    "google",
+    "anthropic",
+    "meta",
+    "moonshot"
    ],
-   "gap_to_next": 29.181687120407105,
-   "next_high": 1535.7408092679568,
+   "gap_to_next": 16.223064069740076,
+   "next_high": 1535.6068018636454,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1550.2544713216137,
-     "ci_low": 1519.3945614949043,
-     "ci_high": 1581.114381148323,
-     "votes": 424
+     "score": 1537.4941509411333,
+     "ci_low": 1510.0065030082962,
+     "ci_high": 1564.9817988739705,
+     "votes": 520
     },
     {
      "rank": 2,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Carbon (High)",
-     "score": 1521.0727842012066,
-     "ci_low": 1506.4047591344563,
-     "ci_high": 1535.7408092679568,
-     "votes": 1754
+     "score": 1521.2710868713932,
+     "ci_low": 1506.9353718791413,
+     "ci_high": 1535.6068018636454,
+     "votes": 1835
     },
     {
      "rank": 3,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Opus 4.7 (High)",
-     "score": 1508.435854072072,
-     "ci_low": 1501.9566116349722,
-     "ci_high": 1514.915096509172,
-     "votes": 12807
+     "score": 1508.5712449799662,
+     "ci_low": 1502.0948859842213,
+     "ci_high": 1515.0476039757111,
+     "votes": 12805
     }
    ],
-   "also_in_range": [],
+   "also_in_range": [
+    {
+     "rank": 4,
+     "lab": "meta",
+     "lab_name": "Meta",
+     "model": "Muse Wonder (Max)",
+     "score": 1507.4277393529885,
+     "ci_low": 1497.068898267009,
+     "ci_high": 1517.786580438968,
+     "votes": 3977
+    },
+    {
+     "rank": 5,
+     "lab": "moonshot",
+     "lab_name": "Moonshot",
+     "model": "Kimi K3.1 Pro (Max)",
+     "score": 1499.2732994436856,
+     "ci_low": 1485.4024281018658,
+     "ci_high": 1513.1441707855051,
+     "votes": 2020
+    }
+   ],
    "labs_ranked": 52,
    "source": {
     "config": "text_style_control",
     "category": "industry_business_and_management_and_financial_operations",
-    "published": "2026-12-18",
-    "models_ranked": 423,
+    "published": "2026-12-20",
+    "models_ranked": 425,
     "stale": false
    },
    "reason": null
@@ -1520,49 +1495,52 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1557.0728767246892,
-    "ci_low": 1512.6192282737072,
-    "ci_high": 1601.526525175671,
-    "votes": 185
+    "score": 1542.6976637230612,
+    "ci_low": 1501.9208592227087,
+    "ci_high": 1583.4744682234136,
+    "votes": 213
    },
    "tied_with": [
     "google",
     "meta",
     "anthropic",
-    "moonshot"
+    "moonshot",
+    "alibaba",
+    "zai",
+    "deepseek"
    ],
-   "gap_to_next": 16.67515513733224,
-   "next_high": 1562.1829468265948,
+   "gap_to_next": 2.7861309145914674,
+   "next_high": 1561.279905602139,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1557.0728767246892,
-     "ci_low": 1512.6192282737072,
-     "ci_high": 1601.526525175671,
-     "votes": 185
+     "score": 1542.6976637230612,
+     "ci_low": 1501.9208592227087,
+     "ci_high": 1583.4744682234136,
+     "votes": 213
     },
     {
      "rank": 2,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Carbon (High)",
-     "score": 1540.397721587357,
-     "ci_low": 1518.6124963481188,
-     "ci_high": 1562.1829468265948,
-     "votes": 827
+     "score": 1539.9115328084697,
+     "ci_low": 1518.5431600148004,
+     "ci_high": 1561.279905602139,
+     "votes": 853
     },
     {
      "rank": 3,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Wonder (Max)",
-     "score": 1529.3820106840938,
-     "ci_low": 1514.2448779948083,
-     "ci_high": 1544.5191433733794,
-     "votes": 1811
+     "score": 1527.188007321224,
+     "ci_low": 1512.141342128587,
+     "ci_high": 1542.2346725138607,
+     "votes": 1844
     }
    ],
    "also_in_range": [
@@ -1570,28 +1548,58 @@
      "rank": 4,
      "lab": "anthropic",
      "lab_name": "Anthropic",
-     "model": "Claude Fable 5.2 (Max)",
-     "score": 1512.3096103053692,
-     "ci_low": 1490.7553432831658,
-     "ci_high": 1533.8638773275727,
-     "votes": 771
+     "model": "Claude Opus 5.5 (High)",
+     "score": 1512.4828826859427,
+     "ci_low": 1497.262907318345,
+     "ci_high": 1527.7028580535407,
+     "votes": 1864
     },
     {
      "rank": 5,
      "lab": "moonshot",
      "lab_name": "Moonshot",
      "model": "Kimi K3 (Max)",
-     "score": 1502.689891952529,
-     "ci_low": 1492.404888809998,
-     "ci_high": 1512.9748950950598,
-     "votes": 3867
+     "score": 1502.4349854085674,
+     "ci_low": 1492.182465425641,
+     "ci_high": 1512.6875053914937,
+     "votes": 3891
+    },
+    {
+     "rank": 6,
+     "lab": "alibaba",
+     "lab_name": "Alibaba",
+     "model": "Qwen3.8-Max",
+     "score": 1499.1624819351773,
+     "ci_low": 1488.2288680060158,
+     "ci_high": 1510.096095864339,
+     "votes": 3490
+    },
+    {
+     "rank": 7,
+     "lab": "zai",
+     "lab_name": "Zai",
+     "model": "GLM-5.2 (Max)",
+     "score": 1494.1343355898855,
+     "ci_low": 1484.4366302067608,
+     "ci_high": 1503.8320409730102,
+     "votes": 4288
+    },
+    {
+     "rank": 8,
+     "lab": "deepseek",
+     "lab_name": "DeepSeek",
+     "model": "DeepSeek-V4-Pro (High, 20260813)",
+     "score": 1484.2731313739348,
+     "ci_low": 1463.3804345749206,
+     "ci_high": 1505.1658281729492,
+     "votes": 797
     }
    ],
    "labs_ranked": 48,
    "source": {
     "config": "text_style_control",
     "category": "industry_legal_and_government",
-    "published": "2026-12-18",
+    "published": "2026-12-20",
     "models_ranked": 401,
     "stale": false
    },
@@ -1608,90 +1616,90 @@
     "lab": "google",
     "lab_name": "Google",
     "model": "Gemini 4 Argon (High)",
-    "score": 1537.7953314474223,
-    "ci_low": 1525.161213405211,
-    "ci_high": 1550.429449489634,
-    "votes": 2827
+    "score": 1537.9112127632045,
+    "ci_low": 1525.2994010570217,
+    "ci_high": 1550.523024469387,
+    "votes": 2826
    },
    "tied_with": [
+    "openai",
     "anthropic",
     "meta",
-    "openai",
     "alibaba",
     "xiaomi"
    ],
-   "gap_to_next": 11.59590410446799,
-   "next_high": 1561.7414393306901,
+   "gap_to_next": 3.377206959970408,
+   "next_high": 1573.4536112266344,
    "top": [
     {
      "rank": 1,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Argon (High)",
-     "score": 1537.7953314474223,
-     "ci_low": 1525.161213405211,
-     "ci_high": 1550.429449489634,
-     "votes": 2827
+     "score": 1537.9112127632045,
+     "ci_low": 1525.2994010570217,
+     "ci_high": 1550.523024469387,
+     "votes": 2826
     },
     {
      "rank": 2,
-     "lab": "anthropic",
-     "lab_name": "Anthropic",
-     "model": "Claude Fable 5.1 (Max)",
-     "score": 1526.1994273429543,
-     "ci_low": 1511.667982403236,
-     "ci_high": 1540.7308722826724,
-     "votes": 1959
+     "lab": "openai",
+     "lab_name": "OpenAI",
+     "model": "GPT-6.3 Astra (Max)",
+     "score": 1534.534005803234,
+     "ci_low": 1495.6144003798338,
+     "ci_high": 1573.4536112266344,
+     "votes": 224
     },
     {
      "rank": 3,
-     "lab": "meta",
-     "lab_name": "Meta",
-     "model": "Muse Wonder (Max)",
-     "score": 1521.6685978039575,
-     "ci_low": 1505.7834668396906,
-     "ci_high": 1537.5537287682243,
-     "votes": 1569
+     "lab": "anthropic",
+     "lab_name": "Anthropic",
+     "model": "Claude Fable 5.1 (Max)",
+     "score": 1527.692896879467,
+     "ci_low": 1513.1954421239964,
+     "ci_high": 1542.1903516349378,
+     "votes": 1978
     }
    ],
    "also_in_range": [
     {
      "rank": 4,
-     "lab": "openai",
-     "lab_name": "OpenAI",
-     "model": "GPT-6.3 Astra (Max)",
-     "score": 1519.896043431963,
-     "ci_low": 1478.050647533236,
-     "ci_high": 1561.7414393306901,
-     "votes": 189
+     "lab": "meta",
+     "lab_name": "Meta",
+     "model": "Muse Wonder (Max)",
+     "score": 1522.7768283634437,
+     "ci_low": 1506.9597968646676,
+     "ci_high": 1538.5938598622195,
+     "votes": 1596
     },
     {
      "rank": 5,
      "lab": "alibaba",
      "lab_name": "Alibaba",
      "model": "Qwen3.8-Max",
-     "score": 1515.1787779944748,
-     "ci_low": 1503.4240752803605,
-     "ci_high": 1526.9334807085893,
-     "votes": 3082
+     "score": 1516.7494093269493,
+     "ci_low": 1505.0610793562143,
+     "ci_high": 1528.437739297684,
+     "votes": 3118
     },
     {
      "rank": 11,
      "lab": "xiaomi",
      "lab_name": "Xiaomi",
      "model": "MiMo-V2.6-Pro",
-     "score": 1488.1529469572565,
-     "ci_low": 1450.1128909819286,
-     "ci_high": 1526.1930029325845,
-     "votes": 252
+     "score": 1490.5847755735556,
+     "ci_low": 1452.586942787653,
+     "ci_high": 1528.582608359458,
+     "votes": 254
     }
    ],
    "labs_ranked": 49,
    "source": {
     "config": "text_style_control",
     "category": "industry_medicine_and_healthcare",
-    "published": "2026-12-18",
-    "models_ranked": 399,
+    "published": "2026-12-20",
+    "models_ranked": 400,
     "stale": false
    },
    "reason": null
@@ -1707,46 +1715,46 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1538.160830831202,
-    "ci_low": 1515.6756792933497,
-    "ci_high": 1560.6459823690548,
-    "votes": 880
+    "score": 1536.275093037304,
+    "ci_low": 1516.1800535263274,
+    "ci_high": 1556.3701325482807,
+    "votes": 1138
    },
    "tied_with": [
     "google"
    ],
-   "gap_to_next": 17.50582804332589,
-   "next_high": 1532.7420959946035,
+   "gap_to_next": 15.101093484634475,
+   "next_high": 1532.919067891185,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1538.160830831202,
-     "ci_low": 1515.6756792933497,
-     "ci_high": 1560.6459823690548,
-     "votes": 880
+     "score": 1536.275093037304,
+     "ci_low": 1516.1800535263274,
+     "ci_high": 1556.3701325482807,
+     "votes": 1138
     },
     {
      "rank": 2,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Carbon (High)",
-     "score": 1520.6550027878761,
-     "ci_low": 1508.5679095811493,
-     "ci_high": 1532.7420959946035,
-     "votes": 3050
+     "score": 1521.1739995526696,
+     "ci_low": 1509.428931214154,
+     "ci_high": 1532.919067891185,
+     "votes": 3253
     },
     {
      "rank": 3,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5 (High)",
-     "score": 1494.9988371091822,
-     "ci_low": 1488.3975058033407,
-     "ci_high": 1501.6001684150242,
-     "votes": 11720
+     "score": 1495.0254837282273,
+     "ci_low": 1488.4248865909317,
+     "ci_high": 1501.6260808655234,
+     "votes": 11701
     }
    ],
    "also_in_range": [],
@@ -1754,8 +1762,8 @@
    "source": {
     "config": "text_style_control",
     "category": "industry_entertainment_and_sports_and_media",
-    "published": "2026-12-18",
-    "models_ranked": 428,
+    "published": "2026-12-20",
+    "models_ranked": 430,
     "stale": false
    },
    "reason": null
@@ -1895,44 +1903,44 @@
     "lab": "meta",
     "lab_name": "Meta",
     "model": "Muse Video 2",
-    "score": 1594.822098924142,
-    "ci_low": 1563.0448892878821,
-    "ci_high": 1626.5993085604018,
-    "votes": 1285
+    "score": 1611.7281878783838,
+    "ci_low": 1588.3825438942372,
+    "ci_high": 1635.0738318625304,
+    "votes": 2524
    },
    "tied_with": [],
-   "gap_to_next": 55.400144902657985,
-   "next_high": 1548.3580235698444,
+   "gap_to_next": 72.67876671821978,
+   "next_high": 1547.7714726178874,
    "top": [
     {
      "rank": 1,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Video 2",
-     "score": 1594.822098924142,
-     "ci_low": 1563.0448892878821,
-     "ci_high": 1626.5993085604018,
-     "votes": 1285
+     "score": 1611.7281878783838,
+     "ci_low": 1588.3825438942372,
+     "ci_high": 1635.0738318625304,
+     "votes": 2524
     },
     {
      "rank": 2,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini Omni 1.2 Flash",
-     "score": 1539.421954021484,
-     "ci_low": 1530.4858844731234,
-     "ci_high": 1548.3580235698444,
-     "votes": 57301
+     "score": 1539.049421160164,
+     "ci_low": 1530.3273697024406,
+     "ci_high": 1547.7714726178874,
+     "votes": 63147
     },
     {
      "rank": 3,
      "lab": "kling",
      "lab_name": "Kling",
      "model": "kling-4.0-20261103",
-     "score": 1507.1809832596168,
-     "ci_low": 1490.7421671315653,
-     "ci_high": 1523.6197993876685,
-     "votes": 1353
+     "score": 1506.5597560495335,
+     "ci_low": 1490.124199350712,
+     "ci_high": 1522.995312748355,
+     "votes": 1350
     }
    ],
    "also_in_range": [],
@@ -1940,7 +1948,7 @@
    "source": {
     "config": "text_to_video",
     "category": "overall",
-    "published": "2026-12-16",
+    "published": "2026-12-21",
     "models_ranked": 52,
     "stale": false
    },
@@ -1957,44 +1965,44 @@
     "lab": "meta",
     "lab_name": "Meta",
     "model": "Muse Video 2",
-    "score": 1580.3454950417063,
-    "ci_low": 1562.5487347535,
-    "ci_high": 1598.1422553299126,
-    "votes": 2245
+    "score": 1583.7565084695252,
+    "ci_low": 1570.5143974846055,
+    "ci_high": 1596.998619454445,
+    "votes": 5746
    },
    "tied_with": [],
-   "gap_to_next": 72.68673819414744,
-   "next_high": 1516.6662779107073,
+   "gap_to_next": 72.93427617624911,
+   "next_high": 1519.2405327670726,
    "top": [
     {
      "rank": 1,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Video 2",
-     "score": 1580.3454950417063,
-     "ci_low": 1562.5487347535,
-     "ci_high": 1598.1422553299126,
-     "votes": 2245
+     "score": 1583.7565084695252,
+     "ci_low": 1570.5143974846055,
+     "ci_high": 1596.998619454445,
+     "votes": 5746
     },
     {
      "rank": 2,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini Omni 1.2 Flash",
-     "score": 1507.6587568475588,
-     "ci_low": 1498.6512357844103,
-     "ci_high": 1516.6662779107073,
-     "votes": 129827
+     "score": 1510.822232293276,
+     "ci_low": 1502.40393181948,
+     "ci_high": 1519.2405327670726,
+     "votes": 144345
     },
     {
      "rank": 3,
-     "lab": "kling",
-     "lab_name": "Kling",
-     "model": "kling-4.0-20261103",
-     "score": 1496.5670978590365,
-     "ci_low": 1477.2585303210294,
-     "ci_high": 1515.8756653970436,
-     "votes": 1376
+     "lab": "minimax",
+     "lab_name": "MiniMax",
+     "model": "MiniMax H3",
+     "score": 1498.2144808061303,
+     "ci_low": 1490.585590477819,
+     "ci_high": 1505.843371134442,
+     "votes": 179080
     }
    ],
    "also_in_range": [],
@@ -2002,7 +2010,7 @@
    "source": {
     "config": "image_to_video",
     "category": "overall",
-    "published": "2026-12-16",
+    "published": "2026-12-21",
     "models_ranked": 52,
     "stale": false
    },
@@ -2019,46 +2027,46 @@
     "lab": "meta",
     "lab_name": "Meta",
     "model": "Muse Video 2",
-    "score": 1450.8692589819022,
-    "ci_low": 1429.3873200253372,
-    "ci_high": 1472.3511979384673,
-    "votes": 842
+    "score": 1454.2779467166595,
+    "ci_low": 1434.0971827198302,
+    "ci_high": 1474.4587107134887,
+    "votes": 1023
    },
    "tied_with": [
     "alibaba"
    ],
-   "gap_to_next": 26.50722883723779,
-   "next_high": 1438.2543207027275,
+   "gap_to_next": 29.672154182837858,
+   "next_high": 1438.766972210647,
    "top": [
     {
      "rank": 1,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Video 2",
-     "score": 1450.8692589819022,
-     "ci_low": 1429.3873200253372,
-     "ci_high": 1472.3511979384673,
-     "votes": 842
+     "score": 1454.2779467166595,
+     "ci_low": 1434.0971827198302,
+     "ci_high": 1474.4587107134887,
+     "votes": 1023
     },
     {
      "rank": 2,
      "lab": "alibaba",
      "lab_name": "Alibaba",
      "model": "Wan 3.0",
-     "score": 1424.3620301446645,
-     "ci_low": 1410.4697395866017,
-     "ci_high": 1438.2543207027275,
-     "votes": 2057
+     "score": 1424.6057925338216,
+     "ci_low": 1410.444612856996,
+     "ci_high": 1438.766972210647,
+     "votes": 2058
     },
     {
      "rank": 3,
      "lab": "bytedance",
      "lab_name": "ByteDance",
      "model": "Dreamina Seedance 2.5 (720p)",
-     "score": 1412.9432466300746,
-     "ci_low": 1401.8374191450944,
-     "ci_high": 1424.049074115055,
-     "votes": 8154
+     "score": 1408.9321240277638,
+     "ci_low": 1397.9837515735833,
+     "ci_high": 1419.8804964819442,
+     "votes": 8501
     }
    ],
    "also_in_range": [],
@@ -2066,7 +2074,7 @@
    "source": {
     "config": "video_edit",
     "category": "overall",
-    "published": "2026-12-16",
+    "published": "2026-12-21",
     "models_ranked": 13,
     "stale": false
    },
@@ -2083,67 +2091,55 @@
     "lab": "anthropic",
     "lab_name": "Anthropic",
     "model": "Claude Fable 5 (High)",
-    "score": 1309.3484020492801,
-    "ci_low": 1302.4853428673023,
-    "ci_high": 1316.2114612312575,
-    "votes": 15428
+    "score": 1309.452916292751,
+    "ci_low": 1302.629131574675,
+    "ci_high": 1316.2767010108273,
+    "votes": 15305
    },
    "tied_with": [
-    "google",
     "meta"
    ],
-   "gap_to_next": 14.765800757498255,
-   "next_high": 1303.2230283549889,
+   "gap_to_next": 15.065113967938714,
+   "next_high": 1303.4107167963368,
    "top": [
     {
      "rank": 1,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5 (High)",
-     "score": 1309.3484020492801,
-     "ci_low": 1302.4853428673023,
-     "ci_high": 1316.2114612312575,
-     "votes": 15428
+     "score": 1309.452916292751,
+     "ci_low": 1302.629131574675,
+     "ci_high": 1316.2767010108273,
+     "votes": 15305
     },
     {
      "rank": 2,
-     "lab": "alibaba",
-     "lab_name": "Alibaba",
-     "model": "Qwen3.8-Max",
-     "score": 1294.5826012917819,
-     "ci_low": 1287.4789733100893,
-     "ci_high": 1301.6862292734745,
-     "votes": 11466
+     "lab": "meta",
+     "lab_name": "Meta",
+     "model": "Muse Spark",
+     "score": 1294.3878023248124,
+     "ci_low": 1285.364887853288,
+     "ci_high": 1303.4107167963368,
+     "votes": 5803
     },
     {
      "rank": 3,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 3.7 Flash (High)",
-     "score": 1294.3118187245964,
-     "ci_low": 1285.787331360607,
-     "ci_high": 1302.8363060885854,
-     "votes": 6769
+     "score": 1293.462478097132,
+     "ci_low": 1284.9405712007886,
+     "ci_high": 1301.9843849934753,
+     "votes": 6662
     }
    ],
-   "also_in_range": [
-    {
-     "rank": 4,
-     "lab": "meta",
-     "lab_name": "Meta",
-     "model": "Muse Spark",
-     "score": 1294.1776423452552,
-     "ci_low": 1285.132256335521,
-     "ci_high": 1303.2230283549889,
-     "votes": 5824
-    }
-   ],
-   "labs_ranked": 26,
+   "also_in_range": [],
+   "labs_ranked": 25,
    "source": {
     "config": "vision_style_control",
     "category": "overall",
-    "published": "2026-11-25",
-    "models_ranked": 170,
+    "published": "2026-12-20",
+    "models_ranked": 173,
     "stale": false
    },
    "reason": null
@@ -2159,68 +2155,55 @@
     "lab": "anthropic",
     "lab_name": "Anthropic",
     "model": "Claude Fable 5 (High)",
-    "score": 1326.5960242096266,
-    "ci_low": 1319.4564641252173,
-    "ci_high": 1333.7355842940365,
-    "votes": 11007
+    "score": 1327.0111230390585,
+    "ci_low": 1319.8615772219573,
+    "ci_high": 1334.16066885616,
+    "votes": 10928
    },
    "tied_with": [
-    "alibaba",
-    "google",
-    "meta"
+    "google"
    ],
-   "gap_to_next": 13.13958984185274,
-   "next_high": 1322.8233670194704,
+   "gap_to_next": 12.816977854920424,
+   "next_high": 1321.4861707324515,
    "top": [
     {
      "rank": 1,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5 (High)",
-     "score": 1326.5960242096266,
-     "ci_low": 1319.4564641252173,
-     "ci_high": 1333.7355842940365,
-     "votes": 11007
+     "score": 1327.0111230390585,
+     "ci_low": 1319.8615772219573,
+     "ci_high": 1334.16066885616,
+     "votes": 10928
     },
     {
      "rank": 2,
-     "lab": "alibaba",
-     "lab_name": "Alibaba",
-     "model": "Qwen3.8-Max",
-     "score": 1313.456434367774,
-     "ci_low": 1305.93615586111,
-     "ci_high": 1320.9767128744375,
-     "votes": 7923
-    },
-    {
-     "rank": 3,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 3.8 Flash (High)",
-     "score": 1313.0932197359048,
-     "ci_low": 1305.0626552442245,
-     "ci_high": 1321.123784227585,
-     "votes": 7379
-    }
-   ],
-   "also_in_range": [
+     "score": 1314.194145184138,
+     "ci_low": 1306.9021196358246,
+     "ci_high": 1321.4861707324515,
+     "votes": 10081
+    },
     {
-     "rank": 4,
-     "lab": "meta",
-     "lab_name": "Meta",
-     "model": "Muse Spark 1.2 (xHigh)",
-     "score": 1305.8308621934457,
-     "ci_low": 1288.838357367421,
-     "ci_high": 1322.8233670194704,
-     "votes": 1326
+     "rank": 3,
+     "lab": "alibaba",
+     "lab_name": "Alibaba",
+     "model": "Qwen3.8-Max",
+     "score": 1312.3209538601811,
+     "ci_low": 1305.0720014406425,
+     "ci_high": 1319.5699062797198,
+     "votes": 8472
     }
    ],
-   "labs_ranked": 19,
+   "also_in_range": [],
+   "labs_ranked": 18,
    "source": {
     "config": "vision_style_control",
     "category": "ocr",
-    "published": "2026-11-25",
-    "models_ranked": 126,
+    "published": "2026-12-20",
+    "models_ranked": 129,
     "stale": false
    },
    "reason": null
@@ -2236,56 +2219,68 @@
     "lab": "anthropic",
     "lab_name": "Anthropic",
     "model": "Claude Fable 5 (High)",
-    "score": 1351.2431572562136,
-    "ci_low": 1341.1048105417487,
-    "ci_high": 1361.3815039706785,
-    "votes": 4120
+    "score": 1351.8078769601304,
+    "ci_low": 1341.655359645336,
+    "ci_high": 1361.960394274925,
+    "votes": 4090
    },
    "tied_with": [
     "google",
+    "meta",
     "openai"
    ],
-   "gap_to_next": 14.858600611614293,
-   "next_high": 1348.8576846885594,
+   "gap_to_next": 15.247901656402064,
+   "next_high": 1347.6896881223627,
    "top": [
     {
      "rank": 1,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5 (High)",
-     "score": 1351.2431572562136,
-     "ci_low": 1341.1048105417487,
-     "ci_high": 1361.3815039706785,
-     "votes": 4120
+     "score": 1351.8078769601304,
+     "ci_low": 1341.655359645336,
+     "ci_high": 1361.960394274925,
+     "votes": 4090
     },
     {
      "rank": 2,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 3.8 Flash (High)",
-     "score": 1336.3845566445993,
-     "ci_low": 1323.9114286006393,
-     "ci_high": 1348.8576846885594,
-     "votes": 2717
+     "score": 1336.5599753037284,
+     "ci_low": 1325.430262485094,
+     "ci_high": 1347.6896881223627,
+     "votes": 3563
     },
     {
      "rank": 3,
+     "lab": "meta",
+     "lab_name": "Meta",
+     "model": "Muse Spark 1.3 (Max)",
+     "score": 1330.2111088950285,
+     "ci_low": 1318.5259162239533,
+     "ci_high": 1341.8963015661038,
+     "votes": 3056
+    }
+   ],
+   "also_in_range": [
+    {
+     "rank": 4,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.1 Sol (Max)",
-     "score": 1329.1316517370628,
-     "ci_low": 1311.7004272142221,
-     "ci_high": 1346.5628762599035,
-     "votes": 1304
+     "score": 1330.086919094665,
+     "ci_low": 1314.5086105773203,
+     "ci_high": 1345.6652276120096,
+     "votes": 1669
     }
    ],
-   "also_in_range": [],
-   "labs_ranked": 19,
+   "labs_ranked": 18,
    "source": {
     "config": "vision_style_control",
     "category": "diagram",
-    "published": "2026-11-25",
-    "models_ranked": 126,
+    "published": "2026-12-20",
+    "models_ranked": 129,
     "stale": false
    },
    "reason": null
@@ -2301,48 +2296,50 @@
     "lab": "anthropic",
     "lab_name": "Anthropic",
     "model": "Claude Fable 5 (High)",
-    "score": 1353.1892156250349,
-    "ci_low": 1338.8324520227793,
-    "ci_high": 1367.5459792272904,
-    "votes": 1854
+    "score": 1352.8427444898377,
+    "ci_low": 1338.495519935406,
+    "ci_high": 1367.1899690442697,
+    "votes": 1853
    },
    "tied_with": [
     "openai",
     "google",
-    "alibaba"
+    "alibaba",
+    "mistral",
+    "minimax"
    ],
-   "gap_to_next": 12.849704613787708,
-   "next_high": 1361.0458948072187,
+   "gap_to_next": 7.155383419102691,
+   "next_high": 1362.6049000740736,
    "top": [
     {
      "rank": 1,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5 (High)",
-     "score": 1353.1892156250349,
-     "ci_low": 1338.8324520227793,
-     "ci_high": 1367.5459792272904,
-     "votes": 1854
+     "score": 1352.8427444898377,
+     "ci_low": 1338.495519935406,
+     "ci_high": 1367.1899690442697,
+     "votes": 1853
     },
     {
      "rank": 2,
      "lab": "openai",
      "lab_name": "OpenAI",
-     "model": "GPT-6.1 Sol (Max)",
-     "score": 1340.3395110112472,
-     "ci_low": 1319.6331272152756,
-     "ci_high": 1361.0458948072187,
-     "votes": 868
+     "model": "GPT-6 Astra (Max)",
+     "score": 1345.687361070735,
+     "ci_low": 1328.7698220673965,
+     "ci_high": 1362.6049000740736,
+     "votes": 1285
     },
     {
      "rank": 3,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 3.8 Flash (High)",
-     "score": 1338.612147018895,
-     "ci_low": 1323.163672672047,
-     "ci_high": 1354.060621365743,
-     "votes": 1630
+     "score": 1333.532916104473,
+     "ci_low": 1320.2584200996052,
+     "ci_high": 1346.807412109341,
+     "votes": 2296
     }
    ],
    "also_in_range": [
@@ -2351,18 +2348,38 @@
      "lab": "alibaba",
      "lab_name": "Alibaba",
      "model": "Qwen3.8-Max",
-     "score": 1331.486434706048,
-     "ci_low": 1314.0751303551253,
-     "ci_high": 1348.8977390569705,
-     "votes": 1144
+     "score": 1329.576237162216,
+     "ci_low": 1313.3734969371208,
+     "ci_high": 1345.7789773873117,
+     "votes": 1316
+    },
+    {
+     "rank": 6,
+     "lab": "mistral",
+     "lab_name": "Mistral",
+     "model": "Mistral 5 Flash (max)",
+     "score": 1313.1710303269026,
+     "ci_low": 1275.1838018457179,
+     "ci_high": 1351.158258808087,
+     "votes": 245
+    },
+    {
+     "rank": 10,
+     "lab": "minimax",
+     "lab_name": "MiniMax",
+     "model": "MiniMax-M4",
+     "score": 1302.0074964021508,
+     "ci_low": 1260.3969819604656,
+     "ci_high": 1343.6180108438361,
+     "votes": 213
     }
    ],
-   "labs_ranked": 18,
+   "labs_ranked": 17,
    "source": {
     "config": "vision_style_control",
     "category": "homework",
-    "published": "2026-11-25",
-    "models_ranked": 121,
+    "published": "2026-12-20",
+    "models_ranked": 123,
     "stale": false
    },
    "reason": null
@@ -2378,53 +2395,53 @@
     "lab": "anthropic",
     "lab_name": "Anthropic",
     "model": "Claude Fable 5.1 (Max)",
-    "score": 1513.9514954747979,
-    "ci_low": 1498.700475952565,
-    "ci_high": 1529.2025149970304,
-    "votes": 1443
+    "score": 1513.1685214487593,
+    "ci_low": 1497.8936422569348,
+    "ci_high": 1528.4434006405838,
+    "votes": 1438
    },
    "tied_with": [],
-   "gap_to_next": 29.239619110912145,
-   "next_high": 1491.258266155098,
+   "gap_to_next": 28.564834157239147,
+   "next_high": 1490.9154229695055,
    "top": [
     {
      "rank": 1,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5.1 (Max)",
-     "score": 1513.9514954747979,
-     "ci_low": 1498.700475952565,
-     "ci_high": 1529.2025149970304,
-     "votes": 1443
+     "score": 1513.1685214487593,
+     "ci_low": 1497.8936422569348,
+     "ci_high": 1528.4434006405838,
+     "votes": 1438
     },
     {
      "rank": 2,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-5.5 (High)",
-     "score": 1484.7118763638857,
-     "ci_low": 1479.2790254913712,
-     "ci_high": 1490.1447272364005,
-     "votes": 27210
+     "score": 1484.6036872915201,
+     "ci_low": 1479.1642580782157,
+     "ci_high": 1490.0431165048244,
+     "votes": 27128
     },
     {
      "rank": 3,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 3.8 Flash (High)",
-     "score": 1483.861770245305,
-     "ci_low": 1476.4652743355123,
-     "ci_high": 1491.258266155098,
-     "votes": 9219
+     "score": 1483.9407964907712,
+     "ci_low": 1476.9661700120369,
+     "ci_high": 1490.9154229695055,
+     "votes": 11070
     }
    ],
    "also_in_range": [],
-   "labs_ranked": 9,
+   "labs_ranked": 10,
    "source": {
     "config": "document",
     "category": "overall",
-    "published": "2026-11-30",
-    "models_ranked": 48,
+    "published": "2026-12-20",
+    "models_ranked": 50,
     "stale": false
    },
    "reason": null
@@ -2517,44 +2534,44 @@
     "lab": "anthropic",
     "lab_name": "Anthropic",
     "model": "Claude Fable 5.2 (Max)",
-    "score": 0.3463308613578665,
-    "ci_low": 0.3233417343463034,
-    "ci_high": 0.3693199883694296,
-    "votes": 802966
+    "score": 0.34958435606118154,
+    "ci_low": 0.32614275082732025,
+    "ci_high": 0.37302596129504284,
+    "votes": 809167
    },
    "tied_with": [],
-   "gap_to_next": 0.05260699355814058,
-   "next_high": 0.319135563008683,
+   "gap_to_next": 0.053006510107546256,
+   "next_high": 0.3220889941180987,
    "top": [
     {
      "rank": 1,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5.2 (Max)",
-     "score": 0.3463308613578665,
-     "ci_low": 0.3233417343463034,
-     "ci_high": 0.3693199883694296,
-     "votes": 802966
+     "score": 0.34958435606118154,
+     "ci_low": 0.32614275082732025,
+     "ci_high": 0.37302596129504284,
+     "votes": 809167
     },
     {
      "rank": 2,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 0.2937238677997259,
-     "ci_low": 0.26831217259076884,
-     "ci_high": 0.319135563008683,
-     "votes": 409653
+     "score": 0.2965778459536353,
+     "ci_low": 0.27106669778917186,
+     "ci_high": 0.3220889941180987,
+     "votes": 408583
     },
     {
      "rank": 3,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Neon (xHigh)",
-     "score": 0.24004560860151722,
-     "ci_low": 0.22377486898995824,
-     "ci_high": 0.2563163482130762,
-     "votes": 554521
+     "score": 0.23847715071404324,
+     "ci_low": 0.22196220167900113,
+     "ci_high": 0.2549920997490853,
+     "votes": 559935
     }
    ],
    "also_in_range": [],
@@ -2562,8 +2579,8 @@
    "source": {
     "config": "agent",
     "category": "overall",
-    "published": "2026-12-18",
-    "models_ranked": 78,
+    "published": "2026-12-21",
+    "models_ranked": 79,
     "stale": false
    },
    "reason": null
@@ -2579,44 +2596,44 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1559.8330743355036,
-    "ci_low": 1542.6455802351566,
-    "ci_high": 1577.020568435851,
-    "votes": 1410
+    "score": 1560.6252527083352,
+    "ci_low": 1544.5891376794016,
+    "ci_high": 1576.6613677372688,
+    "votes": 1689
    },
    "tied_with": [],
-   "gap_to_next": 31.690997422695318,
-   "next_high": 1538.221032818195,
+   "gap_to_next": 32.04496975062693,
+   "next_high": 1538.377530979013,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1559.8330743355036,
-     "ci_low": 1542.6455802351566,
-     "ci_high": 1577.020568435851,
-     "votes": 1410
+     "score": 1560.6252527083352,
+     "ci_low": 1544.5891376794016,
+     "ci_high": 1576.6613677372688,
+     "votes": 1689
     },
     {
      "rank": 2,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Carbon (High)",
-     "score": 1528.1420769128083,
-     "ci_low": 1518.0631210074214,
-     "ci_high": 1538.221032818195,
-     "votes": 4087
+     "score": 1528.5802829577083,
+     "ci_low": 1518.783034936403,
+     "ci_high": 1538.377530979013,
+     "votes": 4343
     },
     {
      "rank": 3,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Wonder (Max)",
-     "score": 1521.1620695126776,
-     "ci_low": 1513.61062183107,
-     "ci_high": 1528.7135171942853,
-     "votes": 8967
+     "score": 1519.9381092270532,
+     "ci_low": 1512.4530634489438,
+     "ci_high": 1527.4231550051632,
+     "votes": 9211
     }
    ],
    "also_in_range": [],
@@ -2624,8 +2641,8 @@
    "source": {
     "config": "text_style_control",
     "category": "english",
-    "published": "2026-12-18",
-    "models_ranked": 430,
+    "published": "2026-12-20",
+    "models_ranked": 432,
     "stale": false
    },
    "reason": null
@@ -2641,48 +2658,48 @@
     "lab": "google",
     "lab_name": "Google",
     "model": "Gemini 4 Carbon (High)",
-    "score": 1543.0501553780878,
-    "ci_low": 1512.6169544397617,
-    "ci_high": 1573.4833563164138,
-    "votes": 433
+    "score": 1543.3431413884925,
+    "ci_low": 1513.5423377602597,
+    "ci_high": 1573.1439450167254,
+    "votes": 451
    },
    "tied_with": [
     "moonshot",
     "meta",
     "anthropic"
    ],
-   "gap_to_next": 38.65907055042999,
-   "next_high": 1529.7488091286718,
+   "gap_to_next": 40.54835995456915,
+   "next_high": 1527.7451530829833,
    "top": [
     {
      "rank": 1,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Carbon (High)",
-     "score": 1543.0501553780878,
-     "ci_low": 1512.6169544397617,
-     "ci_high": 1573.4833563164138,
-     "votes": 433
+     "score": 1543.3431413884925,
+     "ci_low": 1513.5423377602597,
+     "ci_high": 1573.1439450167254,
+     "votes": 451
     },
     {
      "rank": 2,
      "lab": "moonshot",
      "lab_name": "Moonshot",
      "model": "Kimi K3.1 Pro (Max)",
-     "score": 1504.3910848276578,
-     "ci_low": 1479.0333605266442,
-     "ci_high": 1529.7488091286718,
-     "votes": 585
+     "score": 1502.7947814339234,
+     "ci_low": 1477.8444097848635,
+     "ci_high": 1527.7451530829833,
+     "votes": 607
     },
     {
      "rank": 3,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Wonder (Max)",
-     "score": 1499.9572645111489,
-     "ci_low": 1479.8384447000963,
-     "ci_high": 1520.0760843222015,
-     "votes": 938
+     "score": 1501.3892914880535,
+     "ci_low": 1481.458704859229,
+     "ci_high": 1521.319878116878,
+     "votes": 960
     }
    ],
    "also_in_range": [
@@ -2691,17 +2708,17 @@
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Opus 4.7 (High)",
-     "score": 1499.4006562870236,
-     "ci_low": 1485.0508786576079,
-     "ci_high": 1513.7504339164393,
-     "votes": 2022
+     "score": 1499.9251843475258,
+     "ci_low": 1485.592591008457,
+     "ci_high": 1514.2577776865946,
+     "votes": 2028
     }
    ],
    "labs_ranked": 34,
    "source": {
     "config": "text_style_control",
     "category": "spanish",
-    "published": "2026-12-18",
+    "published": "2026-12-20",
     "models_ranked": 312,
     "stale": false
    },
@@ -2718,50 +2735,51 @@
     "lab": "anthropic",
     "lab_name": "Anthropic",
     "model": "Claude Fable 5.2 (Max)",
-    "score": 1555.7294499124237,
-    "ci_low": 1523.2092931009574,
-    "ci_high": 1588.2496067238894,
-    "votes": 370
+    "score": 1550.6271137877281,
+    "ci_low": 1518.5484393558856,
+    "ci_high": 1582.7057882195706,
+    "votes": 380
    },
    "tied_with": [
     "google",
     "meta",
     "zai",
     "alibaba",
-    "openai"
+    "openai",
+    "moonshot"
    ],
-   "gap_to_next": 7.3807766595869,
-   "next_high": 1565.3373564710814,
+   "gap_to_next": 2.6320668016978743,
+   "next_high": 1564.9835863346577,
    "top": [
     {
      "rank": 1,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5.2 (Max)",
-     "score": 1555.7294499124237,
-     "ci_low": 1523.2092931009574,
-     "ci_high": 1588.2496067238894,
-     "votes": 370
+     "score": 1550.6271137877281,
+     "ci_low": 1518.5484393558856,
+     "ci_high": 1582.7057882195706,
+     "votes": 380
     },
     {
      "rank": 2,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Argon (High)",
-     "score": 1548.3486732528368,
-     "ci_low": 1531.359990034592,
-     "ci_high": 1565.3373564710814,
-     "votes": 1616
+     "score": 1547.9950469860303,
+     "ci_low": 1531.0065076374028,
+     "ci_high": 1564.9835863346577,
+     "votes": 1617
     },
     {
      "rank": 3,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Wonder (Max)",
-     "score": 1531.523035734781,
-     "ci_low": 1510.2319151504926,
-     "ci_high": 1552.8141563190693,
-     "votes": 907
+     "score": 1529.9910165847784,
+     "ci_low": 1508.9733830735545,
+     "ci_high": 1551.0086500960026,
+     "votes": 936
     }
    ],
    "also_in_range": [
@@ -2770,37 +2788,47 @@
      "lab": "zai",
      "lab_name": "Zai",
      "model": "GLM-5.3 (Max)",
-     "score": 1513.0744672093215,
-     "ci_low": 1496.2138659262114,
-     "ci_high": 1529.9350684924316,
-     "votes": 1480
+     "score": 1512.3288851545235,
+     "ci_low": 1495.5322506564873,
+     "ci_high": 1529.1255196525597,
+     "votes": 1502
     },
     {
      "rank": 5,
      "lab": "alibaba",
      "lab_name": "Alibaba",
      "model": "Qwen3.8-Max",
-     "score": 1509.8532927513215,
-     "ci_low": 1494.0869162031472,
-     "ci_high": 1525.6196692994954,
-     "votes": 1741
+     "score": 1511.4590225627117,
+     "ci_low": 1495.7039877610857,
+     "ci_high": 1527.2140573643376,
+     "votes": 1755
     },
     {
      "rank": 6,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-5.6 Sol (xHigh)",
-     "score": 1507.9136504913668,
-     "ci_low": 1490.9932348129137,
-     "ci_high": 1524.8340661698203,
-     "votes": 1471
+     "score": 1507.5322174096266,
+     "ci_low": 1490.601875566465,
+     "ci_high": 1524.4625592527884,
+     "votes": 1468
+    },
+    {
+     "rank": 7,
+     "lab": "moonshot",
+     "lab_name": "Moonshot",
+     "model": "Kimi K3 (Max)",
+     "score": 1505.5624276421368,
+     "ci_low": 1490.5576437567902,
+     "ci_high": 1520.5672115274833,
+     "votes": 1990
     }
    ],
    "labs_ranked": 36,
    "source": {
     "config": "text_style_control",
     "category": "french",
-    "published": "2026-12-18",
+    "published": "2026-12-20",
     "models_ranked": 310,
     "stale": false
    },
@@ -2817,67 +2845,67 @@
     "lab": "google",
     "lab_name": "Google",
     "model": "Gemini 4 Argon (High)",
-    "score": 1554.97774835573,
-    "ci_low": 1528.3516252208126,
-    "ci_high": 1581.6038714906474,
-    "votes": 600
+    "score": 1553.4673022319373,
+    "ci_low": 1527.0545112708367,
+    "ci_high": 1579.8800931930382,
+    "votes": 605
    },
    "tied_with": [
     "meta",
-    "anthropic",
-    "zai"
+    "zai",
+    "anthropic"
    ],
-   "gap_to_next": 36.91753889862389,
-   "next_high": 1550.7729503233372,
+   "gap_to_next": 32.43925705326751,
+   "next_high": 1553.3689718409396,
    "top": [
     {
      "rank": 1,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Argon (High)",
-     "score": 1554.97774835573,
-     "ci_low": 1528.3516252208126,
-     "ci_high": 1581.6038714906474,
-     "votes": 600
+     "score": 1553.4673022319373,
+     "ci_low": 1527.0545112708367,
+     "ci_high": 1579.8800931930382,
+     "votes": 605
     },
     {
      "rank": 2,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Wonder (Max)",
-     "score": 1518.060209457106,
-     "ci_low": 1485.347468590875,
-     "ci_high": 1550.7729503233372,
-     "votes": 316
+     "score": 1521.0280451786698,
+     "ci_low": 1488.6871185163998,
+     "ci_high": 1553.3689718409396,
+     "votes": 325
     },
     {
      "rank": 3,
-     "lab": "anthropic",
-     "lab_name": "Anthropic",
-     "model": "Claude Opus 5.5 (High)",
-     "score": 1511.7742501959194,
-     "ci_low": 1479.1518221375115,
-     "ci_high": 1544.3966782543273,
-     "votes": 351
+     "lab": "zai",
+     "lab_name": "Zai",
+     "model": "GLM-5.3 (Max)",
+     "score": 1511.099974402328,
+     "ci_low": 1486.7918561051545,
+     "ci_high": 1535.4080926995014,
+     "votes": 637
     }
    ],
    "also_in_range": [
     {
      "rank": 4,
-     "lab": "zai",
-     "lab_name": "Zai",
-     "model": "GLM-5.3 (Max)",
-     "score": 1510.0734226699494,
-     "ci_low": 1485.5761862046513,
-     "ci_high": 1534.5706591352473,
-     "votes": 626
+     "lab": "anthropic",
+     "lab_name": "Anthropic",
+     "model": "Claude Opus 5.5 (High)",
+     "score": 1510.6089926235577,
+     "ci_low": 1478.1798879554524,
+     "ci_high": 1543.0380972916628,
+     "votes": 353
     }
    ],
    "labs_ranked": 37,
    "source": {
     "config": "text_style_control",
     "category": "german",
-    "published": "2026-12-18",
+    "published": "2026-12-20",
     "models_ranked": 327,
     "stale": false
    },
@@ -2894,49 +2922,50 @@
     "lab": "google",
     "lab_name": "Google",
     "model": "Gemini 4 Neon (xHigh)",
-    "score": 1579.8746528272818,
-    "ci_low": 1528.779294712921,
-    "ci_high": 1630.9700109416426,
-    "votes": 167
+    "score": 1573.5548264008983,
+    "ci_low": 1523.3649811808714,
+    "ci_high": 1623.7446716209251,
+    "votes": 172
    },
    "tied_with": [
     "anthropic",
     "moonshot",
     "openai",
-    "meta"
+    "meta",
+    "alibaba"
    ],
-   "gap_to_next": 19.621860056369314,
-   "next_high": 1591.646335539387,
+   "gap_to_next": 15.339783284036685,
+   "next_high": 1589.481072808258,
    "top": [
     {
      "rank": 1,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Neon (xHigh)",
-     "score": 1579.8746528272818,
-     "ci_low": 1528.779294712921,
-     "ci_high": 1630.9700109416426,
-     "votes": 167
+     "score": 1573.5548264008983,
+     "ci_low": 1523.3649811808714,
+     "ci_high": 1623.7446716209251,
+     "votes": 172
     },
     {
      "rank": 2,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5.1 (Max)",
-     "score": 1560.2527927709125,
-     "ci_low": 1528.8592500024379,
-     "ci_high": 1591.646335539387,
-     "votes": 445
+     "score": 1558.2150431168616,
+     "ci_low": 1526.9490134254654,
+     "ci_high": 1589.481072808258,
+     "votes": 450
     },
     {
      "rank": 3,
      "lab": "moonshot",
      "lab_name": "Moonshot",
      "model": "Kimi K3 (Max)",
-     "score": 1515.169582458424,
-     "ci_low": 1493.1839737387222,
-     "ci_high": 1537.1551911781253,
-     "votes": 879
+     "score": 1514.6403859391874,
+     "ci_low": 1492.692173972806,
+     "ci_high": 1536.588597905569,
+     "votes": 882
     }
    ],
    "also_in_range": [
@@ -2945,27 +2974,37 @@
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-5.5 (High)",
-     "score": 1507.3140467697322,
-     "ci_low": 1485.6995905268827,
-     "ci_high": 1528.9285030125816,
-     "votes": 884
+     "score": 1506.7656369912336,
+     "ci_low": 1485.1389430610304,
+     "ci_high": 1528.3923309214367,
+     "votes": 883
     },
     {
      "rank": 5,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Wonder (Max)",
-     "score": 1505.0519321397378,
-     "ci_low": 1473.0383330349973,
-     "ci_high": 1537.0655312444787,
-     "votes": 363
+     "score": 1505.3492090545888,
+     "ci_low": 1473.4331524835927,
+     "ci_high": 1537.2652656255848,
+     "votes": 365
+    },
+    {
+     "rank": 6,
+     "lab": "alibaba",
+     "lab_name": "Alibaba",
+     "model": "Qwen3.5-Max-Preview",
+     "score": 1485.3834885915223,
+     "ci_low": 1440.2478807480634,
+     "ci_high": 1530.5190964349813,
+     "votes": 199
     }
    ],
    "labs_ranked": 32,
    "source": {
     "config": "text_style_control",
     "category": "japanese",
-    "published": "2026-12-18",
+    "published": "2026-12-20",
     "models_ranked": 294,
     "stale": false
    },
@@ -2982,47 +3021,47 @@
     "lab": "google",
     "lab_name": "Google",
     "model": "Gemini 4 Argon (High)",
-    "score": 1516.1891841893357,
-    "ci_low": 1486.749077443975,
-    "ci_high": 1545.6292909346964,
-    "votes": 510
+    "score": 1514.331421866085,
+    "ci_low": 1485.5171627515876,
+    "ci_high": 1543.1456809805823,
+    "votes": 533
    },
    "tied_with": [
     "anthropic",
     "meta"
    ],
-   "gap_to_next": 16.286100527957615,
-   "next_high": 1534.8403264981134,
+   "gap_to_next": 10.262539415688707,
+   "next_high": 1538.3088984596984,
    "top": [
     {
      "rank": 1,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Argon (High)",
-     "score": 1516.1891841893357,
-     "ci_low": 1486.749077443975,
-     "ci_high": 1545.6292909346964,
-     "votes": 510
+     "score": 1514.331421866085,
+     "ci_low": 1485.5171627515876,
+     "ci_high": 1543.1456809805823,
+     "votes": 533
     },
     {
      "rank": 2,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Opus 5.5 (High)",
-     "score": 1499.903083661378,
-     "ci_low": 1464.9658408246428,
-     "ci_high": 1534.8403264981134,
-     "votes": 328
+     "score": 1504.0688824503964,
+     "ci_low": 1469.8288664410945,
+     "ci_high": 1538.3088984596984,
+     "votes": 345
     },
     {
      "rank": 3,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Spark 1.3 (Max)",
-     "score": 1481.5290873633999,
-     "ci_low": 1454.7700222861233,
-     "ci_high": 1508.2881524406762,
-     "votes": 544
+     "score": 1480.318070838042,
+     "ci_low": 1453.978039210677,
+     "ci_high": 1506.6581024654074,
+     "votes": 565
     }
    ],
    "also_in_range": [],
@@ -3030,8 +3069,8 @@
    "source": {
     "config": "text_style_control",
     "category": "korean",
-    "published": "2026-12-18",
-    "models_ranked": 292,
+    "published": "2026-12-20",
+    "models_ranked": 296,
     "stale": false
    },
    "reason": null
@@ -3047,48 +3086,48 @@
     "lab": "google",
     "lab_name": "Google",
     "model": "Gemini 4 Argon (High)",
-    "score": 1586.487223289165,
-    "ci_low": 1575.0739534060986,
-    "ci_high": 1597.9004931722313,
-    "votes": 3581
+    "score": 1586.3362376633472,
+    "ci_low": 1574.9187316871987,
+    "ci_high": 1597.7537436394957,
+    "votes": 3579
    },
    "tied_with": [
     "openai",
     "anthropic",
     "minimax"
    ],
-   "gap_to_next": 8.298123049877631,
-   "next_high": 1612.1255466451444,
+   "gap_to_next": 10.331566361780688,
+   "next_high": 1607.7325337980528,
    "top": [
     {
      "rank": 1,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini 4 Argon (High)",
-     "score": 1586.487223289165,
-     "ci_low": 1575.0739534060986,
-     "ci_high": 1597.9004931722313,
-     "votes": 3581
+     "score": 1586.3362376633472,
+     "ci_low": 1574.9187316871987,
+     "ci_high": 1597.7537436394957,
+     "votes": 3579
     },
     {
      "rank": 2,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1578.1891002392874,
-     "ci_low": 1544.2526538334305,
-     "ci_high": 1612.1255466451444,
-     "votes": 312
+     "score": 1576.0046713015665,
+     "ci_low": 1544.2768088050802,
+     "ci_high": 1607.7325337980528,
+     "votes": 361
     },
     {
      "rank": 3,
      "lab": "anthropic",
      "lab_name": "Anthropic",
      "model": "Claude Fable 5.1 (Max)",
-     "score": 1568.224901106976,
-     "ci_low": 1554.039872959597,
-     "ci_high": 1582.409929254355,
-     "votes": 2082
+     "score": 1568.1143042564845,
+     "ci_low": 1553.9431234582312,
+     "ci_high": 1582.2854850547378,
+     "votes": 2090
     }
    ],
    "also_in_range": [
@@ -3097,24 +3136,41 @@
      "lab": "minimax",
      "lab_name": "MiniMax",
      "model": "MiniMax-M4",
-     "score": 1543.3741890545507,
-     "ci_low": 1500.7706101296374,
-     "ci_high": 1585.977767979464,
-     "votes": 205
+     "score": 1543.2714330704757,
+     "ci_low": 1504.087858948819,
+     "ci_high": 1582.4550071921321,
+     "votes": 238
     }
    ],
    "labs_ranked": 48,
    "source": {
     "config": "text_style_control",
     "category": "chinese",
-    "published": "2026-12-18",
-    "models_ranked": 403,
+    "published": "2026-12-20",
+    "models_ranked": 404,
     "stale": false
    },
    "reason": null
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-22T12:41:38Z",
+   "task": "expert",
+   "label": "Expert-level questions",
+   "from": {
+    "status": "ok",
+    "lab": "openai",
+    "model": "GPT-6.3 Astra (Max)",
+    "verdict": "tie"
+   },
+   "to": {
+    "status": "ok",
+    "lab": "google",
+    "model": "Gemini 4 Carbon (High)",
+    "verdict": "tie"
+   }
+  },
   {
    "date": "2026-12-19T10:46:03Z",
    "task": "overall",
