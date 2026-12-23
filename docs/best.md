@@ -1,13 +1,13 @@
 # Model Board: which model is best for what
 
-Last change: 2026-12-22T12:41:38Z. Checked every 12 hours. Republished only when a result changes.
+Last change: 2026-12-23T12:18:42Z. Checked every 12 hours. Republished only when a result changes.
 
 Scope: every lab on each Arena board, each by its highest-scoring model. The three highest are shown per task.
 Source: Arena Leaderboard Dataset, https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0).
 Scores are crowd preference votes on Arena, not verified accuracy.
 A tie means another lab's confidence range reaches the leader's range.
 
-Clear leads: OpenAI 9, Anthropic 3, Meta 2. Too close to call: 26. Only one lab ranked: 0. Not checked: 0.
+Clear leads: OpenAI 9, Anthropic 3. Too close to call: 28. Only one lab ranked: 0. Not checked: 0.
 
 ## General use
 
@@ -56,9 +56,9 @@ Clear leads: OpenAI 9, Anthropic 3, Meta 2. Too close to call: 26. Only one lab 
 |---|---|---|---|---|---|---|---|
 | Making images | Clear lead | OpenAI: GPT-Image-2.5 Sunburst, 1,428 (1,424 to 1,433) | Microsoft AI: MAI-Image-2.7, 1,378 (1,368 to 1,387) | Meta: Muse Image 2, 1,368 (1,359 to 1,376) | none | 22 | 2026-12-16 |
 | Editing images | Clear lead | OpenAI: GPT-Image-2.5 Sunburst, 1,518 (1,514 to 1,522) | Microsoft AI: MAI-Image-2.7, 1,475 (1,469 to 1,481) | Google: Gemini Nano Banana 3, 1,471 (1,463 to 1,478) | none | 17 | 2026-12-16 |
-| Making video | Clear lead | Meta: Muse Video 2, 1,612 (1,588 to 1,635) | Google: Gemini Omni 1.2 Flash, 1,539 (1,530 to 1,548) | Kling: kling-4.0-20261103, 1,507 (1,490 to 1,523) | none | 20 | 2026-12-21 |
-| Image to video | Clear lead | Meta: Muse Video 2, 1,584 (1,571 to 1,597) | Google: Gemini Omni 1.2 Flash, 1,511 (1,502 to 1,519) | MiniMax: MiniMax H3, 1,498 (1,491 to 1,506) | none | 19 | 2026-12-21 |
-| Editing video | Too close to call (1 other lab within range) | Meta: Muse Video 2, 1,454 (1,434 to 1,474) | Alibaba: Wan 3.0, 1,425 (1,410 to 1,439) | ByteDance: Dreamina Seedance 2.5 (720p), 1,409 (1,398 to 1,420) | none | 10 | 2026-12-21 |
+| Making video | Too close to call (1 other lab within range) | Meta: Muse Video 2, 1,612 (1,588 to 1,635) | ByteDance: Dreamina Seedance 2.6 (720p), 1,583 (1,561 to 1,605) | Google: Gemini Omni 1.2 Flash, 1,539 (1,530 to 1,548) | none | 20 | 2026-12-22 |
+| Image to video | Too close to call (1 other lab within range) | Meta: Muse Video 2, 1,584 (1,571 to 1,597) | ByteDance: Dreamina Seedance 2.6 (720p), 1,571 (1,552 to 1,590) | Google: Gemini Omni 1.2 Flash, 1,511 (1,502 to 1,519) | none | 19 | 2026-12-22 |
+| Editing video | Too close to call (2 other labs within range) | Meta: Muse Video 2, 1,454 (1,434 to 1,474) | ByteDance: Dreamina Seedance 2.6 (720p), 1,443 (1,421 to 1,465) | Alibaba: Wan 3.0, 1,425 (1,410 to 1,439) | none | 10 | 2026-12-22 |
 
 ## Reading images and documents
 
@@ -75,7 +75,7 @@ Clear leads: OpenAI 9, Anthropic 3, Meta 2. Too close to call: 26. Only one lab 
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
 | Web search answers | Too close to call (3 other labs within range) | Amazon: Amazon-Web-Search-Agent, 1,266 (1,251 to 1,281) | Alibaba: Qwen3.8-Max, 1,261 (1,250 to 1,272) | OpenAI: GPT-5.6 Sol (xHigh), 1,256 (1,250 to 1,263) | Anthropic | 9 | 2026-11-19 |
-| Agent tasks | Clear lead | Anthropic: Claude Fable 5.2 (Max), 0.350 (0.326 to 0.373) | OpenAI: GPT-6.3 Astra (Max), 0.297 (0.271 to 0.322) | Google: Gemini 4 Neon (xHigh), 0.238 (0.222 to 0.255) | none | 20 | 2026-12-21 |
+| Agent tasks | Clear lead | Anthropic: Claude Fable 5.2 (Max), 0.350 (0.326 to 0.374) | OpenAI: GPT-6.3 Astra (Max), 0.296 (0.271 to 0.322) | Google: Gemini 4 Neon (xHigh), 0.239 (0.222 to 0.255) | none | 20 | 2026-12-22 |
 
 ## Languages
 
@@ -91,6 +91,8 @@ Clear leads: OpenAI 9, Anthropic 3, Meta 2. Too close to call: 26. Only one lab 
 
 ## Recent changes
 
+- 2026-12-23: Making video: Muse Video 2 (clear) -> Muse Video 2 (tie)
+- 2026-12-23: Image to video: Muse Video 2 (clear) -> Muse Video 2 (tie)
 - 2026-12-22: Expert-level questions: GPT-6.3 Astra (Max) (tie) -> Gemini 4 Carbon (High) (tie)
 - 2026-12-19: Everyday chat: GPT-6.3 Astra (Max) (tie) -> GPT-6.3 Astra (Max) (clear)
 - 2026-12-19: Expert-level questions: Gemini 4 Carbon (High) (tie) -> GPT-6.3 Astra (Max) (tie)
@@ -109,5 +111,3 @@ Clear leads: OpenAI 9, Anthropic 3, Meta 2. Too close to call: 26. Only one lab 
 - 2026-12-16: Coding help in chat: Gemini 4 Carbon (High) (tie) -> GPT-6.3 Astra (Max) (tie)
 - 2026-12-16: Software and IT work: Gemini 4 Carbon (High) (tie) -> GPT-6.3 Astra (Max) (clear)
 - 2026-12-16: Math-heavy professional work: Gemini 4 Neon (High) (tie) -> Gemini 4 Neon (xHigh) (tie)
-- 2026-12-16: Creative writing: Claude Fable 5.2 (Max) (tie) -> Gemini 4 Carbon (High) (tie)
-- 2026-12-16: Business, finance and pitches: Gemini 4 Argon (High) (tie) -> GPT-6.3 Astra (Max) (tie)
