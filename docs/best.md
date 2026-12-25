@@ -1,6 +1,6 @@
 # Model Board: which model is best for what
 
-Last change: 2026-12-24T12:27:35Z. Checked every 12 hours. Republished only when a result changes.
+Last change: 2026-12-25T12:13:00Z. Checked every 12 hours. Republished only when a result changes.
 
 Scope: every lab on each Arena board, each by its highest-scoring model. The three highest are shown per task.
 Source: Arena Leaderboard Dataset, https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0).
@@ -13,12 +13,12 @@ Clear leads: OpenAI 12, Anthropic 1. Too close to call: 27. Only one lab ranked:
 
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
-| Everyday chat | Clear lead | OpenAI: GPT-6.3 Astra (Max), 1,552 (1,542 to 1,562) | Google: Gemini 4 Carbon (High), 1,528 (1,522 to 1,535) | Meta: Muse Wonder (Max), 1,513 (1,508 to 1,518) | none | 55 | 2026-12-23 |
-| Hard, multi-step prompts | Too close to call (1 other lab within range) | OpenAI: GPT-6.3 Astra (Max), 1,572 (1,559 to 1,584) | Google: Gemini 4 Carbon (High), 1,553 (1,546 to 1,561) | Meta: Muse Wonder (Max), 1,533 (1,527 to 1,539) | none | 55 | 2026-12-23 |
-| Expert-level questions | Too close to call (8 other labs within range) | OpenAI: GPT-6.3 Astra (Max), 1,563 (1,531 to 1,595) | Google: Gemini 4 Carbon (High), 1,559 (1,540 to 1,579) | Anthropic: Claude Opus 5.5 (High), 1,552 (1,538 to 1,566) | Meta, Moonshot, Xiaomi, Zai, Mistral, MiniMax | 42 | 2026-12-23 |
-| Following instructions exactly | Too close to call (1 other lab within range) | Google: Gemini 4 Carbon (High), 1,537 (1,527 to 1,546) | OpenAI: GPT-6.3 Astra (Max), 1,534 (1,518 to 1,550) | Anthropic: Claude Opus 5.5 (High), 1,512 (1,504 to 1,520) | none | 55 | 2026-12-23 |
-| Long prompts | Too close to call (1 other lab within range) | Google: Gemini 4 Carbon (High), 1,552 (1,543 to 1,561) | OpenAI: GPT-6.3 Astra (Max), 1,551 (1,536 to 1,565) | Anthropic: Claude Fable 5 (High), 1,523 (1,517 to 1,528) | none | 46 | 2026-12-23 |
-| Long conversations | Too close to call (1 other lab within range) | OpenAI: GPT-6.3 Astra (Max), 1,572 (1,549 to 1,595) | Google: Gemini 4 Carbon (High), 1,544 (1,530 to 1,559) | Meta: Muse Wonder (Max), 1,524 (1,514 to 1,535) | none | 55 | 2026-12-23 |
+| Everyday chat | Clear lead | OpenAI: GPT-6.3 Astra (Max), 1,552 (1,542 to 1,562) | Google: Gemini 4 Carbon (High), 1,529 (1,522 to 1,535) | Meta: Muse Wonder (Max), 1,515 (1,510 to 1,520) | none | 55 | 2026-12-24 |
+| Hard, multi-step prompts | Too close to call (1 other lab within range) | OpenAI: GPT-6.3 Astra (Max), 1,571 (1,558 to 1,583) | Google: Gemini 4 Carbon (High), 1,554 (1,546 to 1,562) | Meta: Muse Wonder (Max), 1,534 (1,528 to 1,541) | none | 55 | 2026-12-24 |
+| Expert-level questions | Too close to call (8 other labs within range) | OpenAI: GPT-6.3 Astra (Max), 1,563 (1,531 to 1,596) | Google: Gemini 4 Carbon (High), 1,562 (1,543 to 1,582) | Anthropic: Claude Opus 5.5 (High), 1,552 (1,538 to 1,566) | Meta, Moonshot, Zai, Xiaomi, MiniMax, Mistral | 42 | 2026-12-24 |
+| Following instructions exactly | Too close to call (1 other lab within range) | Google: Gemini 4 Carbon (High), 1,538 (1,528 to 1,547) | OpenAI: GPT-6.3 Astra (Max), 1,534 (1,517 to 1,550) | Anthropic: Claude Opus 5.5 (High), 1,512 (1,504 to 1,520) | none | 55 | 2026-12-24 |
+| Long prompts | Too close to call (1 other lab within range) | Google: Gemini 4 Carbon (High), 1,553 (1,544 to 1,562) | OpenAI: GPT-6.3 Astra (Max), 1,551 (1,536 to 1,566) | Anthropic: Claude Fable 5 (High), 1,523 (1,517 to 1,528) | none | 46 | 2026-12-24 |
+| Long conversations | Too close to call (1 other lab within range) | OpenAI: GPT-6.3 Astra (Max), 1,568 (1,546 to 1,591) | Google: Gemini 4 Carbon (High), 1,546 (1,532 to 1,560) | Meta: Muse Wonder (Max), 1,523 (1,513 to 1,534) | none | 55 | 2026-12-24 |
 
 ## Design and building
 
@@ -28,27 +28,27 @@ Clear leads: OpenAI 12, Anthropic 1. Too close to call: 27. Only one lab ranked:
 | Mockup or screenshot to website | Too close to call (1 other lab within range) | Anthropic: Claude Opus 5.5 (Max), 1,768 (1,753 to 1,784) | OpenAI: GPT-6.2 Astra (Max), 1,750 (1,728 to 1,772) | MiniMax: MiniMax-M4, 1,699 (1,669 to 1,730) | none | 17 | 2026-12-23 |
 | React apps | Clear lead | OpenAI: GPT-6.3 Astra (Max), 1,974 (1,952 to 1,996) | Anthropic: Claude Opus 5.6 (High), 1,901 (1,875 to 1,926) | Moonshot: Kimi K3.2 Flash (Max), 1,821 (1,798 to 1,844) | none | 28 | 2026-12-23 |
 | Plain HTML pages | Clear lead | OpenAI: GPT-6.3 Astra (Max), 2,014 (1,959 to 2,068) | Anthropic: Claude Opus 5.6 (High), 1,877 (1,817 to 1,937) | Google: Gemini Helium (xHigh), 1,796 (1,761 to 1,832) | none | 29 | 2026-12-23 |
-| Coding help in chat | Too close to call (1 other lab within range) | OpenAI: GPT-6.3 Astra (Max), 1,586 (1,564 to 1,608) | Google: Gemini 4 Argon (High), 1,558 (1,550 to 1,566) | Meta: Muse Wonder (Max), 1,552 (1,543 to 1,561) | none | 52 | 2026-12-23 |
-| Software and IT work | Clear lead | OpenAI: GPT-6.3 Astra (Max), 1,589 (1,572 to 1,606) | Meta: Muse Wonder (Max), 1,549 (1,541 to 1,557) | Google: Gemini 4 Argon (High), 1,547 (1,541 to 1,554) | none | 55 | 2026-12-23 |
+| Coding help in chat | Too close to call (1 other lab within range) | OpenAI: GPT-6.3 Astra (Max), 1,584 (1,562 to 1,606) | Google: Gemini 4 Argon (High), 1,558 (1,550 to 1,565) | Meta: Muse Wonder (Max), 1,551 (1,543 to 1,560) | none | 52 | 2026-12-24 |
+| Software and IT work | Clear lead | OpenAI: GPT-6.3 Astra (Max), 1,588 (1,571 to 1,604) | Meta: Muse Wonder (Max), 1,549 (1,541 to 1,556) | Google: Gemini 4 Carbon (High), 1,547 (1,538 to 1,557) | none | 55 | 2026-12-24 |
 
 ## Math and science
 
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
-| Math | Too close to call (1 other lab within range) | OpenAI: GPT-6.3 Astra (Max), 1,581 (1,544 to 1,618) | Google: Gemini 4 Argon (High), 1,532 (1,519 to 1,546) | Anthropic: Claude Fable 5.1 (Max), 1,527 (1,510 to 1,543) | none | 53 | 2026-12-23 |
-| Math-heavy professional work | Too close to call (7 other labs within range) | OpenAI: GPT-6.3 Astra (Max), 1,561 (1,518 to 1,604) | Google: Gemini 4 Neon (xHigh), 1,550 (1,526 to 1,573) | Anthropic: Claude Fable 5.1 (Max), 1,534 (1,518 to 1,550) | Meta, Moonshot, Xiaomi, Zai, Reflection | 52 | 2026-12-23 |
-| Science | Too close to call (2 other labs within range) | OpenAI: GPT-6.3 Astra (Max), 1,570 (1,539 to 1,601) | Google: Gemini 4 Argon (High), 1,541 (1,532 to 1,549) | Anthropic: Claude Fable 5.2 (Max), 1,539 (1,523 to 1,554) | none | 55 | 2026-12-23 |
+| Math | Too close to call (1 other lab within range) | OpenAI: GPT-6.3 Astra (Max), 1,581 (1,544 to 1,618) | Google: Gemini 4 Argon (High), 1,532 (1,519 to 1,546) | Anthropic: Claude Fable 5.1 (Max), 1,527 (1,510 to 1,543) | none | 53 | 2026-12-24 |
+| Math-heavy professional work | Too close to call (8 other labs within range) | OpenAI: GPT-6.3 Astra (Max), 1,561 (1,518 to 1,603) | Google: Gemini 4 Neon (xHigh), 1,550 (1,526 to 1,573) | Anthropic: Claude Fable 5.1 (Max), 1,534 (1,518 to 1,550) | Meta, Moonshot, Xiaomi, Zai, MiniMax, Reflection | 52 | 2026-12-24 |
+| Science | Too close to call (2 other labs within range) | OpenAI: GPT-6.3 Astra (Max), 1,568 (1,537 to 1,600) | Google: Gemini 4 Argon (High), 1,541 (1,532 to 1,550) | Anthropic: Claude Fable 5.2 (Max), 1,539 (1,523 to 1,555) | none | 55 | 2026-12-24 |
 
 ## Writing and business
 
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
-| Creative writing | Too close to call (2 other labs within range) | OpenAI: GPT-6.3 Astra (Max), 1,547 (1,527 to 1,567) | Google: Gemini 4 Carbon (High), 1,545 (1,533 to 1,557) | Anthropic: Claude Fable 5.2 (Max), 1,527 (1,513 to 1,540) | none | 55 | 2026-12-23 |
-| Writing, editing and language | Too close to call (2 other labs within range) | Google: Gemini 4 Carbon (High), 1,540 (1,529 to 1,551) | OpenAI: GPT-6.3 Astra (Max), 1,533 (1,514 to 1,552) | Anthropic: Claude Fable 5.2 (Max), 1,519 (1,507 to 1,531) | none | 55 | 2026-12-23 |
-| Business, finance and pitches | Too close to call (4 other labs within range) | OpenAI: GPT-6.3 Astra (Max), 1,535 (1,509 to 1,561) | Google: Gemini 4 Carbon (High), 1,522 (1,508 to 1,536) | Meta: Muse Wonder (Max), 1,509 (1,499 to 1,519) | Anthropic, Moonshot | 52 | 2026-12-23 |
-| Legal and government | Too close to call (3 other labs within range) | Google: Gemini 4 Carbon (High), 1,541 (1,520 to 1,562) | OpenAI: GPT-6.3 Astra (Max), 1,531 (1,492 to 1,570) | Meta: Muse Wonder (Max), 1,527 (1,512 to 1,542) | Anthropic | 48 | 2026-12-23 |
-| Medicine and healthcare | Too close to call (5 other labs within range) | Google: Gemini 4 Argon (High), 1,539 (1,526 to 1,552) | OpenAI: GPT-6.3 Astra (Max), 1,536 (1,498 to 1,574) | Anthropic: Claude Fable 5.1 (Max), 1,527 (1,512 to 1,541) | Meta, Alibaba, Xiaomi | 49 | 2026-12-23 |
-| Entertainment, sports and media | Too close to call (1 other lab within range) | OpenAI: GPT-6.3 Astra (Max), 1,540 (1,521 to 1,560) | Google: Gemini 4 Carbon (High), 1,521 (1,509 to 1,532) | Anthropic: Claude Fable 5 (High), 1,495 (1,489 to 1,502) | none | 55 | 2026-12-23 |
+| Creative writing | Too close to call (2 other labs within range) | OpenAI: GPT-6.3 Astra (Max), 1,549 (1,529 to 1,569) | Google: Gemini 4 Carbon (High), 1,546 (1,534 to 1,558) | Anthropic: Claude Fable 5.2 (Max), 1,526 (1,513 to 1,539) | none | 55 | 2026-12-24 |
+| Writing, editing and language | Too close to call (2 other labs within range) | Google: Gemini 4 Carbon (High), 1,540 (1,529 to 1,551) | OpenAI: GPT-6.3 Astra (Max), 1,533 (1,514 to 1,552) | Anthropic: Claude Fable 5.2 (Max), 1,518 (1,507 to 1,530) | none | 55 | 2026-12-24 |
+| Business, finance and pitches | Too close to call (3 other labs within range) | OpenAI: GPT-6.3 Astra (Max), 1,535 (1,509 to 1,562) | Google: Gemini 4 Carbon (High), 1,523 (1,509 to 1,537) | Meta: Muse Wonder (Max), 1,509 (1,499 to 1,519) | Anthropic | 52 | 2026-12-24 |
+| Legal and government | Too close to call (3 other labs within range) | Google: Gemini 4 Carbon (High), 1,541 (1,520 to 1,562) | OpenAI: GPT-6.3 Astra (Max), 1,536 (1,497 to 1,576) | Meta: Muse Wonder (Max), 1,528 (1,513 to 1,543) | Anthropic | 48 | 2026-12-24 |
+| Medicine and healthcare | Too close to call (5 other labs within range) | Google: Gemini 4 Argon (High), 1,539 (1,526 to 1,551) | OpenAI: GPT-6.3 Astra (Max), 1,534 (1,496 to 1,573) | Anthropic: Claude Fable 5.1 (Max), 1,527 (1,513 to 1,542) | Meta, Alibaba, Xiaomi | 49 | 2026-12-24 |
+| Entertainment, sports and media | Too close to call (2 other labs within range) | OpenAI: GPT-6.3 Astra (Max), 1,540 (1,521 to 1,560) | Google: Gemini 4 Carbon (High), 1,522 (1,511 to 1,534) | Anthropic: Claude Opus 5.6 (Medium), 1,500 (1,478 to 1,522) | none | 55 | 2026-12-24 |
 
 ## Images and video
 
@@ -81,13 +81,13 @@ Clear leads: OpenAI 12, Anthropic 1. Too close to call: 27. Only one lab ranked:
 
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
-| English | Clear lead | OpenAI: GPT-6.3 Astra (Max), 1,558 (1,543 to 1,574) | Google: Gemini 4 Carbon (High), 1,529 (1,519 to 1,538) | Meta: Muse Wonder (Max), 1,521 (1,513 to 1,528) | none | 55 | 2026-12-23 |
-| Spanish | Too close to call (3 other labs within range) | Google: Gemini 4 Carbon (High), 1,545 (1,516 to 1,574) | OpenAI: GPT-6.3 Astra (Max), 1,538 (1,493 to 1,583) | Moonshot: Kimi K3.1 Pro (Max), 1,504 (1,479 to 1,528) | Meta | 34 | 2026-12-23 |
-| French | Too close to call (7 other labs within range) | OpenAI: GPT-6.3 Astra (Max), 1,553 (1,509 to 1,598) | Anthropic: Claude Fable 5.2 (Max), 1,549 (1,518 to 1,581) | Google: Gemini 4 Argon (High), 1,548 (1,531 to 1,565) | Meta, Zai, Alibaba, Moonshot, xAI | 36 | 2026-12-23 |
-| German | Too close to call (3 other labs within range) | Google: Gemini 4 Argon (High), 1,554 (1,528 to 1,581) | Meta: Muse Wonder (Max), 1,517 (1,485 to 1,548) | Zai: GLM-5.3 (Max), 1,512 (1,488 to 1,537) | Anthropic | 37 | 2026-12-23 |
-| Japanese | Too close to call (1 other lab within range) | Google: Gemini 4 Neon (xHigh), 1,588 (1,538 to 1,637) | Anthropic: Claude Fable 5.1 (Max), 1,558 (1,527 to 1,589) | Moonshot: Kimi K3 (Max), 1,516 (1,494 to 1,538) | none | 32 | 2026-12-23 |
-| Korean | Too close to call (3 other labs within range) | Google: Gemini 4 Argon (High), 1,514 (1,485 to 1,543) | Anthropic: Claude Opus 5.5 (High), 1,504 (1,470 to 1,537) | Meta: Muse Spark 1.3 (Max), 1,482 (1,456 to 1,508) | OpenAI | 31 | 2026-12-23 |
-| Chinese | Too close to call (2 other labs within range) | Google: Gemini 4 Argon (High), 1,588 (1,576 to 1,599) | OpenAI: GPT-6.3 Astra (Max), 1,575 (1,543 to 1,608) | Anthropic: Claude Opus 5.5 (High), 1,568 (1,553 to 1,582) | none | 48 | 2026-12-23 |
+| English | Clear lead | OpenAI: GPT-6.3 Astra (Max), 1,559 (1,543 to 1,574) | Google: Gemini 4 Carbon (High), 1,529 (1,520 to 1,539) | Meta: Muse Wonder (Max), 1,520 (1,513 to 1,528) | none | 55 | 2026-12-24 |
+| Spanish | Too close to call (3 other labs within range) | Google: Gemini 4 Carbon (High), 1,544 (1,515 to 1,573) | OpenAI: GPT-6.3 Astra (Max), 1,535 (1,490 to 1,580) | Moonshot: Kimi K3.1 Pro (Max), 1,504 (1,480 to 1,528) | Meta | 34 | 2026-12-24 |
+| French | Too close to call (7 other labs within range) | OpenAI: GPT-6.3 Astra (Max), 1,553 (1,509 to 1,597) | Anthropic: Claude Fable 5.2 (Max), 1,549 (1,518 to 1,581) | Google: Gemini 4 Argon (High), 1,548 (1,531 to 1,565) | Meta, Alibaba, Zai, Moonshot, xAI | 36 | 2026-12-24 |
+| German | Too close to call (3 other labs within range) | Google: Gemini 4 Argon (High), 1,555 (1,529 to 1,581) | Meta: Muse Wonder (Max), 1,518 (1,486 to 1,549) | Anthropic: Claude Opus 5.5 (High), 1,513 (1,480 to 1,545) | Zai | 37 | 2026-12-24 |
+| Japanese | Too close to call (1 other lab within range) | Google: Gemini 4 Neon (xHigh), 1,588 (1,539 to 1,638) | Anthropic: Claude Fable 5.1 (Max), 1,558 (1,527 to 1,589) | Moonshot: Kimi K3 (Max), 1,516 (1,495 to 1,538) | none | 32 | 2026-12-24 |
+| Korean | Too close to call (3 other labs within range) | Google: Gemini 4 Argon (High), 1,514 (1,485 to 1,543) | Anthropic: Claude Opus 5.5 (High), 1,503 (1,470 to 1,537) | Meta: Muse Spark 1.3 (Max), 1,481 (1,455 to 1,507) | OpenAI | 31 | 2026-12-24 |
+| Chinese | Too close to call (2 other labs within range) | Google: Gemini 4 Argon (High), 1,588 (1,576 to 1,599) | OpenAI: GPT-6.3 Astra (Max), 1,574 (1,541 to 1,606) | Anthropic: Claude Fable 5.1 (Max), 1,568 (1,554 to 1,583) | none | 48 | 2026-12-24 |
 
 ## Recent changes
 
