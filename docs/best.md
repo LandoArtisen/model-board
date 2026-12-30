@@ -1,13 +1,13 @@
 # Model Board: which model is best for what
 
-Last change: 2026-12-29T13:31:37Z. Checked every 12 hours. Republished only when a result changes.
+Last change: 2026-12-30T12:50:13Z. Checked every 12 hours. Republished only when a result changes.
 
 Scope: every lab on each Arena board, each by its highest-scoring model. The three highest are shown per task.
 Source: Arena Leaderboard Dataset, https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0).
 Scores are crowd preference votes on Arena, not verified accuracy.
 A tie means another lab's confidence range reaches the leader's range.
 
-Clear leads: OpenAI 13. Too close to call: 27. Only one lab ranked: 0. Not checked: 0.
+Clear leads: OpenAI 10. Too close to call: 30. Only one lab ranked: 0. Not checked: 0.
 
 ## General use
 
@@ -24,10 +24,10 @@ Clear leads: OpenAI 13. Too close to call: 27. Only one lab ranked: 0. Not check
 
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
-| Website and app design | Clear lead | OpenAI: GPT-6.3 Astra (Max), 1,936 (1,918 to 1,954) | Anthropic: Claude Opus 5.6 (High), 1,861 (1,844 to 1,879) | Moonshot: Kimi K3.2 Flash (Max), 1,773 (1,760 to 1,787) | none | 29 | 2026-12-28 |
+| Website and app design | Too close to call (1 other lab within range) | OpenAI: GPT-6.3 Astra (Max), 1,933 (1,915 to 1,951) | Anthropic: Claude Opus 5.6 (Max), 1,914 (1,893 to 1,934) | Moonshot: Kimi K3.2 Flash (Max), 1,772 (1,759 to 1,784) | none | 29 | 2026-12-29 |
 | Mockup or screenshot to website | Clear lead | OpenAI: GPT-6.3 Astra (Max), 1,872 (1,854 to 1,891) | Anthropic: Claude Opus 5.5 (Max), 1,768 (1,752 to 1,783) | Moonshot: Kimi K3.2 Flash (Max), 1,706 (1,690 to 1,723) | none | 17 | 2026-12-28 |
-| React apps | Clear lead | OpenAI: GPT-6.3 Astra (Max), 1,972 (1,950 to 1,993) | Anthropic: Claude Opus 5.6 (High), 1,902 (1,881 to 1,923) | Moonshot: Kimi K3.2 Flash (Max), 1,814 (1,799 to 1,830) | none | 28 | 2026-12-28 |
-| Plain HTML pages | Clear lead | OpenAI: GPT-6.3 Astra (Max), 2,011 (1,958 to 2,065) | Anthropic: Claude Opus 5.6 (High), 1,873 (1,822 to 1,924) | Google: Gemini Helium (xHigh), 1,792 (1,757 to 1,827) | none | 29 | 2026-12-28 |
+| React apps | Too close to call (1 other lab within range) | OpenAI: GPT-6.3 Astra (Max), 1,969 (1,947 to 1,990) | Anthropic: Claude Opus 5.6 (Max), 1,966 (1,941 to 1,991) | Moonshot: Kimi K3.2 Flash (Max), 1,811 (1,796 to 1,826) | none | 28 | 2026-12-29 |
+| Plain HTML pages | Too close to call (1 other lab within range) | OpenAI: GPT-6.3 Astra (Max), 2,009 (1,956 to 2,062) | Anthropic: Claude Opus 5.6 (Max), 1,946 (1,888 to 2,004) | Google: Gemini Helium (xHigh), 1,793 (1,757 to 1,828) | none | 29 | 2026-12-29 |
 | Coding help in chat | Too close to call (1 other lab within range) | OpenAI: GPT-6.3 Astra (Max), 1,584 (1,562 to 1,606) | Google: Gemini 4 Carbon (High), 1,559 (1,547 to 1,571) | Meta: Muse Wonder (Max), 1,552 (1,543 to 1,560) | none | 52 | 2026-12-28 |
 | Software and IT work | Clear lead | OpenAI: GPT-6.3 Astra (Max), 1,587 (1,570 to 1,603) | Google: Gemini 4 Carbon (High), 1,550 (1,541 to 1,559) | Meta: Muse Wonder (Max), 1,549 (1,542 to 1,556) | none | 55 | 2026-12-28 |
 
@@ -91,6 +91,9 @@ Clear leads: OpenAI 13. Too close to call: 27. Only one lab ranked: 0. Not check
 
 ## Recent changes
 
+- 2026-12-30: Website and app design: GPT-6.3 Astra (Max) (clear) -> GPT-6.3 Astra (Max) (tie)
+- 2026-12-30: React apps: GPT-6.3 Astra (Max) (clear) -> GPT-6.3 Astra (Max) (tie)
+- 2026-12-30: Plain HTML pages: GPT-6.3 Astra (Max) (clear) -> GPT-6.3 Astra (Max) (tie)
 - 2026-12-29: Expert-level questions: GPT-6.3 Astra (Max) (tie) -> Gemini 4 Carbon (High) (tie)
 - 2026-12-29: Mockup or screenshot to website: Claude Opus 5.5 (Max) (tie) -> GPT-6.3 Astra (Max) (clear)
 - 2026-12-29: Legal and government: Gemini 4 Carbon (High) (tie) -> GPT-6.3 Astra (Max) (tie)
@@ -108,6 +111,3 @@ Clear leads: OpenAI 13. Too close to call: 27. Only one lab ranked: 0. Not check
 - 2026-12-24: Reading charts and diagrams: Claude Fable 5 (High) (tie) -> GPT-6.3 Astra (Max) (clear)
 - 2026-12-24: Working with documents: Claude Fable 5.1 (Max) (clear) -> GPT-6.3 Astra (Max) (clear)
 - 2026-12-24: French: Claude Fable 5.2 (Max) (tie) -> GPT-6.3 Astra (Max) (tie)
-- 2026-12-23: Making video: Muse Video 2 (clear) -> Muse Video 2 (tie)
-- 2026-12-23: Image to video: Muse Video 2 (clear) -> Muse Video 2 (tie)
-- 2026-12-22: Expert-level questions: GPT-6.3 Astra (Max) (tie) -> Gemini 4 Carbon (High) (tie)

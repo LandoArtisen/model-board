@@ -1,10 +1,10 @@
 {
  "name": "Model Board",
  "schema": 2,
- "updated_at": "2026-12-29T13:31:37Z",
+ "updated_at": "2026-12-30T12:50:13Z",
  "tracking_since": "2026-11-29",
- "run_id": "20261229T133137Z-bc4a41",
- "fingerprint": "bf8c4284d15e7102dc4ac736c9d2919fa1c1a2b56e8803b86fdf2f4ef3f14dbf",
+ "run_id": "20261230T125013Z-9c0ac2",
+ "fingerprint": "d7ffa5647fb04dce24a33a6ea8020a34ed275ca8b79e6a8c23042834e448eb96",
  "scope": "Every lab on each Arena board is considered, each by its highest-scoring model. tasks[].top holds the three highest labs; also_in_range holds lower-ranked labs whose range still reaches the leader.",
  "method": {
   "winner": "For each task, each lab's highest-scoring model on the source board is taken. The lab with the highest score is the leader; top lists the three highest.",
@@ -19,8 +19,8 @@
   "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   "leaderboard_url": "https://arena.ai/leaderboard",
   "license": "CC BY 4.0",
-  "dataset_last_modified": "2026-12-29T04:05:26.000Z",
-  "dataset_revision": "3af38aaf65c337d92a3e0661f6707213051d46c0"
+  "dataset_last_modified": "2026-12-30T04:02:08.000Z",
+  "dataset_revision": "06b2517e9ca5d40fc07e5f32dff4d9dd450e6c61"
  },
  "labs": {
   "openai": {
@@ -254,9 +254,9 @@
  ],
  "summary": {
   "clear_leads": {
-   "openai": 13
+   "openai": 10
   },
-  "ties": 27,
+  "ties": 30,
   "only_entry": 0,
   "unchecked": 0,
   "tasks": 40
@@ -663,49 +663,51 @@
    "group": "build",
    "what": "Working sites and apps built from a text brief. People vote on the result.",
    "status": "ok",
-   "verdict": "clear",
+   "verdict": "tie",
    "winner": {
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1936.0987387267041,
-    "ci_low": 1918.123159225781,
-    "ci_high": 1954.074318227627,
-    "votes": 2265
+    "score": 1932.9242269608799,
+    "ci_low": 1915.0352183592727,
+    "ci_high": 1950.8132355624869,
+    "votes": 2279
    },
-   "tied_with": [],
-   "gap_to_next": 74.87536060069942,
-   "next_high": 1878.605814808594,
+   "tied_with": [
+    "anthropic"
+   ],
+   "gap_to_next": 19.14730742976576,
+   "next_high": 1934.0994614266783,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1936.0987387267041,
-     "ci_low": 1918.123159225781,
-     "ci_high": 1954.074318227627,
-     "votes": 2265
+     "score": 1932.9242269608799,
+     "ci_low": 1915.0352183592727,
+     "ci_high": 1950.8132355624869,
+     "votes": 2279
     },
     {
      "rank": 2,
      "lab": "anthropic",
      "lab_name": "Anthropic",
-     "model": "Claude Opus 5.6 (High)",
-     "score": 1861.2233781260047,
-     "ci_low": 1843.8409414434159,
-     "ci_high": 1878.605814808594,
-     "votes": 2070
+     "model": "Claude Opus 5.6 (Max)",
+     "score": 1913.7769195311141,
+     "ci_low": 1893.4543776355497,
+     "ci_high": 1934.0994614266783,
+     "votes": 1844
     },
     {
      "rank": 3,
      "lab": "moonshot",
      "lab_name": "Moonshot",
      "model": "Kimi K3.2 Flash (Max)",
-     "score": 1773.373959762584,
-     "ci_low": 1760.239649359904,
-     "ci_high": 1786.508270165264,
-     "votes": 3204
+     "score": 1771.5151982452167,
+     "ci_low": 1758.8993705861499,
+     "ci_high": 1784.1310259042837,
+     "votes": 3545
     }
    ],
    "also_in_range": [],
@@ -713,8 +715,8 @@
    "source": {
     "config": "webdev",
     "category": "overall",
-    "published": "2026-12-28",
-    "models_ranked": 179,
+    "published": "2026-12-29",
+    "models_ranked": 180,
     "stale": false
    },
    "reason": null
@@ -787,49 +789,51 @@
    "group": "build",
    "what": "Web builds in React.",
    "status": "ok",
-   "verdict": "clear",
+   "verdict": "tie",
    "winner": {
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 1971.684290895042,
-    "ci_low": 1950.2258257835533,
-    "ci_high": 1993.1427560065304,
-    "votes": 1510
+    "score": 1968.7760426130144,
+    "ci_low": 1947.465091723472,
+    "ci_high": 1990.0869935025569,
+    "votes": 1521
    },
-   "tied_with": [],
-   "gap_to_next": 69.3286157669445,
-   "next_high": 1923.399695180815,
+   "tied_with": [
+    "anthropic"
+   ],
+   "gap_to_next": 2.825237543058165,
+   "next_high": 1990.9553021018098,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 1971.684290895042,
-     "ci_low": 1950.2258257835533,
-     "ci_high": 1993.1427560065304,
-     "votes": 1510
+     "score": 1968.7760426130144,
+     "ci_low": 1947.465091723472,
+     "ci_high": 1990.0869935025569,
+     "votes": 1521
     },
     {
      "rank": 2,
      "lab": "anthropic",
      "lab_name": "Anthropic",
-     "model": "Claude Opus 5.6 (High)",
-     "score": 1902.3556751280976,
-     "ci_low": 1881.3116550753803,
-     "ci_high": 1923.399695180815,
-     "votes": 1485
+     "model": "Claude Opus 5.6 (Max)",
+     "score": 1965.9508050699562,
+     "ci_low": 1940.9463080381026,
+     "ci_high": 1990.9553021018098,
+     "votes": 1273
     },
     {
      "rank": 3,
      "lab": "moonshot",
      "lab_name": "Moonshot",
      "model": "Kimi K3.2 Flash (Max)",
-     "score": 1814.252995670391,
-     "ci_low": 1798.6070088809129,
-     "ci_high": 1829.8989824598689,
-     "votes": 2220
+     "score": 1811.246216119606,
+     "ci_low": 1796.2127934972777,
+     "ci_high": 1826.2796387419341,
+     "votes": 2458
     }
    ],
    "also_in_range": [],
@@ -837,8 +841,8 @@
    "source": {
     "config": "webdev",
     "category": "webdev-react",
-    "published": "2026-12-28",
-    "models_ranked": 163,
+    "published": "2026-12-29",
+    "models_ranked": 164,
     "stale": false
    },
    "reason": null
@@ -849,49 +853,51 @@
    "group": "build",
    "what": "Web builds in HTML, CSS and JavaScript.",
    "status": "ok",
-   "verdict": "clear",
+   "verdict": "tie",
    "winner": {
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-6.3 Astra (Max)",
-    "score": 2011.4285148006024,
-    "ci_low": 1958.0605396780418,
-    "ci_high": 2064.796489923163,
-    "votes": 363
+    "score": 2008.9215639394392,
+    "ci_low": 1955.6906338724375,
+    "ci_high": 2062.1524940064414,
+    "votes": 365
    },
-   "tied_with": [],
-   "gap_to_next": 137.953444409153,
-   "next_high": 1924.4961581639884,
+   "tied_with": [
+    "anthropic"
+   ],
+   "gap_to_next": 63.23969614471116,
+   "next_high": 2003.7120580478081,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-6.3 Astra (Max)",
-     "score": 2011.4285148006024,
-     "ci_low": 1958.0605396780418,
-     "ci_high": 2064.796489923163,
-     "votes": 363
+     "score": 2008.9215639394392,
+     "ci_low": 1955.6906338724375,
+     "ci_high": 2062.1524940064414,
+     "votes": 365
     },
     {
      "rank": 2,
      "lab": "anthropic",
      "lab_name": "Anthropic",
-     "model": "Claude Opus 5.6 (High)",
-     "score": 1873.4750703914494,
-     "ci_low": 1822.4539826189105,
-     "ci_high": 1924.4961581639884,
-     "votes": 226
+     "model": "Claude Opus 5.6 (Max)",
+     "score": 1945.681867794728,
+     "ci_low": 1887.651677541648,
+     "ci_high": 2003.7120580478081,
+     "votes": 225
     },
     {
      "rank": 3,
      "lab": "google",
      "lab_name": "Google",
      "model": "Gemini Helium (xHigh)",
-     "score": 1791.7065303956476,
-     "ci_low": 1756.6476590493942,
-     "ci_high": 1826.7654017419015,
-     "votes": 395
+     "score": 1792.522228835634,
+     "ci_low": 1757.3983129206658,
+     "ci_high": 1827.6461447506026,
+     "votes": 393
     }
    ],
    "also_in_range": [],
@@ -899,8 +905,8 @@
    "source": {
     "config": "webdev",
     "category": "webdev-html",
-    "published": "2026-12-28",
-    "models_ranked": 178,
+    "published": "2026-12-29",
+    "models_ranked": 179,
     "stale": false
    },
    "reason": null
@@ -3177,6 +3183,57 @@
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-30T12:50:13Z",
+   "task": "web-design",
+   "label": "Website and app design",
+   "from": {
+    "status": "ok",
+    "lab": "openai",
+    "model": "GPT-6.3 Astra (Max)",
+    "verdict": "clear"
+   },
+   "to": {
+    "status": "ok",
+    "lab": "openai",
+    "model": "GPT-6.3 Astra (Max)",
+    "verdict": "tie"
+   }
+  },
+  {
+   "date": "2026-12-30T12:50:13Z",
+   "task": "react",
+   "label": "React apps",
+   "from": {
+    "status": "ok",
+    "lab": "openai",
+    "model": "GPT-6.3 Astra (Max)",
+    "verdict": "clear"
+   },
+   "to": {
+    "status": "ok",
+    "lab": "openai",
+    "model": "GPT-6.3 Astra (Max)",
+    "verdict": "tie"
+   }
+  },
+  {
+   "date": "2026-12-30T12:50:13Z",
+   "task": "html",
+   "label": "Plain HTML pages",
+   "from": {
+    "status": "ok",
+    "lab": "openai",
+    "model": "GPT-6.3 Astra (Max)",
+    "verdict": "clear"
+   },
+   "to": {
+    "status": "ok",
+    "lab": "openai",
+    "model": "GPT-6.3 Astra (Max)",
+    "verdict": "tie"
+   }
+  },
   {
    "date": "2026-12-29T13:31:37Z",
    "task": "expert",
