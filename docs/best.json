@@ -1,10 +1,10 @@
 {
  "name": "Model Board",
  "schema": 2,
- "updated_at": "2026-12-30T12:50:13Z",
+ "updated_at": "2026-12-31T13:06:14Z",
  "tracking_since": "2026-11-29",
- "run_id": "20261230T125013Z-9c0ac2",
- "fingerprint": "d7ffa5647fb04dce24a33a6ea8020a34ed275ca8b79e6a8c23042834e448eb96",
+ "run_id": "20261231T130614Z-cf977e",
+ "fingerprint": "5acaf5c6ef92186a4cca25fff749c5cfb116f9a2afbd26f71b881965e54ff906",
  "scope": "Every lab on each Arena board is considered, each by its highest-scoring model. tasks[].top holds the three highest labs; also_in_range holds lower-ranked labs whose range still reaches the leader.",
  "method": {
   "winner": "For each task, each lab's highest-scoring model on the source board is taken. The lab with the highest score is the leader; top lists the three highest.",
@@ -19,8 +19,8 @@
   "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   "leaderboard_url": "https://arena.ai/leaderboard",
   "license": "CC BY 4.0",
-  "dataset_last_modified": "2026-12-30T04:02:08.000Z",
-  "dataset_revision": "06b2517e9ca5d40fc07e5f32dff4d9dd450e6c61"
+  "dataset_last_modified": "2026-12-31T04:01:56.000Z",
+  "dataset_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
  },
  "labs": {
   "openai": {
@@ -29,7 +29,7 @@
   },
   "google": {
    "name": "Google",
-   "top3": 31
+   "top3": 30
   },
   "meta": {
    "name": "Meta",
@@ -65,7 +65,7 @@
   },
   "alibaba": {
    "name": "Alibaba",
-   "top3": 2
+   "top3": 3
   },
   "deepseek": {
    "name": "DeepSeek",
@@ -1823,44 +1823,44 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-Image-2.5 Sunburst",
-    "score": 1428.4616976296531,
-    "ci_low": 1424.2351471071033,
-    "ci_high": 1432.6882481522032,
-    "votes": 106442
+    "score": 1428.963558294484,
+    "ci_low": 1424.7636373994417,
+    "ci_high": 1433.1634791895267,
+    "votes": 115230
    },
    "tied_with": [],
-   "gap_to_next": 50.91849004151413,
-   "next_high": 1386.7586332946576,
+   "gap_to_next": 55.40397535620491,
+   "next_high": 1382.708965475316,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-Image-2.5 Sunburst",
-     "score": 1428.4616976296531,
-     "ci_low": 1424.2351471071033,
-     "ci_high": 1432.6882481522032,
-     "votes": 106442
+     "score": 1428.963558294484,
+     "ci_low": 1424.7636373994417,
+     "ci_high": 1433.1634791895267,
+     "votes": 115230
     },
     {
      "rank": 2,
      "lab": "microsoft-ai",
      "lab_name": "Microsoft AI",
      "model": "MAI-Image-2.7",
-     "score": 1377.543207588139,
-     "ci_low": 1368.3277818816202,
-     "ci_high": 1386.7586332946576,
-     "votes": 6846
+     "score": 1373.5595829382792,
+     "ci_low": 1364.4102004012425,
+     "ci_high": 1382.708965475316,
+     "votes": 8576
     },
     {
      "rank": 3,
      "lab": "meta",
      "lab_name": "Meta",
      "model": "Muse Image 2",
-     "score": 1367.5079681187242,
-     "ci_low": 1359.0563254574668,
-     "ci_high": 1375.9596107799816,
-     "votes": 7059
+     "score": 1364.7146709781116,
+     "ci_low": 1355.9132412306276,
+     "ci_high": 1373.5161007255954,
+     "votes": 11099
     }
    ],
    "also_in_range": [],
@@ -1868,8 +1868,8 @@
    "source": {
     "config": "text_to_image",
     "category": "overall",
-    "published": "2026-12-16",
-    "models_ranked": 90,
+    "published": "2026-12-29",
+    "models_ranked": 91,
     "stale": false
    },
    "reason": null
@@ -1885,44 +1885,44 @@
     "lab": "openai",
     "lab_name": "OpenAI",
     "model": "GPT-Image-2.5 Sunburst",
-    "score": 1518.4133182958515,
-    "ci_low": 1514.4044948823434,
-    "ci_high": 1522.4221417093593,
-    "votes": 211894
+    "score": 1517.4135729828113,
+    "ci_low": 1513.4654555269467,
+    "ci_high": 1521.361690438676,
+    "votes": 221933
    },
    "tied_with": [],
-   "gap_to_next": 43.19091817999856,
-   "next_high": 1481.4105326616411,
+   "gap_to_next": 36.43428775992675,
+   "next_high": 1492.839259970263,
    "top": [
     {
      "rank": 1,
      "lab": "openai",
      "lab_name": "OpenAI",
      "model": "GPT-Image-2.5 Sunburst",
-     "score": 1518.4133182958515,
-     "ci_low": 1514.4044948823434,
-     "ci_high": 1522.4221417093593,
-     "votes": 211894
+     "score": 1517.4135729828113,
+     "ci_low": 1513.4654555269467,
+     "ci_high": 1521.361690438676,
+     "votes": 221933
     },
     {
      "rank": 2,
-     "lab": "microsoft-ai",
-     "lab_name": "Microsoft AI",
-     "model": "MAI-Image-2.7",
-     "score": 1475.222400115853,
-     "ci_low": 1469.0342675700647,
-     "ci_high": 1481.4105326616411,
-     "votes": 37877
+     "lab": "alibaba",
+     "lab_name": "Alibaba",
+     "model": "Qwen-Image-3.5",
+     "score": 1480.9792852228845,
+     "ci_low": 1469.1193104755062,
+     "ci_high": 1492.839259970263,
+     "votes": 4537
     },
     {
      "rank": 3,
-     "lab": "google",
-     "lab_name": "Google",
-     "model": "Gemini Nano Banana 3",
-     "score": 1470.5496960154326,
-     "ci_low": 1463.120312281371,
-     "ci_high": 1477.9790797494943,
-     "votes": 23013
+     "lab": "microsoft-ai",
+     "lab_name": "Microsoft AI",
+     "model": "MAI-Image-2.7",
+     "score": 1476.2916884861468,
+     "ci_low": 1470.0699497308824,
+     "ci_high": 1482.5134272414111,
+     "votes": 46313
     }
    ],
    "also_in_range": [],
@@ -1930,8 +1930,8 @@
    "source": {
     "config": "image_edit",
     "category": "overall",
-    "published": "2026-12-16",
-    "models_ranked": 67,
+    "published": "2026-12-29",
+    "models_ranked": 68,
     "stale": false
    },
    "reason": null

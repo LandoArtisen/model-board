@@ -1,6 +1,6 @@
 # Model Board: which model is best for what
 
-Last change: 2026-12-30T12:50:13Z. Checked every 12 hours. Republished only when a result changes.
+Last change: 2026-12-31T13:06:14Z. Checked every 12 hours. Republished only when a result changes.
 
 Scope: every lab on each Arena board, each by its highest-scoring model. The three highest are shown per task.
 Source: Arena Leaderboard Dataset, https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0).
@@ -54,8 +54,8 @@ Clear leads: OpenAI 10. Too close to call: 30. Only one lab ranked: 0. Not check
 
 | Task | Verdict | 1st | 2nd | 3rd | Also within range | Labs ranked | Published |
 |---|---|---|---|---|---|---|---|
-| Making images | Clear lead | OpenAI: GPT-Image-2.5 Sunburst, 1,428 (1,424 to 1,433) | Microsoft AI: MAI-Image-2.7, 1,378 (1,368 to 1,387) | Meta: Muse Image 2, 1,368 (1,359 to 1,376) | none | 22 | 2026-12-16 |
-| Editing images | Clear lead | OpenAI: GPT-Image-2.5 Sunburst, 1,518 (1,514 to 1,522) | Microsoft AI: MAI-Image-2.7, 1,475 (1,469 to 1,481) | Google: Gemini Nano Banana 3, 1,471 (1,463 to 1,478) | none | 17 | 2026-12-16 |
+| Making images | Clear lead | OpenAI: GPT-Image-2.5 Sunburst, 1,429 (1,425 to 1,433) | Microsoft AI: MAI-Image-2.7, 1,374 (1,364 to 1,383) | Meta: Muse Image 2, 1,365 (1,356 to 1,374) | none | 22 | 2026-12-29 |
+| Editing images | Clear lead | OpenAI: GPT-Image-2.5 Sunburst, 1,517 (1,513 to 1,521) | Alibaba: Qwen-Image-3.5, 1,481 (1,469 to 1,493) | Microsoft AI: MAI-Image-2.7, 1,476 (1,470 to 1,483) | none | 17 | 2026-12-29 |
 | Making video | Too close to call (1 other lab within range) | Meta: Muse Video 2, 1,612 (1,588 to 1,635) | ByteDance: Dreamina Seedance 2.6 (720p), 1,583 (1,561 to 1,605) | Google: Gemini Omni 1.2 Flash, 1,539 (1,530 to 1,548) | none | 20 | 2026-12-22 |
 | Image to video | Too close to call (1 other lab within range) | Meta: Muse Video 2, 1,584 (1,571 to 1,597) | ByteDance: Dreamina Seedance 2.6 (720p), 1,571 (1,552 to 1,590) | Google: Gemini Omni 1.2 Flash, 1,511 (1,502 to 1,519) | none | 19 | 2026-12-22 |
 | Editing video | Too close to call (2 other labs within range) | Meta: Muse Video 2, 1,454 (1,434 to 1,474) | ByteDance: Dreamina Seedance 2.6 (720p), 1,443 (1,421 to 1,465) | Alibaba: Wan 3.0, 1,425 (1,410 to 1,439) | none | 10 | 2026-12-22 |
