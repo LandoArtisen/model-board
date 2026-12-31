@@ -48,3 +48,9 @@ The page works out each result from the ranges itself. `npm test` proves it reac
 ## Moving to Cloudflare Pages (not set up)
 
 Build command `npm run build`, output directory `docs`. The data Action would keep committing to `docs/`, and each commit would trigger a Cloudflare build.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+The Arena scores in `docs/` are not covered by it. They come from the [Arena Leaderboard Dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) and stay under its own license, CC BY 4.0.
